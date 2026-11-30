@@ -1,5 +1,6 @@
-# Example campground list: one recreation.gov campground (facility) id per line.
-# The id is the number in the URL: recreation.gov/camping/campgrounds/<id>
-232805    # CA  MONO HOT SPRINGS
-10124502  # CA  Azalea Campground
-234039    # CA  MANZANITA LAKE
+# Example campground list: one campground per line, prefixed with its provider.
+#   us:<id>  recreation.gov     the number in recreation.gov/camping/campgrounds/<id>
+#   ca:<id>  ReserveCalifornia  see templates/campgrounds.txt (a bare number means us:)
+us:232805    # CA  MONO HOT SPRINGS
+us:10124502  # CA  Azalea Campground
+us:234039    # CA  MANZANITA LAKE

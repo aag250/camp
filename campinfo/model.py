@@ -25,7 +25,8 @@ def fmt_number(value):
 
 @dataclass
 class Campsite:
-    campground_id: str
+    provider: str          # "us" (recreation.gov) or "ca" (ReserveCalifornia)
+    campground_id: str     # the provider's own id, without prefix
     campground_name: str
     campsite_id: str
     site: str
@@ -33,16 +34,18 @@ class Campsite:
     type: str
     attributes: dict = field(default_factory=dict)  # norm(name) -> value
     equipment: dict = field(default_factory=dict)   # norm(name) -> max length (str)
+    url: str = ""
+    bookable: bool = True  # False for camp-host / staff / admin sites the public can't reserve
+
+    @property
+    def ref(self):
+        return f"{self.provider}:{self.campground_id}"
 
     def get(self, requested):
         key = norm(requested)
         if key.startswith(EQUIPMENT_PREFIX):
             return self.equipment.get(norm(key[len(EQUIPMENT_PREFIX):]), "")
         return self.attributes.get(key, "")
-
-    @property
-    def url(self):
-        return f"https://www.recreation.gov/camping/campsites/{self.campsite_id}"
 
 
 def read_list_file(path):
@@ -55,11 +58,32 @@ def read_list_file(path):
     return entries
 
 
+PROVIDER_PREFIXES = ("us", "ca")
+DEFAULT_PROVIDER = "us"
+
+
+def parse_campground_ref(text):
+    """'us:232805' / 'ca:797' / bare '232805' (= us) -> ('us', '232805')."""
+    token = text.split()[0]
+    provider, sep, cid = token.partition(":")
+    if not sep:
+        provider, cid = DEFAULT_PROVIDER, token
+    provider = provider.casefold()
+    if provider not in PROVIDER_PREFIXES:
+        raise ValueError(f"unknown provider prefix {provider!r} in {text!r} (use {', '.join(PROVIDER_PREFIXES)})")
+    if not cid.isdigit():
+        raise ValueError(f"campground id must be numeric, got {text!r}")
+    return provider, cid
+
+
 def read_campground_ids(path):
-    ids = []
+    """-> [(provider, id)], de-duplicated, in file order."""
+    refs = []
     for entry in read_list_file(path):
-        token = entry.split()[0]
-        if not token.isdigit():
-            raise ValueError(f"{path}: campground id must be numeric, got {entry!r}")
-        ids.append(token)
-    return ids
+        try:
+            ref = parse_campground_ref(entry)
+        except ValueError as e:
+            raise ValueError(f"{path}: {e}") from None
+        if ref not in refs:
+            refs.append(ref)
+    return refs

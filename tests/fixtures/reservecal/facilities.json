@@ -1,0 +1,4114 @@
+[
+ {
+  "FacilityId": 327,
+  "PlaceId": 2,
+  "Name": "Borrego Palm Canyon (sites 53-89)",
+  "ShortName": "Borrego Palm Canyon (sites 53-89)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 329,
+  "PlaceId": 2,
+  "Name": "Tamarisk Grove Campground",
+  "ShortName": "Tamarisk Grove Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 330,
+  "PlaceId": 2,
+  "Name": "Vern Whitaker Horse Camp",
+  "ShortName": "Vern Whitaker Horse Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 332,
+  "PlaceId": 3,
+  "Name": "Lower Blooms Creek (sites 103-138)",
+  "ShortName": "Lower Blooms Creek (sites 103-138)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 333,
+  "PlaceId": 3,
+  "Name": "Sequoia Group 1 & 2",
+  "ShortName": "Sequoia Group 1 & 2",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 335,
+  "PlaceId": 3,
+  "Name": "Sempervirens Campground (sites 157-188)",
+  "ShortName": "Sempervirens Campground (sites 157-188)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 336,
+  "PlaceId": 3,
+  "Name": "Huckleberry Campground (sites 42-75)",
+  "ShortName": "Huckleberry Campground (sites 42-75)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 337,
+  "PlaceId": 3,
+  "Name": "Wastahi Campground (sites 76-102)",
+  "ShortName": "Wastahi Campground (sites 76-102)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 338,
+  "PlaceId": 3,
+  "Name": "Sky Meadow Group 1 & 2",
+  "ShortName": "Sky Meadow Group 1 & 2",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 339,
+  "PlaceId": 3,
+  "Name": "Upper Blooms Creek (sites 139-156)",
+  "ShortName": "Upper Blooms Creek (sites 139-156)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 340,
+  "PlaceId": 618,
+  "Name": "Huckleberry Tent Cabins",
+  "ShortName": "Huckleberry Tent Cabins",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 342,
+  "PlaceId": 5,
+  "Name": "Group Camping",
+  "ShortName": "Group Camping",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 343,
+  "PlaceId": 5,
+  "Name": "North Grove Environmental",
+  "ShortName": "North Grove Environmental",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 344,
+  "PlaceId": 5,
+  "Name": "North Grove (sites 1-26)",
+  "ShortName": "North Grove (sites 1-26)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 346,
+  "PlaceId": 5,
+  "Name": "North Grove (sites 27-59)",
+  "ShortName": "North Grove (sites 27-59)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 348,
+  "PlaceId": 5,
+  "Name": "North Grove (sites 60-74)",
+  "ShortName": "North Grove (sites 60-74)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 349,
+  "PlaceId": 5,
+  "Name": "Oak Hollow Campground",
+  "ShortName": "Oak Hollow Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 354,
+  "PlaceId": 5,
+  "Name": "Oak Hollow Environmental North",
+  "ShortName": "Oak Hollow Environmental North",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 355,
+  "PlaceId": 5,
+  "Name": "Oak Hollow Environmental South",
+  "ShortName": "Oak Hollow Environmental South",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 356,
+  "PlaceId": 5,
+  "Name": "Residence Cabin Area",
+  "ShortName": "Residence Cabin Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 357,
+  "PlaceId": 6,
+  "Name": "Anacapa (sites 101-127 & group sites)",
+  "ShortName": "Anacapa (sites 101-127 & group sites)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 358,
+  "PlaceId": 6,
+  "Name": "Santa Cruz (sites 201-244 & group sites)",
+  "ShortName": "Santa Cruz (sites 201-244 & group sites)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 359,
+  "PlaceId": 6,
+  "Name": "San Miguel (sites 401-460)",
+  "ShortName": "San Miguel (sites 401-460)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 360,
+  "PlaceId": 6,
+  "Name": "Santa Rosa (sites 301-380)",
+  "ShortName": "Santa Rosa (sites 301-380)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 361,
+  "PlaceId": 7,
+  "Name": "Arroyo Seco Trail Camp",
+  "ShortName": "Arroyo Seco Trail Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 363,
+  "PlaceId": 7,
+  "Name": "Granite Springs Trail Group Camp",
+  "ShortName": "Granite Springs Trail Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 364,
+  "PlaceId": 7,
+  "Name": "Granite Springs Trail Camp",
+  "ShortName": "Granite Springs Trail Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 365,
+  "PlaceId": 7,
+  "Name": "Green Valley Campground (sites 22-85)",
+  "ShortName": "Green Valley Campground (sites 22-85)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 368,
+  "PlaceId": 7,
+  "Name": "Green Valley Horse Camp (sites 1-15)",
+  "ShortName": "Green Valley Horse Camp (sites 1-15)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 369,
+  "PlaceId": 7,
+  "Name": "Los Vaqueros Group Horse Camp",
+  "ShortName": "Los Vaqueros Group Horse Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 370,
+  "PlaceId": 7,
+  "Name": "Paso Picacho Campground & Cabins",
+  "ShortName": "Paso Picacho Campground & Cabins",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 374,
+  "PlaceId": 7,
+  "Name": "Paso Picacho Group",
+  "ShortName": "Paso Picacho Group",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 375,
+  "PlaceId": 8,
+  "Name": "Group Area",
+  "ShortName": "Group Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 376,
+  "PlaceId": 8,
+  "Name": "Lower Section (sites 1-28)",
+  "ShortName": "Lower Section (sites 1-28)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 377,
+  "PlaceId": 8,
+  "Name": "Middle Section (sites 29-91) & Anza Group)",
+  "ShortName": "Middle Section (sites 29-91) & Anza Group)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 379,
+  "PlaceId": 8,
+  "Name": "Upper Section (sites 92-132) & Portola Group",
+  "ShortName": "Upper Section (sites 92-132) & Portola Group",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 402,
+  "PlaceId": 631,
+  "Name": "City Hotel",
+  "ShortName": "City Hotel",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 403,
+  "PlaceId": 631,
+  "Name": "Fallon Hotel",
+  "ShortName": "Fallon Hotel",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 404,
+  "PlaceId": 633,
+  "Name": "Cosmopolitan Hotel",
+  "ShortName": "Cosmopolitan Hotel",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 405,
+  "PlaceId": 614,
+  "Name": "Ayala Cove Group Picnic Area",
+  "ShortName": "Ayala Cove Group Picnic Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 406,
+  "PlaceId": 614,
+  "Name": "East Bay (sites 1-3)",
+  "ShortName": "East Bay (sites 1-3)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 407,
+  "PlaceId": 614,
+  "Name": "West Garrison (sites 10 & Kayak)",
+  "ShortName": "West Garrison (sites 10 & Kayak)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 408,
+  "PlaceId": 614,
+  "Name": "Ridge (sites 4-6)",
+  "ShortName": "Ridge (sites 4-6)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 409,
+  "PlaceId": 614,
+  "Name": "Sunrise (sites 7-9)",
+  "ShortName": "Sunrise (sites 7-9)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 411,
+  "PlaceId": 616,
+  "Name": "Boat-In Sites 1-16",
+  "ShortName": "Boat-In Sites 1-16",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 417,
+  "PlaceId": 619,
+  "Name": "Campground (sites 1-31)",
+  "ShortName": "Campground (sites 1-31)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 418,
+  "PlaceId": 619,
+  "Name": "Campground (sites 32-57)",
+  "ShortName": "Campground (sites 32-57)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 419,
+  "PlaceId": 620,
+  "Name": "Valley Group Camp",
+  "ShortName": "Valley Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 422,
+  "PlaceId": 621,
+  "Name": "Brannan Island Berth Area",
+  "ShortName": "Brannan Island Berth Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 423,
+  "PlaceId": 621,
+  "Name": "Cottonwood Campground",
+  "ShortName": "Cottonwood Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 424,
+  "PlaceId": 621,
+  "Name": "Sacramento Group Camping",
+  "ShortName": "Sacramento Group Camping",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 425,
+  "PlaceId": 621,
+  "Name": "Olympic Campground",
+  "ShortName": "Olympic Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 426,
+  "PlaceId": 621,
+  "Name": "Ramada Day Use Area",
+  "ShortName": "Ramada Day Use Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 427,
+  "PlaceId": 621,
+  "Name": "Walk In Campground",
+  "ShortName": "Walk In Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 428,
+  "PlaceId": 621,
+  "Name": "Willow Campground",
+  "ShortName": "Willow Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 431,
+  "PlaceId": 624,
+  "Name": "Castle Crags Campground",
+  "ShortName": "Castle Crags Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 432,
+  "PlaceId": 624,
+  "Name": "Riverside Campground",
+  "ShortName": "Riverside Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 433,
+  "PlaceId": 625,
+  "Name": "Caswell Memorial Campground",
+  "ShortName": "Caswell Memorial Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 434,
+  "PlaceId": 625,
+  "Name": "Group Camping",
+  "ShortName": "Group Camping",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 435,
+  "PlaceId": 626,
+  "Name": "Buckeye Point Picnic Area",
+  "ShortName": "Buckeye Point Picnic Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 436,
+  "PlaceId": 626,
+  "Name": "China Camp Group Camping Area",
+  "ShortName": "China Camp Group Camping Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 437,
+  "PlaceId": 626,
+  "Name": "Campground (sites 1-30)",
+  "ShortName": "Campground (sites 1-30)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 439,
+  "PlaceId": 627,
+  "Name": "Rolling M. Ranch Campground",
+  "ShortName": "Rolling M. Ranch Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 440,
+  "PlaceId": 628,
+  "Name": "Cole Creek (sites 1-26)",
+  "ShortName": "Cole Creek (sites 1-26)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 442,
+  "PlaceId": 628,
+  "Name": "Kelsey Creek (sites 27-91)",
+  "ShortName": "Kelsey Creek (sites 27-91)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 443,
+  "PlaceId": 628,
+  "Name": "Lower Bay View (sites 92-112)",
+  "ShortName": "Lower Bay View (sites 92-112)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 444,
+  "PlaceId": 628,
+  "Name": "Upper Bay View (sites 113-147)",
+  "ShortName": "Upper Bay View (sites 113-147)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 445,
+  "PlaceId": 630,
+  "Name": "John L. Whitehead Jr. Campground",
+  "ShortName": "John L. Whitehead Jr. Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 446,
+  "PlaceId": 632,
+  "Name": "River Campground (sites 2-14)",
+  "ShortName": "River Campground (sites 2-14)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 447,
+  "PlaceId": 635,
+  "Name": "Moro Campground",
+  "ShortName": "Moro Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 451,
+  "PlaceId": 637,
+  "Name": "Group Camp",
+  "ShortName": "Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 453,
+  "PlaceId": 637,
+  "Name": "Lower Pine (sites 1-32)",
+  "ShortName": "Lower Pine (sites 1-32)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 454,
+  "PlaceId": 637,
+  "Name": "Beach Camp (sites 141-165)",
+  "ShortName": "Beach Camp (sites 141-165)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 455,
+  "PlaceId": 637,
+  "Name": "Upper Pine (sites 33-88)",
+  "ShortName": "Upper Pine (sites 33-88)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 458,
+  "PlaceId": 637,
+  "Name": "West Ridge Campground (sites 113 - 130)",
+  "ShortName": "West Ridge Campground (sites 113 - 130)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 460,
+  "PlaceId": 638,
+  "Name": "Mill Creek Southern Loop (sites 1-74)",
+  "ShortName": "Mill Creek Southern Loop (sites 1-74)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 461,
+  "PlaceId": 638,
+  "Name": "Mill Creek Northern Loop (sites 75-145)",
+  "ShortName": "Mill Creek Northern Loop (sites 75-145)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 462,
+  "PlaceId": 639,
+  "Name": "North Loop (sites 1-59, 120, 122)",
+  "ShortName": "North Loop (sites 1-59, 120, 122)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 464,
+  "PlaceId": 639,
+  "Name": "South Loop (sites 60-119, 121)",
+  "ShortName": "South Loop (sites 60-119, 121)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 466,
+  "PlaceId": 640,
+  "Name": "Creek Campground (sites 50-107}",
+  "ShortName": "Creek Campground (sites 50-107}",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 467,
+  "PlaceId": 640,
+  "Name": "Ridge Campground (sites 1-49)",
+  "ShortName": "Ridge Campground (sites 1-49)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 468,
+  "PlaceId": 640,
+  "Name": "Splitrock Campground (sites 108-152)",
+  "ShortName": "Splitrock Campground (sites 108-152)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 469,
+  "PlaceId": 641,
+  "Name": "Boat-In Camp Area",
+  "ShortName": "Boat-In Camp Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 472,
+  "PlaceId": 641,
+  "Name": "Lower Eagle Point (sites 34-100)",
+  "ShortName": "Lower Eagle Point (sites 34-100)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 473,
+  "PlaceId": 642,
+  "Name": "Group Camps",
+  "ShortName": "Group Camps",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 475,
+  "PlaceId": 642,
+  "Name": "North Beach Upper (sites 1-23)",
+  "ShortName": "North Beach Upper (sites 1-23)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 478,
+  "PlaceId": 642,
+  "Name": "North Beach Lower (sites 24-90)",
+  "ShortName": "North Beach Lower (sites 24-90)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 481,
+  "PlaceId": 643,
+  "Name": "Beals Point Campground (sites 1-49)",
+  "ShortName": "Beals Point Campground (sites 1-49)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 483,
+  "PlaceId": 643,
+  "Name": "Black Miners Bar",
+  "ShortName": "Black Miners Bar",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 487,
+  "PlaceId": 643,
+  "Name": "Peninsula Campground (sites 1-86)",
+  "ShortName": "Peninsula Campground (sites 1-86)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 488,
+  "PlaceId": 644,
+  "Name": "Fort Tejon Group Site",
+  "ShortName": "Fort Tejon Group Site",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 489,
+  "PlaceId": 645,
+  "Name": "Doe Flat Group Camp",
+  "ShortName": "Doe Flat Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 490,
+  "PlaceId": 645,
+  "Name": "Valley View Campground",
+  "ShortName": "Valley View Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 491,
+  "PlaceId": 646,
+  "Name": "Gaviota Campground",
+  "ShortName": "Gaviota Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 492,
+  "PlaceId": 648,
+  "Name": "George Hatfield Group Camp",
+  "ShortName": "George Hatfield Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 493,
+  "PlaceId": 650,
+  "Name": "River Campground (sites 1-30)",
+  "ShortName": "River Campground (sites 1-30)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 494,
+  "PlaceId": 651,
+  "Name": "Hot Springs Campground (sites 1-36)",
+  "ShortName": "Hot Springs Campground (sites 1-36)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 495,
+  "PlaceId": 651,
+  "Name": "Hot Springs Campground (sites 37-76)",
+  "ShortName": "Hot Springs Campground (sites 37-76)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 498,
+  "PlaceId": 652,
+  "Name": "Francis Beach Campground",
+  "ShortName": "Francis Beach Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 500,
+  "PlaceId": 652,
+  "Name": "Sweetwood Group Camping",
+  "ShortName": "Sweetwood Group Camping",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 502,
+  "PlaceId": 654,
+  "Name": "Azalea Campground",
+  "ShortName": "Azalea Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 503,
+  "PlaceId": 654,
+  "Name": "Wildcat Campground",
+  "ShortName": "Wildcat Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 504,
+  "PlaceId": 655,
+  "Name": "Cowell Campground  South (sites 1-51)",
+  "ShortName": "Cowell Campground  South (sites 1-51)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 505,
+  "PlaceId": 655,
+  "Name": "Cowell Campground North (sites 52-113)",
+  "ShortName": "Cowell Campground North (sites 52-113)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 506,
+  "PlaceId": 656,
+  "Name": "Coe Ranch Campground",
+  "ShortName": "Coe Ranch Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 507,
+  "PlaceId": 657,
+  "Name": "Albee Creek Camp",
+  "ShortName": "Albee Creek Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 508,
+  "PlaceId": 657,
+  "Name": "Baxter Environmental Camp",
+  "ShortName": "Baxter Environmental Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 509,
+  "PlaceId": 657,
+  "Name": "Burlington Camp",
+  "ShortName": "Burlington Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 510,
+  "PlaceId": 657,
+  "Name": "Cuneo Creek Horse Camp",
+  "ShortName": "Cuneo Creek Horse Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 511,
+  "PlaceId": 657,
+  "Name": "Hamilton Barn Environmental Camp",
+  "ShortName": "Hamilton Barn Environmental Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 512,
+  "PlaceId": 657,
+  "Name": "Hidden Springs Camp (sites 1-38, 51-78)",
+  "ShortName": "Hidden Springs Camp (sites 1-38, 51-78)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 513,
+  "PlaceId": 657,
+  "Name": "Hidden Springs Camp (sites 39-50,79-86,142-155)",
+  "ShortName": "Hidden Springs Camp (sites 39-50,79-86,142-155)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 514,
+  "PlaceId": 657,
+  "Name": "Marin Group Camp",
+  "ShortName": "Marin Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 515,
+  "PlaceId": 657,
+  "Name": "Williams Grove Group Camp",
+  "ShortName": "Williams Grove Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 516,
+  "PlaceId": 659,
+  "Name": "Indian Grinding Rock Campground",
+  "ShortName": "Indian Grinding Rock Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 517,
+  "PlaceId": 660,
+  "Name": "Main Loop (sites 1-44, 92-106)",
+  "ShortName": "Main Loop (sites 1-44, 92-106)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 518,
+  "PlaceId": 661,
+  "Name": "Environmental Group Camp Area",
+  "ShortName": "Environmental Group Camp Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 519,
+  "PlaceId": 656,
+  "Name": "Manzanita Point Hike-In Group Camps",
+  "ShortName": "Manzanita Point Hike-In Group Camps",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 520,
+  "PlaceId": 662,
+  "Name": "Bloomer North Fork Trail Camp",
+  "ShortName": "Bloomer North Fork Trail Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 522,
+  "PlaceId": 662,
+  "Name": "Floating Camping Area",
+  "ShortName": "Floating Camping Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 525,
+  "PlaceId": 662,
+  "Name": "Group Boat-In Area",
+  "ShortName": "Group Boat-In Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 526,
+  "PlaceId": 662,
+  "Name": "Lime Saddle Campground",
+  "ShortName": "Lime Saddle Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 527,
+  "PlaceId": 662,
+  "Name": "Lime Saddle Group Camps",
+  "ShortName": "Lime Saddle Group Camps",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 528,
+  "PlaceId": 662,
+  "Name": "Loafer Creek Group Camps",
+  "ShortName": "Loafer Creek Group Camps",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 529,
+  "PlaceId": 663,
+  "Name": "Bobcat Loop (sites 354-390)",
+  "ShortName": "Bobcat Loop (sites 354-390)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 530,
+  "PlaceId": 663,
+  "Name": "Coyote Loop (sites 89-136)",
+  "ShortName": "Coyote Loop (sites 89-136)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 531,
+  "PlaceId": 663,
+  "Name": "Deer Loop (sites 192-202, 271-351)",
+  "ShortName": "Deer Loop (sites 192-202, 271-351)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 532,
+  "PlaceId": 663,
+  "Name": "Group Camp",
+  "ShortName": "Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 533,
+  "PlaceId": 663,
+  "Name": "Group Picnic",
+  "ShortName": "Group Picnic",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 534,
+  "PlaceId": 663,
+  "Name": "Horse Camp",
+  "ShortName": "Horse Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 536,
+  "PlaceId": 663,
+  "Name": "Quail Loop (sites 1-44)",
+  "ShortName": "Quail Loop (sites 1-44)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 537,
+  "PlaceId": 663,
+  "Name": "Roadrunner Loop (sites 391-432)",
+  "ShortName": "Roadrunner Loop (sites 391-432)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 539,
+  "PlaceId": 665,
+  "Name": "Canyon Campground (sites 1-24, 78-133)",
+  "ShortName": "Canyon Campground (sites 1-24, 78-133)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 540,
+  "PlaceId": 676,
+  "Name": "Group Camping Area",
+  "ShortName": "Group Camping Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 541,
+  "PlaceId": 665,
+  "Name": "Canyon Group Camp",
+  "ShortName": "Canyon Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 542,
+  "PlaceId": 665,
+  "Name": "Canyon Campground (sites 25-77, 134-139)",
+  "ShortName": "Canyon Campground (sites 25-77, 134-139)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 543,
+  "PlaceId": 678,
+  "Name": "Meadows Loop (sites 92-148)",
+  "ShortName": "Meadows Loop (sites 92-148)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 544,
+  "PlaceId": 662,
+  "Name": "Bidwell Canyon (sites 40-75)",
+  "ShortName": "Bidwell Canyon (sites 40-75)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 546,
+  "PlaceId": 666,
+  "Name": "Redwood Camp (sites 13-29)",
+  "ShortName": "Redwood Camp (sites 13-29)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 547,
+  "PlaceId": 662,
+  "Name": "Loafer Creek Camp (sites 1-43)",
+  "ShortName": "Loafer Creek Camp (sites 1-43)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 548,
+  "PlaceId": 667,
+  "Name": "Creekside Area",
+  "ShortName": "Creekside Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 549,
+  "PlaceId": 667,
+  "Name": "Derksen Grove",
+  "ShortName": "Derksen Grove",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 550,
+  "PlaceId": 667,
+  "Name": "Huckleberry Area",
+  "ShortName": "Huckleberry Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 551,
+  "PlaceId": 667,
+  "Name": "Stargazers Area",
+  "ShortName": "Stargazers Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 552,
+  "PlaceId": 667,
+  "Name": "Woodfern Area",
+  "ShortName": "Woodfern Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 553,
+  "PlaceId": 668,
+  "Name": "Cleone Group Area",
+  "ShortName": "Cleone Group Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 556,
+  "PlaceId": 668,
+  "Name": "Surfwood Campground",
+  "ShortName": "Surfwood Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 557,
+  "PlaceId": 668,
+  "Name": "East Pinewood  Campground",
+  "ShortName": "East Pinewood  Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 558,
+  "PlaceId": 668,
+  "Name": "West Pinewood Campground",
+  "ShortName": "West Pinewood Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 559,
+  "PlaceId": 669,
+  "Name": "Chute Hill Campground",
+  "ShortName": "Chute Hill Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 561,
+  "PlaceId": 670,
+  "Name": "Group Camp Area",
+  "ShortName": "Group Camp Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 562,
+  "PlaceId": 670,
+  "Name": "Creek Campground (sites 1-41)",
+  "ShortName": "Creek Campground (sites 1-41)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 564,
+  "PlaceId": 672,
+  "Name": "Willow Camps (sites 1-26)",
+  "ShortName": "Willow Camps (sites 1-26)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 565,
+  "PlaceId": 672,
+  "Name": "Bay & Lupine Camps (sites 27-64)",
+  "ShortName": "Bay & Lupine Camps (sites 27-64)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 567,
+  "PlaceId": 674,
+  "Name": "Pioneer Camp",
+  "ShortName": "Pioneer Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 569,
+  "PlaceId": 674,
+  "Name": "Rim Camp (sites 1-62)",
+  "ShortName": "Rim Camp (sites 1-62)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 570,
+  "PlaceId": 676,
+  "Name": "Mcconnell Campground",
+  "ShortName": "Mcconnell Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 571,
+  "PlaceId": 677,
+  "Name": "Campground Section 1 (sites 1-58)",
+  "ShortName": "Campground Section 1 (sites 1-58)",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 572,
+  "PlaceId": 678,
+  "Name": "North Shore Group Camp",
+  "ShortName": "North Shore Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 574,
+  "PlaceId": 679,
+  "Name": "Environmental Camping",
+  "ShortName": "Environmental Camping",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 575,
+  "PlaceId": 662,
+  "Name": "Loafer Creek Horse Campground",
+  "ShortName": "Loafer Creek Horse Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 576,
+  "PlaceId": 679,
+  "Name": "Horse Camps",
+  "ShortName": "Horse Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 577,
+  "PlaceId": 679,
+  "Name": "Islay Creek Campground",
+  "ShortName": "Islay Creek Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 580,
+  "PlaceId": 680,
+  "Name": "Group Sites",
+  "ShortName": "Group Sites",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 581,
+  "PlaceId": 639,
+  "Name": "Doheny Group",
+  "ShortName": "Doheny Group",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 582,
+  "PlaceId": 680,
+  "Name": "Lower Section (sites 1-85)",
+  "ShortName": "Lower Section (sites 1-85)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 583,
+  "PlaceId": 680,
+  "Name": "Upper Section (sites 86-140)",
+  "ShortName": "Upper Section (sites 86-140)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 584,
+  "PlaceId": 681,
+  "Name": "Morro Strand Campground (sites 19-66)",
+  "ShortName": "Morro Strand Campground (sites 19-66)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 585,
+  "PlaceId": 683,
+  "Name": "Live Oak Campground",
+  "ShortName": "Live Oak Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 587,
+  "PlaceId": 681,
+  "Name": "Morro Strand Campground (sites 1-18, 67-81)",
+  "ShortName": "Morro Strand Campground (sites 1-18, 67-81)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 588,
+  "PlaceId": 682,
+  "Name": "Alice Eastwood Group Camps",
+  "ShortName": "Alice Eastwood Group Camps",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 589,
+  "PlaceId": 682,
+  "Name": "Frank Valley Horse Camp",
+  "ShortName": "Frank Valley Horse Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 590,
+  "PlaceId": 682,
+  "Name": "S Rav Camp Area (sites E1-E7)",
+  "ShortName": "S Rav Camp Area (sites E1-E7)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 591,
+  "PlaceId": 683,
+  "Name": "Group Campsites",
+  "ShortName": "Group Campsites",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 592,
+  "PlaceId": 683,
+  "Name": "Juniper Campground",
+  "ShortName": "Juniper Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 593,
+  "PlaceId": 684,
+  "Name": "Idyllwild Campground",
+  "ShortName": "Idyllwild Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 595,
+  "PlaceId": 684,
+  "Name": "Stone Creek Campground",
+  "ShortName": "Stone Creek Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 596,
+  "PlaceId": 685,
+  "Name": "Group Camping Area",
+  "ShortName": "Group Camping Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 597,
+  "PlaceId": 685,
+  "Name": "Campground Southern End (sites 1-43)",
+  "ShortName": "Campground Southern End (sites 1-43)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 598,
+  "PlaceId": 685,
+  "Name": "Campground Northern End (sites 44-111)",
+  "ShortName": "Campground Northern End (sites 44-111)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 600,
+  "PlaceId": 687,
+  "Name": "Cedar Grove Group Camp",
+  "ShortName": "Cedar Grove Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 601,
+  "PlaceId": 687,
+  "Name": "Doane Valley Family Camp",
+  "ShortName": "Doane Valley Family Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 602,
+  "PlaceId": 688,
+  "Name": "Abalone Campground (sites 16-85)",
+  "ShortName": "Abalone Campground (sites 16-85)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 603,
+  "PlaceId": 688,
+  "Name": "Agate Campground (sites 86-124)",
+  "ShortName": "Agate Campground (sites 86-124)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 604,
+  "PlaceId": 688,
+  "Name": "Group Camping Areas",
+  "ShortName": "Group Camping Areas",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 605,
+  "PlaceId": 688,
+  "Name": "Bishop Pine Group Picnic Area",
+  "ShortName": "Bishop Pine Group Picnic Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 606,
+  "PlaceId": 688,
+  "Name": "Penn Creek Campground (sites 1-15)",
+  "ShortName": "Penn Creek Campground (sites 1-15)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 608,
+  "PlaceId": 688,
+  "Name": "Sumeg Group Picnic Area",
+  "ShortName": "Sumeg Group Picnic Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 609,
+  "PlaceId": 690,
+  "Name": "Group Sites A & B",
+  "ShortName": "Group Sites A & B",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 611,
+  "PlaceId": 690,
+  "Name": "South Camp (sites 1-78)",
+  "ShortName": "South Camp (sites 1-78)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 612,
+  "PlaceId": 690,
+  "Name": "Weyland Camp (sites 79-130)",
+  "ShortName": "Weyland Camp (sites 79-130)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 613,
+  "PlaceId": 703,
+  "Name": "Warren Group Camp Area",
+  "ShortName": "Warren Group Camp Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 614,
+  "PlaceId": 703,
+  "Name": "Woodside Upper Loop (sites 71-109)",
+  "ShortName": "Woodside Upper Loop (sites 71-109)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 615,
+  "PlaceId": 691,
+  "Name": "North Beach Campground",
+  "ShortName": "North Beach Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 616,
+  "PlaceId": 691,
+  "Name": "Oceano Camp (sites 1-42)",
+  "ShortName": "Oceano Camp (sites 1-42)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 618,
+  "PlaceId": 691,
+  "Name": "Oceano Camp (sites 43-82)",
+  "ShortName": "Oceano Camp (sites 43-82)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 621,
+  "PlaceId": 692,
+  "Name": "Camp Lisa Group Site",
+  "ShortName": "Camp Lisa Group Site",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 622,
+  "PlaceId": 692,
+  "Name": "Jamison Creek Campground (sites 1-70)",
+  "ShortName": "Jamison Creek Campground (sites 1-70)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 623,
+  "PlaceId": 694,
+  "Name": "La Jolla Group",
+  "ShortName": "La Jolla Group",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 624,
+  "PlaceId": 694,
+  "Name": "Sycamore Campground",
+  "ShortName": "Sycamore Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 625,
+  "PlaceId": 695,
+  "Name": "Redwoods Group Camping Area",
+  "ShortName": "Redwoods Group Camping Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 626,
+  "PlaceId": 695,
+  "Name": "Family Walk in (sites 61-64)",
+  "ShortName": "Family Walk in (sites 61-64)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 628,
+  "PlaceId": 695,
+  "Name": "Portola Campground (sites 1-4, 20-45)",
+  "ShortName": "Portola Campground (sites 1-4, 20-45)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 629,
+  "PlaceId": 695,
+  "Name": "Portola Campground (sites 5-19, 46-53)",
+  "ShortName": "Portola Campground (sites 5-19, 46-53)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 631,
+  "PlaceId": 696,
+  "Name": "Elk Prairie Campground (sites 1-75)",
+  "ShortName": "Elk Prairie Campground (sites 1-75)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 632,
+  "PlaceId": 697,
+  "Name": "Gold Bluffs Beach Campground (sites 1-26)",
+  "ShortName": "Gold Bluffs Beach Campground (sites 1-26)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 633,
+  "PlaceId": 699,
+  "Name": "Refugio Campground",
+  "ShortName": "Refugio Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 634,
+  "PlaceId": 699,
+  "Name": "Group Camping Area",
+  "ShortName": "Group Camping Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 637,
+  "PlaceId": 700,
+  "Name": "Dawn Redwood Group Area",
+  "ShortName": "Dawn Redwood Group Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 638,
+  "PlaceId": 700,
+  "Name": "Oak Flat Upper Section (121-165)",
+  "ShortName": "Oak Flat Upper Section (121-165)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 639,
+  "PlaceId": 700,
+  "Name": "Huckleberry Campground (sites 1-36)",
+  "ShortName": "Huckleberry Campground (sites 1-36)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 642,
+  "PlaceId": 700,
+  "Name": "Madrone Campground (sites 37-76)",
+  "ShortName": "Madrone Campground (sites 37-76)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 644,
+  "PlaceId": 700,
+  "Name": "Oak Flat Lower Section (77-120, 166-170)",
+  "ShortName": "Oak Flat Lower Section (77-120, 166-170)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 645,
+  "PlaceId": 701,
+  "Name": "Group Camping Area",
+  "ShortName": "Group Camping Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 646,
+  "PlaceId": 701,
+  "Name": "Campground (sites 1-30)",
+  "ShortName": "Campground (sites 1-30)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 647,
+  "PlaceId": 702,
+  "Name": "Group Site",
+  "ShortName": "Group Site",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 648,
+  "PlaceId": 703,
+  "Name": "Gerstle Cove Campground (sites 1-30)",
+  "ShortName": "Gerstle Cove Campground (sites 1-30)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 649,
+  "PlaceId": 703,
+  "Name": "Woodside Lower Loop (sites 31-70)",
+  "ShortName": "Woodside Lower Loop (sites 31-70)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 650,
+  "PlaceId": 704,
+  "Name": "Salt Creek Beach Campground (sites 1-30)",
+  "ShortName": "Salt Creek Beach Campground (sites 1-30)",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 651,
+  "PlaceId": 704,
+  "Name": "New Camp (sites 26-50)",
+  "ShortName": "New Camp (sites 26-50)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 653,
+  "PlaceId": 705,
+  "Name": "Creekside Loop (sites 1-25)",
+  "ShortName": "Creekside Loop (sites 1-25)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 654,
+  "PlaceId": 705,
+  "Name": "Devil Gulch Group Camps",
+  "ShortName": "Devil Gulch Group Camps",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 656,
+  "PlaceId": 705,
+  "Name": "Madrone Group Camping",
+  "ShortName": "Madrone Group Camping",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 657,
+  "PlaceId": 705,
+  "Name": "Orchard Hill Loop (sites 26-59)",
+  "ShortName": "Orchard Hill Loop (sites 26-59)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 658,
+  "PlaceId": 705,
+  "Name": "Group Picnic Areas",
+  "ShortName": "Group Picnic Areas",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 659,
+  "PlaceId": 707,
+  "Name": "Tent Group Camp",
+  "ShortName": "Tent Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 661,
+  "PlaceId": 707,
+  "Name": "RV Campground (sites 1-72)",
+  "ShortName": "RV Campground (sites 1-72)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 662,
+  "PlaceId": 707,
+  "Name": "Tent Campground East Section (sites 100-160)",
+  "ShortName": "Tent Campground East Section (sites 100-160)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 664,
+  "PlaceId": 707,
+  "Name": "Tent Campground West Section (sites 73-99)",
+  "ShortName": "Tent Campground West Section (sites 73-99)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 665,
+  "PlaceId": 709,
+  "Name": "Middle Section (sites 1-39, 93-128)",
+  "ShortName": "Middle Section (sites 1-39, 93-128)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 666,
+  "PlaceId": 709,
+  "Name": "Northern Section (sites 130-171)",
+  "ShortName": "Northern Section (sites 130-171)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 667,
+  "PlaceId": 711,
+  "Name": "Basalt Campground (sites 1-79)",
+  "ShortName": "Basalt Campground (sites 1-79)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 668,
+  "PlaceId": 712,
+  "Name": "Bluffs Group Camp",
+  "ShortName": "Bluffs Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 670,
+  "PlaceId": 709,
+  "Name": "Southern Section (sites 40-92)",
+  "ShortName": "Southern Section (sites 40-92)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 671,
+  "PlaceId": 711,
+  "Name": "Group Sites",
+  "ShortName": "Group Sites",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 672,
+  "PlaceId": 711,
+  "Name": "San Luis Creek Campground",
+  "ShortName": "San Luis Creek Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 674,
+  "PlaceId": 712,
+  "Name": "Bluff Camp (sites 1-23)",
+  "ShortName": "Bluff Camp (sites 1-23)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 675,
+  "PlaceId": 712,
+  "Name": "Bluff Camp (sites 120-145)",
+  "ShortName": "Bluff Camp (sites 120-145)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 676,
+  "PlaceId": 712,
+  "Name": "Bluff Camp (sites 146-156)",
+  "ShortName": "Bluff Camp (sites 146-156)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 677,
+  "PlaceId": 712,
+  "Name": "Bluff Camp (sites 157-175)",
+  "ShortName": "Bluff Camp (sites 157-175)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 678,
+  "PlaceId": 712,
+  "Name": "Bluff Camp (sites 24-45)",
+  "ShortName": "Bluff Camp (sites 24-45)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 680,
+  "PlaceId": 712,
+  "Name": "Bluff Camp (sites 46-66)",
+  "ShortName": "Bluff Camp (sites 46-66)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 681,
+  "PlaceId": 712,
+  "Name": "Bluff Camp (sites 67-93)",
+  "ShortName": "Bluff Camp (sites 67-93)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 682,
+  "PlaceId": 712,
+  "Name": "Bluff Camp (sites 94-119)",
+  "ShortName": "Bluff Camp (sites 94-119)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 683,
+  "PlaceId": 712,
+  "Name": "San Mateo Camp (sites 101-140)",
+  "ShortName": "San Mateo Camp (sites 101-140)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 684,
+  "PlaceId": 712,
+  "Name": "San Mateo Camp (sites 141-157)",
+  "ShortName": "San Mateo Camp (sites 141-157)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 685,
+  "PlaceId": 712,
+  "Name": "San Mateo Camp (sites 1-67)",
+  "ShortName": "San Mateo Camp (sites 1-67)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 686,
+  "PlaceId": 712,
+  "Name": "San Mateo Camp (sites 68-100)",
+  "ShortName": "San Mateo Camp (sites 68-100)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 687,
+  "PlaceId": 713,
+  "Name": "Creek Campground Lower Section (sites 36-115)",
+  "ShortName": "Creek Campground Lower Section (sites 36-115)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 688,
+  "PlaceId": 714,
+  "Name": "Overflow (sites A2 - C6)",
+  "ShortName": "Overflow (sites A2 - C6)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 689,
+  "PlaceId": 714,
+  "Name": "Seacliff Campground (sites 1-26)",
+  "ShortName": "Seacliff Campground (sites 1-26)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 694,
+  "PlaceId": 715,
+  "Name": "Silver Strand Northern Section",
+  "ShortName": "Silver Strand Northern Section",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 696,
+  "PlaceId": 715,
+  "Name": "Silver Strand Southern Section",
+  "ShortName": "Silver Strand Southern Section",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 698,
+  "PlaceId": 716,
+  "Name": "Group Camping Area",
+  "ShortName": "Group Camping Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 699,
+  "PlaceId": 716,
+  "Name": "Miller Canyon Group Sites",
+  "ShortName": "Miller Canyon Group Sites",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 700,
+  "PlaceId": 716,
+  "Name": "New Mesa Campground (sites 96-136)",
+  "ShortName": "New Mesa Campground (sites 96-136)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 701,
+  "PlaceId": 716,
+  "Name": "Old Mesa Campground (sites 1-65)",
+  "ShortName": "Old Mesa Campground (sites 1-65)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 703,
+  "PlaceId": 716,
+  "Name": "Old Mesa Campground (sites 66-95)",
+  "ShortName": "Old Mesa Campground (sites 66-95)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 706,
+  "PlaceId": 718,
+  "Name": "Wright's Beach (sites 1-27)",
+  "ShortName": "Wright's Beach (sites 1-27)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 708,
+  "PlaceId": 720,
+  "Name": "Northern End (sites 1-34, 103-130)",
+  "ShortName": "Northern End (sites 1-34, 103-130)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 712,
+  "PlaceId": 720,
+  "Name": "Southern End (sites 153-187)",
+  "ShortName": "Southern End (sites 153-187)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 714,
+  "PlaceId": 720,
+  "Name": "Southern End (sites 131-152, 188-223)",
+  "ShortName": "Southern End (sites 131-152, 188-223)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 715,
+  "PlaceId": 720,
+  "Name": "Northern End (sites 35-102)",
+  "ShortName": "Northern End (sites 35-102)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 717,
+  "PlaceId": 721,
+  "Name": "Redwood Campground",
+  "ShortName": "Redwood Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 718,
+  "PlaceId": 721,
+  "Name": "Rock Creek Campground",
+  "ShortName": "Rock Creek Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 719,
+  "PlaceId": 721,
+  "Name": "Hickey Campground",
+  "ShortName": "Hickey Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 720,
+  "PlaceId": 724,
+  "Name": "dukM\u00e9\u0294em w\u00e1\u0165a Group Camping",
+  "ShortName": "dukM\u00e9\u0294em w\u00e1\u0165a Group Camping",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 722,
+  "PlaceId": 724,
+  "Name": "Picnic Area",
+  "ShortName": "Picnic Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 723,
+  "PlaceId": 724,
+  "Name": "dukM\u00e9\u0294em w\u00e1\u0165a Western Loop (sites 126-175)",
+  "ShortName": "dukM\u00e9\u0294em w\u00e1\u0165a Western Loop (sites 126-175)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 725,
+  "PlaceId": 724,
+  "Name": "dukM\u00e9\u0294em w\u00e1\u0165a Eastern Loop (sites 33-59)",
+  "ShortName": "dukM\u00e9\u0294em w\u00e1\u0165a Eastern Loop (sites 33-59)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 726,
+  "PlaceId": 724,
+  "Name": "dukM\u00e9\u0294em w\u00e1\u0165a Middle Loop (sites 76-125)",
+  "ShortName": "dukM\u00e9\u0294em w\u00e1\u0165a Middle Loop (sites 76-125)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 728,
+  "PlaceId": 725,
+  "Name": "Group Camping Area",
+  "ShortName": "Group Camping Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 729,
+  "PlaceId": 725,
+  "Name": "Group Dailyuse Picnic Area",
+  "ShortName": "Group Dailyuse Picnic Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 731,
+  "PlaceId": 725,
+  "Name": "Sugarloaf Ridge Campground (sites 1-14, 29-50)",
+  "ShortName": "Sugarloaf Ridge Campground (sites 1-14, 29-50)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 733,
+  "PlaceId": 725,
+  "Name": "Sugarloaf Ridge Campground (sites 15-28)",
+  "ShortName": "Sugarloaf Ridge Campground (sites 15-28)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 734,
+  "PlaceId": 726,
+  "Name": "Pines Hollow and Dunes Camp (Sites 38 \u2013 90)",
+  "ShortName": "Pines Hollow and Dunes Camp (Sites 38 \u2013 90)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 735,
+  "PlaceId": 726,
+  "Name": "Sunset Group Area",
+  "ShortName": "Sunset Group Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 737,
+  "PlaceId": 726,
+  "Name": "South Camp (sites 1-37)",
+  "ShortName": "South Camp (sites 1-37)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 738,
+  "PlaceId": 728,
+  "Name": "Tahoe Campground",
+  "ShortName": "Tahoe Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 739,
+  "PlaceId": 730,
+  "Name": "Campground (sites 1-66)",
+  "ShortName": "Campground (sites 1-66)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 741,
+  "PlaceId": 731,
+  "Name": "Lower Loop (sites 1-13)",
+  "ShortName": "Lower Loop (sites 1-13)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 742,
+  "PlaceId": 731,
+  "Name": "Little River Spur (sites 14-30)",
+  "ShortName": "Little River Spur (sites 14-30)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 743,
+  "PlaceId": 731,
+  "Name": "Upper Loop (sites 31-74)",
+  "ShortName": "Upper Loop (sites 31-74)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 744,
+  "PlaceId": 731,
+  "Name": "Group Camping Area",
+  "ShortName": "Group Camping Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 745,
+  "PlaceId": 731,
+  "Name": "Hike in Campground (sites 1-10)",
+  "ShortName": "Hike in Campground (sites 1-10)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 746,
+  "PlaceId": 732,
+  "Name": "Group Camping Area",
+  "ShortName": "Group Camping Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 747,
+  "PlaceId": 732,
+  "Name": "Bridge Campground (sites 1-37)",
+  "ShortName": "Bridge Campground (sites 1-37)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 752,
+  "PlaceId": 620,
+  "Name": "Valley Yurts",
+  "ShortName": "Valley Yurts",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 753,
+  "PlaceId": 621,
+  "Name": "Cabin Colony",
+  "ShortName": "Cabin Colony",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 755,
+  "PlaceId": 631,
+  "Name": "Cottage Colony",
+  "ShortName": "Cottage Colony",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 757,
+  "PlaceId": 634,
+  "Name": "Beach Cottages",
+  "ShortName": "Beach Cottages",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 759,
+  "PlaceId": 654,
+  "Name": "Cabin Colony",
+  "ShortName": "Cabin Colony",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 763,
+  "PlaceId": 669,
+  "Name": "North Bloomfield Cabin Colony",
+  "ShortName": "North Bloomfield Cabin Colony",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 766,
+  "PlaceId": 682,
+  "Name": "S Rav Cabin Area",
+  "ShortName": "S Rav Cabin Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 767,
+  "PlaceId": 690,
+  "Name": "Main Camp (sites 131-188)",
+  "ShortName": "Main Camp (sites 131-188)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 768,
+  "PlaceId": 700,
+  "Name": "Madrone Cabin Area",
+  "ShortName": "Madrone Cabin Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 776,
+  "PlaceId": 2,
+  "Name": "Borrego Palm Canyon (sites 1-52)",
+  "ShortName": "Borrego Palm Canyon (sites 1-52)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 777,
+  "PlaceId": 2,
+  "Name": "Borrego Palm Canyon (sites 90-120)",
+  "ShortName": "Borrego Palm Canyon (sites 90-120)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 779,
+  "PlaceId": 617,
+  "Name": "Lower Loop (sites 1-21)",
+  "ShortName": "Lower Loop (sites 1-21)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 780,
+  "PlaceId": 617,
+  "Name": "Middle Loop (sites 22-47)",
+  "ShortName": "Middle Loop (sites 22-47)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 781,
+  "PlaceId": 617,
+  "Name": "Upper Loop (sites 48-75)",
+  "ShortName": "Upper Loop (sites 48-75)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 782,
+  "PlaceId": 620,
+  "Name": "Ritchey Creek Campground",
+  "ShortName": "Ritchey Creek Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 783,
+  "PlaceId": 622,
+  "Name": "Ben Ries Campground",
+  "ShortName": "Ben Ries Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 785,
+  "PlaceId": 628,
+  "Name": "Group Camping Area",
+  "ShortName": "Group Camping Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 786,
+  "PlaceId": 641,
+  "Name": "Upper Eagle Point (sites 1-33)",
+  "ShortName": "Upper Eagle Point (sites 1-33)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 787,
+  "PlaceId": 713,
+  "Name": "Washburn Campground (sites 201-268)",
+  "ShortName": "Washburn Campground (sites 201-268)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 788,
+  "PlaceId": 713,
+  "Name": "Creek Tent Campground (sites 116-134)",
+  "ShortName": "Creek Tent Campground (sites 116-134)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 789,
+  "PlaceId": 713,
+  "Name": "Creek Campground Upper Section (sites 1-35)",
+  "ShortName": "Creek Campground Upper Section (sites 1-35)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 791,
+  "PlaceId": 660,
+  "Name": "Outer Loop (sites 45-60, 76-91)",
+  "ShortName": "Outer Loop (sites 45-60, 76-91)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 792,
+  "PlaceId": 657,
+  "Name": "Hidden Springs Camp (sites 87-141)",
+  "ShortName": "Hidden Springs Camp (sites 87-141)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 793,
+  "PlaceId": 663,
+  "Name": "Quail Loop (sites 45-88)",
+  "ShortName": "Quail Loop (sites 45-88)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 794,
+  "PlaceId": 663,
+  "Name": "Coyote Loop (sites 137-190)",
+  "ShortName": "Coyote Loop (sites 137-190)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 795,
+  "PlaceId": 663,
+  "Name": "Deer Loop (sites 221-270)",
+  "ShortName": "Deer Loop (sites 221-270)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 797,
+  "PlaceId": 662,
+  "Name": "Bidwell Canyon (sites 1-39)",
+  "ShortName": "Bidwell Canyon (sites 1-39)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 798,
+  "PlaceId": 662,
+  "Name": "Loafer Creek Camp (sites 44-81)",
+  "ShortName": "Loafer Creek Camp (sites 44-81)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 799,
+  "PlaceId": 662,
+  "Name": "Loafer Creek Camp (sites 82-137)",
+  "ShortName": "Loafer Creek Camp (sites 82-137)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 802,
+  "PlaceId": 677,
+  "Name": "Campground Section 3 (sites 117-174)",
+  "ShortName": "Campground Section 3 (sites 117-174)",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 803,
+  "PlaceId": 677,
+  "Name": "Campground Section 2 (sites 59-116)",
+  "ShortName": "Campground Section 2 (sites 59-116)",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 882,
+  "PlaceId": 620,
+  "Name": "Cabin Colony",
+  "ShortName": "Cabin Colony",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 889,
+  "PlaceId": 629,
+  "Name": "Cabin Colony",
+  "ShortName": "Cabin Colony",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 903,
+  "PlaceId": 660,
+  "Name": "Redwoods Cabin Area",
+  "ShortName": "Redwoods Cabin Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 908,
+  "PlaceId": 675,
+  "Name": "Memorial Cabin Area",
+  "ShortName": "Memorial Cabin Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 914,
+  "PlaceId": 696,
+  "Name": "Meadow Cabin Colony",
+  "ShortName": "Meadow Cabin Colony",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 918,
+  "PlaceId": 704,
+  "Name": "Mecca Beach Campground (sites 106-159)",
+  "ShortName": "Mecca Beach Campground (sites 106-159)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 919,
+  "PlaceId": 706,
+  "Name": "Madrone Cabin Area",
+  "ShortName": "Madrone Cabin Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 920,
+  "PlaceId": 708,
+  "Name": "Vintage Trailer",
+  "ShortName": "Vintage Trailer",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 962,
+  "PlaceId": 1090,
+  "Name": "Benicia SRA",
+  "ShortName": "Benicia SRA",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 965,
+  "PlaceId": 1093,
+  "Name": "Irvine Finch Access",
+  "ShortName": "Irvine Finch Access",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1103,
+  "PlaceId": 1235,
+  "Name": "Westport-Union Landing SB",
+  "ShortName": "Westport-Union Landing SB",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1104,
+  "PlaceId": 1236,
+  "Name": "Wilder Ranch SP",
+  "ShortName": "Wilder Ranch SP",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1111,
+  "PlaceId": 1085,
+  "Name": "Bullfrog Pond Campground",
+  "ShortName": "Bullfrog Pond Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1119,
+  "PlaceId": 678,
+  "Name": "Rocky Point and Mono Loops (sites 1-37)",
+  "ShortName": "Rocky Point and Mono Loops (sites 1-37)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1120,
+  "PlaceId": 678,
+  "Name": "Fort Miller and Dumna Strands Loops (sites 38-84)",
+  "ShortName": "Fort Miller and Dumna Strands Loops (sites 38-84)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1121,
+  "PlaceId": 678,
+  "Name": "Valley Oak Loop (sites 85-90)",
+  "ShortName": "Valley Oak Loop (sites 85-90)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1122,
+  "PlaceId": 663,
+  "Name": "Deer Loop (sites 203-220, 283-317)",
+  "ShortName": "Deer Loop (sites 203-220, 283-317)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1128,
+  "PlaceId": 1107,
+  "Name": "Campground",
+  "ShortName": "Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1129,
+  "PlaceId": 643,
+  "Name": "Beals Point Campground (sites 50-69)",
+  "ShortName": "Beals Point Campground (sites 50-69)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1130,
+  "PlaceId": 666,
+  "Name": "Ocean Camp (sites 1-12)",
+  "ShortName": "Ocean Camp (sites 1-12)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1131,
+  "PlaceId": 704,
+  "Name": "Corvina Beach Campground (sites 1-35)",
+  "ShortName": "Corvina Beach Campground (sites 1-35)",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1132,
+  "PlaceId": 645,
+  "Name": "Oak Point Campground",
+  "ShortName": "Oak Point Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1937,
+  "PlaceId": 1074,
+  "Name": "Crystal Springs Campground",
+  "ShortName": "Crystal Springs Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1938,
+  "PlaceId": 1074,
+  "Name": "Horr Pond Campground",
+  "ShortName": "Horr Pond Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1939,
+  "PlaceId": 1074,
+  "Name": "Ja She Creek Campground",
+  "ShortName": "Ja She Creek Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1940,
+  "PlaceId": 1077,
+  "Name": "Trail Camp",
+  "ShortName": "Trail Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1941,
+  "PlaceId": 1085,
+  "Name": "Mannings Flat #1",
+  "ShortName": "Mannings Flat #1",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1942,
+  "PlaceId": 1085,
+  "Name": "Mannings Flat #2",
+  "ShortName": "Mannings Flat #2",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1943,
+  "PlaceId": 1085,
+  "Name": "Tom King",
+  "ShortName": "Tom King",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1944,
+  "PlaceId": 1090,
+  "Name": "En Route Parking Lot",
+  "ShortName": "En Route Parking Lot",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1945,
+  "PlaceId": 3,
+  "Name": "Alder Trail Camp Sites",
+  "ShortName": "Alder Trail Camp Sites",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1947,
+  "PlaceId": 3,
+  "Name": "Jay Camp Bike-In Sites",
+  "ShortName": "Jay Camp Bike-In Sites",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1948,
+  "PlaceId": 3,
+  "Name": "Jay Trail Camp",
+  "ShortName": "Jay Trail Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1949,
+  "PlaceId": 3,
+  "Name": "Lane Trail Camp Sites",
+  "ShortName": "Lane Trail Camp Sites",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1950,
+  "PlaceId": 3,
+  "Name": "Rancho Del Oso Horse Camp",
+  "ShortName": "Rancho Del Oso Horse Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1951,
+  "PlaceId": 3,
+  "Name": "Sunset Trail Camp Sites",
+  "ShortName": "Sunset Trail Camp Sites",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1952,
+  "PlaceId": 3,
+  "Name": "Twin Redwoods Trail Camp",
+  "ShortName": "Twin Redwoods Trail Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1953,
+  "PlaceId": 624,
+  "Name": "Enroute",
+  "ShortName": "Enroute",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1954,
+  "PlaceId": 624,
+  "Name": "Flume Environmental Camp",
+  "ShortName": "Flume Environmental Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1955,
+  "PlaceId": 624,
+  "Name": "Lippencott Environmental Camp",
+  "ShortName": "Lippencott Environmental Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1956,
+  "PlaceId": 1111,
+  "Name": "Frog Flat",
+  "ShortName": "Frog Flat",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1957,
+  "PlaceId": 1111,
+  "Name": "Main Camp Site",
+  "ShortName": "Main Camp Site",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1958,
+  "PlaceId": 1111,
+  "Name": "Waterman Gap Trail",
+  "ShortName": "Waterman Gap Trail",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1959,
+  "PlaceId": 632,
+  "Name": "Colusa",
+  "ShortName": "Colusa",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1960,
+  "PlaceId": 636,
+  "Name": "Deer Canyon",
+  "ShortName": "Deer Canyon",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1961,
+  "PlaceId": 7,
+  "Name": "Cedar Grove Volunteer Camp",
+  "ShortName": "Cedar Grove Volunteer Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1962,
+  "PlaceId": 7,
+  "Name": "Merigan Volunteer Camp",
+  "ShortName": "Merigan Volunteer Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1963,
+  "PlaceId": 7,
+  "Name": "Mickey James Volunteer Camp",
+  "ShortName": "Mickey James Volunteer Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1964,
+  "PlaceId": 7,
+  "Name": "Stonewall Mine Volunteer Camp",
+  "ShortName": "Stonewall Mine Volunteer Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1965,
+  "PlaceId": 8,
+  "Name": "En Route Parking Lot",
+  "ShortName": "En Route Parking Lot",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1966,
+  "PlaceId": 642,
+  "Name": "En Route Parking Lot",
+  "ShortName": "En Route Parking Lot",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1967,
+  "PlaceId": 643,
+  "Name": "Averys Pond",
+  "ShortName": "Averys Pond",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1968,
+  "PlaceId": 643,
+  "Name": "Granite Bay",
+  "ShortName": "Granite Bay",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1969,
+  "PlaceId": 1126,
+  "Name": "Reef Campground",
+  "ShortName": "Reef Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1971,
+  "PlaceId": 1136,
+  "Name": "ADA Camping/Lower Ranch",
+  "ShortName": "ADA Camping/Lower Ranch",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1972,
+  "PlaceId": 1136,
+  "Name": "Upper Ranch CGs (4-wheeled vhcls ONLY, non-ATV's)",
+  "ShortName": "Upper Ranch CGs (4-wheeled vhcls ONLY, non-ATV's)",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1973,
+  "PlaceId": 1136,
+  "Name": "Hudner Ranch Primitive CG (4X4) Recreation",
+  "ShortName": "Hudner Ranch Primitive CG (4X4) Recreation",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1976,
+  "PlaceId": 1136,
+  "Name": "Walnut CG/Lower Ranch (MC & ATV ONLY)",
+  "ShortName": "Walnut CG/Lower Ranch (MC & ATV ONLY)",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1977,
+  "PlaceId": 1137,
+  "Name": "Dry Lagoon E-Camp",
+  "ShortName": "Dry Lagoon E-Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1978,
+  "PlaceId": 1137,
+  "Name": "Stone Lagoon Boat-In Campground",
+  "ShortName": "Stone Lagoon Boat-In Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1979,
+  "PlaceId": 657,
+  "Name": "Johnson Trail Camp",
+  "ShortName": "Johnson Trail Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1980,
+  "PlaceId": 657,
+  "Name": "Trail Camp Bull Creek",
+  "ShortName": "Trail Camp Bull Creek",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1981,
+  "PlaceId": 657,
+  "Name": "Trail Camp Grasshopper",
+  "ShortName": "Trail Camp Grasshopper",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1982,
+  "PlaceId": 657,
+  "Name": "Trail Camp Hansen Ridge",
+  "ShortName": "Trail Camp Hansen Ridge",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1983,
+  "PlaceId": 657,
+  "Name": "Trail Camp Whiskey Flat",
+  "ShortName": "Trail Camp Whiskey Flat",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1984,
+  "PlaceId": 657,
+  "Name": "Visitor Center Host Area",
+  "ShortName": "Visitor Center Host Area",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1985,
+  "PlaceId": 1138,
+  "Name": "Aliklik Campground",
+  "ShortName": "Aliklik Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1986,
+  "PlaceId": 1138,
+  "Name": "ATV Campground",
+  "ShortName": "ATV Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1987,
+  "PlaceId": 1138,
+  "Name": "Circle Canyon Campground",
+  "ShortName": "Circle Canyon Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1988,
+  "PlaceId": 1138,
+  "Name": "Edison Campground",
+  "ShortName": "Edison Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1989,
+  "PlaceId": 1138,
+  "Name": "Honey Valley Group Camp",
+  "ShortName": "Honey Valley Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1990,
+  "PlaceId": 1138,
+  "Name": "Lane Ranch Campground",
+  "ShortName": "Lane Ranch Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1991,
+  "PlaceId": 1138,
+  "Name": "Lower Scrub Oak Campground",
+  "ShortName": "Lower Scrub Oak Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1992,
+  "PlaceId": 1138,
+  "Name": "Smith Forks Campground",
+  "ShortName": "Smith Forks Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1993,
+  "PlaceId": 1138,
+  "Name": "Sterling Campground",
+  "ShortName": "Sterling Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1994,
+  "PlaceId": 1138,
+  "Name": "Upper Scrub Oak Campground",
+  "ShortName": "Upper Scrub Oak Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 1995,
+  "PlaceId": 662,
+  "Name": "Bloomer Knoll boat-in campground",
+  "ShortName": "Bloomer Knoll boat-in campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1996,
+  "PlaceId": 662,
+  "Name": "Bloomer Point boat-in campground",
+  "ShortName": "Bloomer Point boat-in campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1997,
+  "PlaceId": 662,
+  "Name": "Craig Saddle boat-in campground",
+  "ShortName": "Craig Saddle boat-in campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1998,
+  "PlaceId": 662,
+  "Name": "Foreman Creek boat-in campground",
+  "ShortName": "Foreman Creek boat-in campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 1999,
+  "PlaceId": 662,
+  "Name": "Goat Ranch boat-in campground",
+  "ShortName": "Goat Ranch boat-in campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2000,
+  "PlaceId": 663,
+  "Name": "Bernasconi Undeveloped Group Camp",
+  "ShortName": "Bernasconi Undeveloped Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2001,
+  "PlaceId": 663,
+  "Name": "Deer Loop (sites 318-353)",
+  "ShortName": "Deer Loop (sites 318-353)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2002,
+  "PlaceId": 665,
+  "Name": "Leo Carrillo Hike & Bike",
+  "ShortName": "Leo Carrillo Hike & Bike",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2003,
+  "PlaceId": 667,
+  "Name": "Deer Meadow Group Camp",
+  "ShortName": "Deer Meadow Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2004,
+  "PlaceId": 671,
+  "Name": "Manchester",
+  "ShortName": "Manchester",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2005,
+  "PlaceId": 674,
+  "Name": "Enroute",
+  "ShortName": "Enroute",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2006,
+  "PlaceId": 674,
+  "Name": "Headwaters Camp",
+  "ShortName": "Headwaters Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2007,
+  "PlaceId": 683,
+  "Name": "Junction Campground",
+  "ShortName": "Junction Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2008,
+  "PlaceId": 682,
+  "Name": "Bootjack Campground 15-sites",
+  "ShortName": "Bootjack Campground 15-sites",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2009,
+  "PlaceId": 682,
+  "Name": "Pantoll Campgroup 16 Sites",
+  "ShortName": "Pantoll Campgroup 16 Sites",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2010,
+  "PlaceId": 684,
+  "Name": "Little Round Valley",
+  "ShortName": "Little Round Valley",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2011,
+  "PlaceId": 684,
+  "Name": "Round Valley",
+  "ShortName": "Round Valley",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2012,
+  "PlaceId": 684,
+  "Name": "Strawberry Junction Campground",
+  "ShortName": "Strawberry Junction Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2013,
+  "PlaceId": 684,
+  "Name": "Tamarack Valley",
+  "ShortName": "Tamarack Valley",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2014,
+  "PlaceId": 1174,
+  "Name": "Navarro Beach",
+  "ShortName": "Navarro Beach",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2015,
+  "PlaceId": 1174,
+  "Name": "Paul M. Dimmick Campground",
+  "ShortName": "Paul M. Dimmick Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2016,
+  "PlaceId": 686,
+  "Name": "Oceano Dunes SVRA",
+  "ShortName": "Oceano Dunes SVRA",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2017,
+  "PlaceId": 1175,
+  "Name": "112 Primitive/Undeveloped Sites",
+  "ShortName": "112 Primitive/Undeveloped Sites",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2018,
+  "PlaceId": 688,
+  "Name": "Hike & Bike campground",
+  "ShortName": "Hike & Bike campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2019,
+  "PlaceId": 688,
+  "Name": "Patricks Point SP Maintenance Yard",
+  "ShortName": "Patricks Point SP Maintenance Yard",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2021,
+  "PlaceId": 1181,
+  "Name": "4-S Beach Boat-In Camp and Drive-In",
+  "ShortName": "4-S Beach Boat-In Camp and Drive-In",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2022,
+  "PlaceId": 1181,
+  "Name": "Carrizo Boat-In Camp",
+  "ShortName": "Carrizo Boat-In Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2023,
+  "PlaceId": 1181,
+  "Name": "Drive-In Group Site",
+  "ShortName": "Drive-In Group Site",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2024,
+  "PlaceId": 1181,
+  "Name": "Group Canoe Camp",
+  "ShortName": "Group Canoe Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2025,
+  "PlaceId": 1181,
+  "Name": "Main Campground - 54 Primitive/Undeveloped sites",
+  "ShortName": "Main Campground - 54 Primitive/Undeveloped sites",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2026,
+  "PlaceId": 1181,
+  "Name": "Outpost Boat-In Camp",
+  "ShortName": "Outpost Boat-In Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2027,
+  "PlaceId": 1181,
+  "Name": "Paddlewheel Boat-In Camp",
+  "ShortName": "Paddlewheel Boat-In Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2028,
+  "PlaceId": 1181,
+  "Name": "Taylor Lake Boat-In Camp",
+  "ShortName": "Taylor Lake Boat-In Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2029,
+  "PlaceId": 694,
+  "Name": "Danielson Multi Use Area",
+  "ShortName": "Danielson Multi Use Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2030,
+  "PlaceId": 694,
+  "Name": "Point Mugu-La Jolla Walk-In Camp",
+  "ShortName": "La Jolla Walk-In Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2031,
+  "PlaceId": 694,
+  "Name": "Thornhill Broome Campground",
+  "ShortName": "Thornhill Broome Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2032,
+  "PlaceId": 695,
+  "Name": "Hike and Bike Campsites",
+  "ShortName": "Hike and Bike Campsites",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2034,
+  "PlaceId": 695,
+  "Name": "Slate Creek Trail Camp Sites",
+  "ShortName": "Slate Creek Trail Camp Sites",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2035,
+  "PlaceId": 1192,
+  "Name": "Honeymoon Hogan",
+  "ShortName": "Honeymoon Hogan",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2037,
+  "PlaceId": 1192,
+  "Name": "Park Campground",
+  "ShortName": "Park Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2038,
+  "PlaceId": 1194,
+  "Name": "Ricardo Campground",
+  "ShortName": "Ricardo Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2039,
+  "PlaceId": 700,
+  "Name": "Richardson Grove Maintenance Yard",
+  "ShortName": "Richardson Grove Maintenance Yard",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2040,
+  "PlaceId": 702,
+  "Name": "50 Primitive/Undeveloped sites",
+  "ShortName": "50 Primitive/Undeveloped sites",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2041,
+  "PlaceId": 703,
+  "Name": "Hike and Bike Campsites",
+  "ShortName": "Hike and Bike Campsites",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2042,
+  "PlaceId": 703,
+  "Name": "Overflow Camping",
+  "ShortName": "Overflow Camping",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2043,
+  "PlaceId": 704,
+  "Name": "Headquarters Hookup (sites 2-15)",
+  "ShortName": "Headquarters Hookup (sites 2-15)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2045,
+  "PlaceId": 709,
+  "Name": "Grunion Run Group Camp",
+  "ShortName": "Grunion Run Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2046,
+  "PlaceId": 711,
+  "Name": "Los Banos Creek  Campground",
+  "ShortName": "Los Banos Creek  Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2047,
+  "PlaceId": 711,
+  "Name": "Medeiros Campground",
+  "ShortName": "Medeiros Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2049,
+  "PlaceId": 1212,
+  "Name": "Anderson Camp",
+  "ShortName": "Anderson Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2050,
+  "PlaceId": 1212,
+  "Name": "Barn",
+  "ShortName": "Barn",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2051,
+  "PlaceId": 1212,
+  "Name": "Barnside Camps",
+  "ShortName": "Barnside Camps",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2052,
+  "PlaceId": 1212,
+  "Name": "Bear Harbor Camp",
+  "ShortName": "Bear Harbor Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2053,
+  "PlaceId": 1212,
+  "Name": "Jones Beach Camp",
+  "ShortName": "Jones Beach Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2054,
+  "PlaceId": 1212,
+  "Name": "Little Jackass Creek Camp",
+  "ShortName": "Little Jackass Creek Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2055,
+  "PlaceId": 1212,
+  "Name": "Needle Rock Visitor Center Host",
+  "ShortName": "Needle Rock Visitor Center Host",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2056,
+  "PlaceId": 1212,
+  "Name": "Orchard Camp",
+  "ShortName": "Orchard Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2057,
+  "PlaceId": 1212,
+  "Name": "Railroad Camp",
+  "ShortName": "Railroad Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2058,
+  "PlaceId": 1212,
+  "Name": "Streamside Camp",
+  "ShortName": "Streamside Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2059,
+  "PlaceId": 1212,
+  "Name": "Usal Beach",
+  "ShortName": "Usal Beach",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2060,
+  "PlaceId": 1212,
+  "Name": "Wheeler Camp",
+  "ShortName": "Wheeler Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2061,
+  "PlaceId": 718,
+  "Name": "Bodega Dunes",
+  "ShortName": "Bodega Dunes",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2062,
+  "PlaceId": 718,
+  "Name": "Pomo Canyon Environmental Camp",
+  "ShortName": "Pomo Canyon Environmental Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2063,
+  "PlaceId": 718,
+  "Name": "Willow Creek Environmental Camp",
+  "ShortName": "Willow Creek Environmental Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2065,
+  "PlaceId": 1218,
+  "Name": "West Ridge Trail Camp",
+  "ShortName": "West Ridge Trail Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2066,
+  "PlaceId": 1223,
+  "Name": "Musch Camp Hike-In, Bike-In & Equestrian Camp",
+  "ShortName": "Musch Camp Hike-In, Bike-In & Equestrian Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2067,
+  "PlaceId": 731,
+  "Name": "Enroute Campsites",
+  "ShortName": "Enroute Campsites",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2068,
+  "PlaceId": 1235,
+  "Name": "Westport Union Landing SB Howard Creek North",
+  "ShortName": "Westport Union Landing SB Howard Creek North",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2069,
+  "PlaceId": 1235,
+  "Name": "Westport Union Landing SB Howard Creek South",
+  "ShortName": "Westport Union Landing SB Howard Creek South",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2070,
+  "PlaceId": 1235,
+  "Name": "Westport-Union Landing SB \u2013 Abalone Point",
+  "ShortName": "Westport-Union Landing SB \u2013 Abalone Point",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2086,
+  "PlaceId": 616,
+  "Name": "Mineral Bar",
+  "ShortName": "Mineral Bar",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2087,
+  "PlaceId": 616,
+  "Name": "Ruck-a-chucky",
+  "ShortName": "Ruck-a-chucky",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2092,
+  "PlaceId": 690,
+  "Name": "Day Use Lot 3",
+  "ShortName": "Day Use Lot 3",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2093,
+  "PlaceId": 690,
+  "Name": "Day Use Lot 4",
+  "ShortName": "Day Use Lot 4",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2094,
+  "PlaceId": 704,
+  "Name": "Mecca Beach Campground (sites 51-105)",
+  "ShortName": "Mecca Beach Campground (sites 51-105)",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2100,
+  "PlaceId": 720,
+  "Name": "North Loop (Group site)",
+  "ShortName": "North Loop (Group site)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2116,
+  "PlaceId": 3,
+  "Name": "Huckleberry Tent Cabins",
+  "ShortName": "Huckleberry Tent Cabins",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2118,
+  "PlaceId": 1136,
+  "Name": "Lower Ranch Campgrounds (MC & ATV ONLY)",
+  "ShortName": "Lower Ranch Campgrounds (MC & ATV ONLY)",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2119,
+  "PlaceId": 1138,
+  "Name": "Cottonwood Campground",
+  "ShortName": "Cottonwood Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2120,
+  "PlaceId": 678,
+  "Name": "Horse Camp",
+  "ShortName": "Horse Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2128,
+  "PlaceId": 732,
+  "Name": "Kopta Canoe In",
+  "ShortName": "Kopta Canoe In",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2136,
+  "PlaceId": 712,
+  "Name": "San Mateo Group Site",
+  "ShortName": "San Mateo Group Site",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2143,
+  "PlaceId": 622,
+  "Name": "Butano Trail Camp",
+  "ShortName": "Butano Trail Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2145,
+  "PlaceId": 636,
+  "Name": "Upper Moro Campground",
+  "ShortName": "Upper Moro Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2146,
+  "PlaceId": 636,
+  "Name": "Lower Moro Campground",
+  "ShortName": "Lower Moro Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2147,
+  "PlaceId": 656,
+  "Name": "Poverty Flat Hike-In Group Camp",
+  "ShortName": "Poverty Flat Hike-In Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2149,
+  "PlaceId": 614,
+  "Name": "East Group Garrison Picnic Area",
+  "ShortName": "East Group Garrison Picnic Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2150,
+  "PlaceId": 688,
+  "Name": "Agate Cabin Area",
+  "ShortName": "Agate Cabin Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2151,
+  "PlaceId": 2,
+  "Name": "Borrego Palm Canyon Group (G1-G5)",
+  "ShortName": "Borrego Palm Canyon Group (G1-G5)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2153,
+  "PlaceId": 1103,
+  "Name": "Sunrise Point Campgrounds",
+  "ShortName": "Sunrise Point Campgrounds",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2154,
+  "PlaceId": 637,
+  "Name": "East Ridge Campground (sites 91-112)",
+  "ShortName": "East Ridge Campground (sites 91-112)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2155,
+  "PlaceId": 614,
+  "Name": "North Garrison Group Camp",
+  "ShortName": "North Garrison Group Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2156,
+  "PlaceId": 7,
+  "Name": "Paso Picacho Cabins",
+  "ShortName": "Paso Picacho Cabins",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2157,
+  "PlaceId": 635,
+  "Name": "Deer Canyon",
+  "ShortName": "Deer Canyon",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2158,
+  "PlaceId": 635,
+  "Name": "Upper Moro Campground",
+  "ShortName": "Upper Moro Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2159,
+  "PlaceId": 635,
+  "Name": "Lower Moro Campground",
+  "ShortName": "Lower Moro Campground",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2160,
+  "PlaceId": 1246,
+  "Name": "Enderts beach",
+  "ShortName": "Enderts beach (Crescent beach overlook)",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2161,
+  "PlaceId": 1247,
+  "Name": "Enderts beach",
+  "ShortName": "Enderts beach (Crescent beach overlook)",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2162,
+  "PlaceId": 6,
+  "Name": "Enroute Campsites",
+  "ShortName": "Enroute Campsites",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2169,
+  "PlaceId": 626,
+  "Name": "Weber Point Picnic Area",
+  "ShortName": "Weber Point Picnic Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2170,
+  "PlaceId": 731,
+  "Name": "Hike/Bike Campsite",
+  "ShortName": "Hike/Bike Campsite",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2171,
+  "PlaceId": 674,
+  "Name": "Group Campground NORTH",
+  "ShortName": "Group Campground NORTH",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2172,
+  "PlaceId": 674,
+  "Name": "Group Campground SOUTH",
+  "ShortName": "Group Campground SOUTH",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2173,
+  "PlaceId": 668,
+  "Name": "Hike/Bike Campsite",
+  "ShortName": "Hike/Bike Campsite",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2174,
+  "PlaceId": 701,
+  "Name": "Hike/Bike Campsite",
+  "ShortName": "Hike/Bike Campsite",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2175,
+  "PlaceId": 646,
+  "Name": "Hike/Bike Campsite",
+  "ShortName": "Hike/Bike Campsite",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2176,
+  "PlaceId": 8,
+  "Name": "Hike/Bike Campsite",
+  "ShortName": "Hike/Bike Campsite",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2177,
+  "PlaceId": 699,
+  "Name": "Hike and Bike",
+  "ShortName": "Hike and Bike",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2178,
+  "PlaceId": 688,
+  "Name": "Lookout Rock Picnic Area",
+  "ShortName": "Lookout Rock Picnic Area",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2179,
+  "PlaceId": 1258,
+  "Name": "Loafer Creek Glamping",
+  "ShortName": "Loafer Creek Glamping",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2181,
+  "PlaceId": 1260,
+  "Name": "Beals Point Campground Glamping",
+  "ShortName": "Beals Point Campground Glamping",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2182,
+  "PlaceId": 1260,
+  "Name": "Peninsula Campground Glamping",
+  "ShortName": "Peninsula Campground Glamping",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2183,
+  "PlaceId": 654,
+  "Name": "Hike/Bike Campsite",
+  "ShortName": "Hike/Bike Campsite",
+  "FacilityType": 2,
+  "AllowWebBooking": false
+ },
+ {
+  "FacilityId": 2184,
+  "PlaceId": 670,
+  "Name": "Lower Loop (sites 42-63)",
+  "ShortName": "Lower Loop (sites 42-63)",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2185,
+  "PlaceId": 680,
+  "Name": "Morro Lottery sites",
+  "ShortName": "Morro Lottery sites",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2186,
+  "PlaceId": 674,
+  "Name": "Lottery Campsites",
+  "ShortName": "Lottery Campsites",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2187,
+  "PlaceId": 674,
+  "Name": "Lottery Mini Group sites",
+  "ShortName": "Lottery Mini Group sites",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2188,
+  "PlaceId": 712,
+  "Name": "San Mateo Glamping Tents by The Holidays",
+  "ShortName": "San Mateo Glamping Tents by The Holidays",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2191,
+  "PlaceId": 1220,
+  "Name": "Tolowa Dunes Environmental Camp",
+  "ShortName": "Tolowa Dunes Environmental Camp",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ },
+ {
+  "FacilityId": 2192,
+  "PlaceId": 660,
+  "Name": "Hike/Bike Campsites",
+  "ShortName": "Hike/Bike Campsites",
+  "FacilityType": 2,
+  "AllowWebBooking": true
+ }
+]

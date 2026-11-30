@@ -8,9 +8,9 @@ Inputs (not committed, see README "Refreshing fixtures"):
   research/ridb_export/      unzipped RIDBFullExport_V1_CSV.zip
 
 Outputs:
-  tests/fixtures/json_api/<id>.json   JSON API campsite list (rate tables stripped to save space)
-  tests/fixtures/ridb/<id>.json       {"facility": {...}, "campsites": [...]} from the real RIDB API
-  tests/fixtures/ridb_export.zip      small bulk export containing only the fixture campgrounds
+  tests/fixtures/recgov/json_api/<id>.json   JSON API campsite list (rate tables stripped to save space)
+  tests/fixtures/recgov/ridb/<id>.json       {"facility": {...}, "campsites": [...]} from the real RIDB API
+  tests/fixtures/recgov/ridb_export.zip      small bulk export containing only the fixture campgrounds
 
 Usage: python3 tools/build_fixtures.py [ID ...]
 """
@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RESEARCH = ROOT / "research"
 EXPORT = RESEARCH / "ridb_export"
-FIX = ROOT / "tests" / "fixtures"
+FIX = ROOT / "tests" / "fixtures" / "recgov"
 DEFAULT_IDS = ["232805", "10124502", "234039"]
 STRIP_JSON_KEYS = {"rates", "fee_templates", "price_range"}
 STRIP_FAC_KEYS = {"FacilityDescription", "FacilityDirections", "FacilityUseFeeDescription", "Keywords"}

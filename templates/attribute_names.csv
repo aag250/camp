@@ -1,0 +1,382 @@
+provider,kind,name,count
+ca,attribute,Bathroom Type,1
+ca,attribute,BBQ,1
+ca,attribute,Campfire Allowed,1
+ca,attribute,Driveway Grade,1
+ca,attribute,Driveway Surface,1
+ca,attribute,Electricity Hookup,1
+ca,attribute,Fire Pit (Fire Ring Only),1
+ca,attribute,Fire Ring w/ Grill,1
+ca,attribute,Food Locker,1
+ca,attribute,Grills/Fire Ring,1
+ca,attribute,Hook Up Type,1
+ca,attribute,Hot Water,1
+ca,attribute,Pad Length,1
+ca,attribute,Pets Allowed,1
+ca,attribute,Picnic Table,1
+ca,attribute,Proximity to Water,1
+ca,attribute,Sewer Hookup,1
+ca,attribute,Shade,1
+ca,attribute,Shower Type,1
+ca,attribute,Site Height/Overhead Clearance,1
+ca,attribute,Site Length(Camp Space/Unit Max Length),1
+ca,attribute,Site Reserve Type,1
+ca,attribute,Site Width (Camp Space/Unit Max Width),1
+ca,attribute,Standard Campsite,1
+ca,attribute,Tent Pad Length,1
+ca,attribute,Tent Pad Width,1
+ca,attribute,Toilet Type,1
+ca,attribute,Water Hookup,1
+us,attribute,,84
+us,attribute,Accessibility,6964
+us,attribute,ACCESSIBLE BOAT RAMP,510
+us,attribute,ACCESSIBLE BOCK DOCK,298
+us,attribute,ACCESSIBLE CAMPSITES,1748
+us,attribute,ACCESSIBLE DRINKING WATER,1263
+us,attribute,ACCESSIBLE FISHING DOCK,225
+us,attribute,ACCESSIBLE FLUSH TOILETS,2012
+us,attribute,ACCESSIBLE GRILLS,864
+us,attribute,Accessible Occupant Message,3314
+us,attribute,ACCESSIBLE PARKING,1715
+us,attribute,ACCESSIBLE PICNIC AREA,577
+us,attribute,ACCESSIBLE PICNIC SHELTERS,531
+us,attribute,ACCESSIBLE PIT TOILETS,479
+us,attribute,ACCESSIBLE PLAYGROUND,428
+us,attribute,ACCESSIBLE SCENIC OVERLOOK,49
+us,attribute,ACCESSIBLE SHOWERS,1521
+us,attribute,ACCESSIBLE SITES,732
+us,attribute,ACCESSIBLE TRAILS,402
+us,attribute,ACCESSIBLE VAULT TOILETS,1402
+us,attribute,ACCESSIBLE WALKWAYS,397
+us,attribute,ADIRONDACK SHELTER,10
+us,attribute,Air Conditioning,29
+us,attribute,AMPHITHEATER,1372
+us,attribute,AMPHITHEATHER,3
+us,attribute,ANCHORAGE,1
+us,attribute,ARCHEOLOGICAL SITES,33
+us,attribute,ATM,257
+us,attribute,AXE,39
+us,attribute,BAIT SHOP,51
+us,attribute,Base Number of People,9732
+us,attribute,Base Number of Vehicles,9184
+us,attribute,BASEBALL FIELDS,9
+us,attribute,BASKETBALL COURTS,103
+us,attribute,BATHTUB,14
+us,attribute,BATTERY LIGHTS,7
+us,attribute,BAY ACCESS,6
+us,attribute,BBQ,15406
+us,attribute,BEACH ACCESS,1400
+us,attribute,BEAR POLE,30
+us,attribute,Bed Type,3063
+us,attribute,BED(S),64
+us,attribute,BED(S) WITH MATTRESS,171
+us,attribute,BOARDWALK,146
+us,attribute,BOAT DOCK,1044
+us,attribute,BOAT INCLUDED,14
+us,attribute,BOAT MAINTENANCE,9
+us,attribute,BOAT RAMP,2910
+us,attribute,BOAT RENTALS,125
+us,attribute,BOAT SLIPS,379
+us,attribute,BOAT STORAGE,133
+us,attribute,BOAT TRAILER PARKING,1111
+us,attribute,BOAT TRIPS,1
+us,attribute,BROOM & DUST PAN,175
+us,attribute,BUCKET & SHOVEL,16
+us,attribute,BUNKBED(S),141
+us,attribute,BUNKBEDS(S) WITH MATTRESSES,61
+us,attribute,BUS STOP,1
+us,attribute,BUTTERFLY GARDEN,4
+us,attribute,Cabin Electricity,5
+us,attribute,Cabin Heating,173
+us,attribute,Cable TV Access,29
+us,attribute,Campfire Allowed,97216
+us,attribute,CAMPFIRE CIRCLES,855
+us,attribute,CAMPFIRE PROGRAMS,422
+us,attribute,CAMPFIRE RINGS,25076
+us,attribute,CAMPING SUPPLIES,124
+us,attribute,CANOE RENTALS,33
+us,attribute,Capacity/Size Rating,105442
+us,attribute,CASINO,1
+us,attribute,CATEGORY,154
+us,attribute,CAVE TOURS,145
+us,attribute,CELL PHONE SERVICE,1707
+us,attribute,Checkin Time,124562
+us,attribute,Checkout Time,124693
+us,attribute,CHURCH,171
+us,attribute,CLEANING EQUIPMENT,10
+us,attribute,CLEANING SUPPLIES,51
+us,attribute,CLOTHES DRYER,70
+us,attribute,Clothes-Dryer,5
+us,attribute,Clothes-Line,46
+us,attribute,Clothes-Washer,5
+us,attribute,CLOTHESLINE,10
+us,attribute,COFFEE POT,49
+us,attribute,COIN SHOWERS,665
+us,attribute,COLEMAN LANTERN (FUEL NOT PROVIDED),1
+us,attribute,COLEMAN STOVE (FUEL NOT PROVIDED),7
+us,attribute,COMMUNITY PARK,8
+us,attribute,CONCESSION (SEASONAL),3
+us,attribute,CONCESSIONS,216
+us,attribute,Condition Rating,23812
+us,attribute,COOKING AREA,113
+us,attribute,COOKING POTS,110
+us,attribute,COOKING UTENSILS,117
+us,attribute,CORRALS,250
+us,attribute,COT(S),103
+us,attribute,COUCHES,35
+us,attribute,CREEK ACCESS,770
+us,attribute,DAY USE AREA,1672
+us,attribute,Deck,89
+us,attribute,DINING AREA,47
+us,attribute,Dish-Washer,2
+us,attribute,DOCK,532
+us,attribute,Double Driveway,8458
+us,attribute,DRINKING WATER,6941
+us,attribute,DRINKING WATER (HAND PUMP),1165
+us,attribute,DRINKING WATER (PEAK SEASON),1413
+us,attribute,Driveway Entry,103123
+us,attribute,Driveway Grade,27479
+us,attribute,Driveway Length,56288
+us,attribute,Driveway Surface,107217
+us,attribute,DUMP STATION,5669
+us,attribute,DVD,1
+us,attribute,DVD PLAYER,7
+us,attribute,EDUCATIONAL PROGRAMS,34
+us,attribute,Electric Heating,52
+us,attribute,ELECTRIC HOOKUPS,4144
+us,attribute,ELECTRIC HOOKUPS 50 AMP,6
+us,attribute,ELECTRIC STOVE,50
+us,attribute,ELECTRICITY,748
+us,attribute,Electricity Hookup,44032
+us,attribute,EMERGENCY PHONE,3049
+us,attribute,EMERGENCY SERVICES,364
+us,attribute,ENTRANCE STATION,1760
+us,attribute,EVENT AREA,18
+us,attribute,Fax Hookup,27
+us,attribute,FENCED PASTURES,4
+us,attribute,FIRE EXTINGUISHER,124
+us,attribute,FIRE FINDER,1
+us,attribute,Fire Pit,43809
+us,attribute,FIRE RING,25
+us,attribute,FIREPLACE,184
+us,attribute,FIREWOOD,1631
+us,attribute,FIREWOOD VENDER,1990
+us,attribute,FIRST AID KIT,19
+us,attribute,FIRST AID STATION,1
+us,attribute,FISH CLEANING STATIONS,224
+us,attribute,FISH HATCHERY,8
+us,attribute,FISHING DOCK,130
+us,attribute,FISHING GUIDE,66
+us,attribute,FISHING LICENSES,551
+us,attribute,FISHING PIER,166
+us,attribute,FISHING RENTALS,3
+us,attribute,FITNESS TRAILS,12
+us,attribute,FLUSH TOILETS,7318
+us,attribute,FLUSH TOILETS (SEASONAL),1938
+us,attribute,Food Locker,3938
+us,attribute,FOOD STORAGE LOCKER,8159
+us,attribute,FOOT STORAGE LOCKER,28
+us,attribute,Fridge,61
+us,attribute,Fridge with Freezer,58
+us,attribute,FUEL AVAILABLE,239
+us,attribute,Full Hookup,1777
+us,attribute,Furnished,174
+us,attribute,FUTON(S),46
+us,attribute,Gas Heating,21
+us,attribute,GENERAL STORE,1127
+us,attribute,Generator Free,84
+us,attribute,GEOLOGICAL ATTRACTIONS,130
+us,attribute,GIFT SHOP,1346
+us,attribute,GRILLS,33551
+us,attribute,Grills/Fire Ring,1565
+us,attribute,GROCERY STORE,5
+us,attribute,Group Allowed,63
+us,attribute,GROUP COOKING FACILITIES,15
+us,attribute,HAS RENTALS,7
+us,attribute,HEATER,50
+us,attribute,HEATING STOVE,86
+us,attribute,Hike In Distance to Site,9086
+us,attribute,HISTORIC SITES,93
+us,attribute,HITCHING RACKS,166
+us,attribute,HORSE CORRALS,222
+us,attribute,Horse Hitching Post,243
+us,attribute,HORSE STAGING AREA,37
+us,attribute,Horse Stall/Corral,401
+us,attribute,HORSE STALLS,37
+us,attribute,HORSE WATERING STATION,19
+us,attribute,HORSEBACK RIDING TRAILS,329
+us,attribute,HORSESHOE PIT,105
+us,attribute,HOST,4649
+us,attribute,Hot Water,99
+us,attribute,ICE,2524
+us,attribute,ICE MACHINE,67
+us,attribute,Internet Access,106
+us,attribute,INTERPRETIVE TRAILS,373
+us,attribute,IS EQUIPMENT MANDATORY,113318
+us,attribute,KAYAK RENTALS,154
+us,attribute,KENNEL,102
+us,attribute,KITCHEN,99
+us,attribute,KITCHEN (NO WATER),23
+us,attribute,LAKE ACCESS,2507
+us,attribute,LANTERN,54
+us,attribute,Lantern Pole,3748
+us,attribute,LANTERN POSTS,6525
+us,attribute,LAUNDRY FACILITIES,1539
+us,attribute,Lean To/Shelter,1725
+us,attribute,LIFEGUARDS,13
+us,attribute,LIGHTHOUSE,1
+us,attribute,Lighting,134
+us,attribute,LIGHTS,260
+us,attribute,Living Room,88
+us,attribute,Location Rating,24958
+us,attribute,LOOKOUT TOWER,11
+us,attribute,Manure Disposal,28
+us,attribute,MAP NUMBER,153
+us,attribute,Map X Coordinate,1
+us,attribute,Map Y Coordinate,1
+us,attribute,MARINA,361
+us,attribute,MATTRESS PAD(S),37
+us,attribute,Max Num of Horses,2425
+us,attribute,Max Num of People,121964
+us,attribute,Max Num of Vehicles,119002
+us,attribute,Max Vehicle Length,105186
+us,attribute,Maximum Group Capacity,1
+us,attribute,MEAT SHED,1
+us,attribute,Microwave,85
+us,attribute,Min Num of People,111571
+us,attribute,Min Num of Vehicles,30544
+us,attribute,MOP,22
+us,attribute,MOTOR BOAT RENTALS,74
+us,attribute,MOTORCYCLE TRAILS,49
+us,attribute,MULTI-USE COURT,3
+us,attribute,Non Smoking,247
+us,attribute,NON-POTABLE WATER,436
+us,attribute,Num of Bedrooms,1804
+us,attribute,Num of Beds,1996
+us,attribute,Num of Rooms,1821
+us,attribute,OFF-ROAD VEHICLE RENTALS,3
+us,attribute,OFF-ROAD VEHICLE TRAILS,402
+us,attribute,Oil Heating,44
+us,attribute,OUTDOOR COOLER BOX,19
+us,attribute,OUTDOOR SHOWERS,1
+us,attribute,OUTHOUSE,205
+us,attribute,OVEN,65
+us,attribute,PARKING AREA,2751
+us,attribute,PAVED PARKING,4093
+us,attribute,PAVED PATHWAYS,440
+us,attribute,PAVED ROADS,5789
+us,attribute,PAVED SITES,3473
+us,attribute,PAY PHONE,208
+us,attribute,Pets Allowed,114874
+us,attribute,PICNIC AREA,1515
+us,attribute,PICNIC SHELTERS,1256
+us,attribute,Picnic Table,63834
+us,attribute,PICNIC TABLES,22238
+us,attribute,PIT TOILETS,852
+us,attribute,Placed on Map,75433
+us,attribute,Platform,1095
+us,attribute,PLAYGROIUND,32
+us,attribute,PLAYGROUND,1480
+us,attribute,PONTOON RENTAL,64
+us,attribute,Porch,211
+us,attribute,PORTABLE TOILETS,244
+us,attribute,Privacy,3518
+us,attribute,PROPANE,188
+us,attribute,PROPANE FIREPLACE,4
+us,attribute,PROPANE GRILLS,9
+us,attribute,PROPANE HEAT,51
+us,attribute,Propane Heating,61
+us,attribute,PROPANE LANTERN,3
+us,attribute,PROPANE LANTERN (FUEL NOT PROVIDED),8
+us,attribute,PROPANE LIGHTS,52
+us,attribute,PROPANE OVEN,66
+us,attribute,PROPANE REFRIDGERATOR,35
+us,attribute,PROPANE STOVE,103
+us,attribute,Proximity to Water,18467
+us,attribute,Quiet Area,6691
+us,attribute,Radio,4
+us,attribute,RAIN CATCHMENT BARREL,1
+us,attribute,RANGER STATION,319
+us,attribute,RECYCLING,3280
+us,attribute,REFRIGERATOR,82
+us,attribute,RESTAURANT,390
+us,attribute,RIVER ACCESS,735
+us,attribute,RV PARKING,1066
+us,attribute,RV STORAGE,32
+us,attribute,RV SUPPLIES,1
+us,attribute,Satellite TV Access,551
+us,attribute,SAW,13
+us,attribute,SCENIC OVERLOOKS,335
+us,attribute,SECURITY LIGHTS,101
+us,attribute,SELF PAY STATION,2367
+us,attribute,Sewer Hookup,14238
+us,attribute,Shade,88786
+us,attribute,SHOOTING RANGE,1
+us,attribute,Shower/Bath Type,3946
+us,attribute,SHOWERS,3876
+us,attribute,SHOWERS (SEASONAL),684
+us,attribute,SHUTTLE BUS SERVICE,56
+us,attribute,Site Access,51945
+us,attribute,Site Height/Overhead Clearance,10904
+us,attribute,Site Length,35008
+us,attribute,Site Rating,27221
+us,attribute,Site Width,26744
+us,attribute,SLEEPING SHELTER,47
+us,attribute,SMALL REFRIDGERATOR,3
+us,attribute,SMOKE ALARM,96
+us,attribute,SNOW SHOVEL,9
+us,attribute,SOCCER FIELDS,3
+us,attribute,SOFTBALL FIELDS,12
+us,attribute,STOCK WATERING TANK,2
+us,attribute,Stove/Fridge,69
+us,attribute,Stove/Oven,112
+us,attribute,Supplies,46
+us,attribute,TABLE,25
+us,attribute,TABLE & BENCHES,996
+us,attribute,TABLE & CHAIRS,130
+us,attribute,TABLES,1085
+us,attribute,Telephone,3
+us,attribute,Telephone Hookup,11
+us,attribute,Television,1
+us,attribute,TENNIS COURTS,12
+us,attribute,Tent Pad,13389
+us,attribute,Tent Pad Length,16599
+us,attribute,Tent Pad Width,16006
+us,attribute,TENT PADS,5111
+us,attribute,Toilet,154
+us,attribute,TRAILHEAD PARKING,656
+us,attribute,TRAILHEADS,1999
+us,attribute,TRASH COLLECTION,3758
+us,attribute,TWIN BED PLATFORM,7
+us,attribute,TWIN BED(S),26
+us,attribute,UTILITY SINKS,674
+us,attribute,VAULT TOILETS,4981
+us,attribute,VISITOR CENTER,501
+us,attribute,VOLLEYBALL COURTS,75
+us,attribute,WASHER & DRYER,533
+us,attribute,WATER (SEASONAL),1577
+us,attribute,Water Hookup,48136
+us,attribute,WATER HOOKUPS,3740
+us,attribute,WATER SPIGOT,5201
+us,attribute,WATER TROUGHS,14
+us,attribute,WATERFRONT SITES,703
+us,attribute,WIND SHELTERS,65
+us,attribute,WIRELESS INTERNET,194
+us,attribute,Wood Heating,105
+us,attribute,WOOD STOVE,194
+us,attribute,Woodstove/Fireplace,103
+us,equipment,Boat,4546
+us,equipment,CAR,14871
+us,equipment,CARAVAN/CAMPER VAN,21955
+us,equipment,FIFTH WHEEL,20094
+us,equipment,Hammock,2484
+us,equipment,Horse,1432
+us,equipment,LARGE TENT OVER 9X12`,13658
+us,equipment,PICKUP CAMPER,26515
+us,equipment,POP UP,22953
+us,equipment,RV,90553
+us,equipment,RV/MOTORHOME,1870
+us,equipment,SMALL TENT,19039
+us,equipment,Tent,106104
+us,equipment,Trailer,87814
+us,equipment,VEHICLE,18099

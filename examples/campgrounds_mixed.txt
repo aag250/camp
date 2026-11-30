@@ -1,0 +1,6 @@
+# recreation.gov and California State Parks campgrounds in one run.
+us:232805    # CA  MONO HOT SPRINGS
+us:234039    # CA  MANZANITA LAKE
+ca:797       # CA  Lake Oroville SRA - Bidwell Canyon (sites 1-39)
+ca:453       # CA  D.L. Bliss SP - Lower Pine (sites 1-32)
+ca:1119      # CA  Millerton Lake SRA - Rocky Point and Mono Loops (sites 1-37)

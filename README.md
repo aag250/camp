@@ -1,70 +1,154 @@
 # campinfo
 
 Pull per-campsite attributes (driveway length, max vehicle length, pull-through vs back-in, hookups, …)
-from recreation.gov for a list of campgrounds, and write them to CSV. Python 3.10+, standard library only.
+for a list of campgrounds, and write them to CSV. Python 3.10+, standard library only.
+
+| prefix | provider | covers |
+|---|---|---|
+| `us:` | recreation.gov | federal campgrounds (Forest Service, NPS, BLM, Army Corps, …) |
+| `ca:` | ReserveCalifornia | California State Parks |
 
 ## Quick start
 
 ```sh
-# 1. pick campgrounds: copy lines from templates/campgrounds.txt and remove the leading "# "
+# 1. pick campgrounds: copy lines from templates/campgrounds.txt (or a `campgrounds` list) and remove the leading "# "
 # 2. pick attributes: examples/trailer_attributes.txt, or uncomment lines in templates/attributes.txt
-python3 -m campinfo fetch examples/campgrounds.txt examples/trailer_attributes.txt --source json --delay 3
+python3 -m campinfo fetch examples/campgrounds_mixed.txt examples/trailer_attributes.txt --delay 3
 ```
 
-Output goes to `output/`: one `<id>_<name>.csv` per campground plus `all_campsites.csv`. Columns are
-`campground_id, campground, site, loop, type, <your attributes…>, campsite_id, url`.
+Output goes to `output/`: one `<provider>_<id>_<name>.csv` per campground plus `all_campsites.csv`. Columns are
+`provider, campground_id, campground, site, loop, type, <your attributes…>, campsite_id, url`.
 
 ### Options (`fetch`)
 
 | option | meaning |
 |---|---|
-| `--source json` | recreation.gov's own web JSON API (`/api/search/campsites`). No key. Undocumented, so it could change. Default. |
-| `--source ridb` | Official RIDB API. Needs a key: `--api-key`, `$RIDB_API_KEY`, or a `.ridb_api_key` file in the repo root (gitignored). |
+| `--source json` | recreation.gov backend: its own web JSON API. No key. Undocumented, so it could change. Default. |
+| `--source ridb` | recreation.gov backend: official RIDB API. Needs a key: `--api-key`, `$RIDB_API_KEY`, or a `.ridb_api_key` file in the repo root (gitignored). |
 | `--local` | Use the built-in mock server (real captured responses in `tests/fixtures/`) instead of the real sites. |
 | `--delay N` | Seconds between requests to the real sites. Default 2, minimum 1. Ignored with `--local`. |
 | `--out DIR` | Output directory (default `output/`). |
-| `--include-management` | Keep `MANAGEMENT` (camp host / staff) sites. RIDB lists them; the JSON API doesn't. |
+| `--raw` | Keep each site's original value spellings instead of the standardized ones. |
+| `--include-management` | Keep sites the public can't book (camp host / staff / admin). |
 
-Each campground costs 1 request on `json` and 2 on `ridb` (more for campgrounds with over 200 sites).
-Requests that get 429 or 5xx back off and retry (honouring `Retry-After`).
+Requests that get 429 or 5xx back off and retry (honouring `Retry-After`). Request cost per campground:
+
+| provider | cost |
+|---|---|
+| `us` (json) | 1 (more over 200 sites) |
+| `us` (ridb) | 2 |
+| `ca` | 1 if you only ask for `Max Vehicle Length`; otherwise 1 + one per site (e.g. 32 for a 31-site campground). Plus 3 once per run. |
 
 ### Input files
 
-One entry per line. `#` starts a comment, whole-line or trailing. Attribute names are case-insensitive.
-`Equipment: <name>` (e.g. `Equipment: Trailer`) is the site's *permitted equipment* max length rather than
-an attribute. It is often the same as `Max Vehicle Length`, but not always.
+One entry per line. `#` starts a comment, whole-line or trailing.
+
+- **Campgrounds:** `us:232805`, `ca:797`. A bare number means `us:`. One list can mix providers.
+- **Attributes:** case-insensitive. Shared names (e.g. `Max Vehicle Length`, `Driveway Entry`, `Site Length`)
+  work for every provider that has the data; a provider's own field names work too (e.g. `Hook Up Type` on `ca`).
+  `Equipment: <name>` (e.g. `Equipment: Trailer`) is recreation.gov's *permitted equipment* max length.
+  An attribute a provider doesn't report is left blank, never guessed: ReserveCalifornia has no `Driveway Length`.
+
+### Standardized values
+
+Values are cleaned up the same way for every provider, so columns sort and filter consistently:
+
+| attribute | examples in the wild | becomes |
+|---|---|---|
+| lengths (driveway, vehicle, site, …) | `30'`, `55 ft`, `70FT`, `40.0` | `30`, `55`, `70`, `40` |
+| Driveway Entry | `Back-in`, `Back In`, `Pull-Thru`, `Unknown` | `Back-In`, `Pull-Through`, `N/A` |
+| Electricity / Full Hookup | `50 amps`, `50 /20/30/50`, `None` | `50`, `20/30/50`, `No` |
+| yes/no attributes | `Y`, `true`, `YES`, `Sewer Hookup` | `Yes` (and `No`) |
+| Surface, Grade, Shade | `GRAVEL`, `Paved ` | `Gravel`, `Paved` |
+| Site Access | `Drive In`, `Hike In` | `Drive-In`, `Hike-In` |
+
+Anything else passes through unchanged. `--raw` turns all of this off. Rules live in `campinfo/normalize.py`.
 
 ## Templates
 
-`templates/attributes.txt` lists every attribute name (337), trailer-relevant ones first.
-`templates/campgrounds.txt` lists every campground (5,841) with state and site count. Everything is commented out.
-`templates/campgrounds.csv` is the same list with coordinates, used by `--near`.
-
-### Campgrounds near you
+| file | contents |
+|---|---|
+| `templates/campgrounds.txt` | every campground from every provider (5,841 us + 514 ca), by state then name, commented out |
+| `templates/attributes.txt` | every attribute name, trailer-relevant first, tagged `[us]`, `[ca]` or `[us ca]` |
+| `templates/campgrounds.csv`, `attribute_names.csv` | the data behind them (used by `campgrounds` and partial refreshes) |
 
 ```sh
-python3 -m campinfo templates --near 93720 --max-miles 150 --min-sites 1
-python3 -m campinfo templates --near 37.08,-119.3      # lat,lon works too
+python3 -m campinfo templates                         # refresh all providers (us downloads ~250 MB)
+python3 -m campinfo templates --zip export.zip        # us from an already-downloaded RIDB export
+python3 -m campinfo templates --providers ca          # refresh one provider, keep the rest
 ```
 
-This writes `templates/campgrounds_near_<ZIP>.txt` (gitignored), closest first, with distances in miles.
-It reads the committed `templates/campgrounds.csv`, so there's no download.
+ReserveCalifornia's list includes cabins, picnic areas and en-route parking as well as campgrounds: its API
+has no facility type to filter on.
 
-- Distance is a **straight line**; driving distance can be much longer in the mountains.
-- `--min-sites 1` hides campgrounds with no reservable sites on recreation.gov (first-come or listed only).
-- 576 campgrounds have no coordinates in RIDB. They're listed at the end; with `--max-miles`, only
-  those in the same states as your results are listed.
+`campgrounds.csv` stores, per campground, the number of **bookable** sites and a `lengths` histogram of them
+by fit length (`40x31;36x2` = 31 sites fit 40 ft, 2 fit 36 ft; see `--min-length` below). Bookable means recreation.gov's
+camp-host / staff (`MANAGEMENT`) sites and ReserveCalifornia's non-web-bookable units don't count. ReserveCalifornia's list doesn't include counts or
+lengths, so they are fetched with `--count-sites` (one request per campground, ~514, about 17 minutes at the polite
+2-second pace): `python3 -m campinfo templates --providers ca --count-sites`.
+
+## Filtered and nearby lists
+
+`campgrounds` writes a list from the saved catalog: no downloads, nothing sent anywhere unless you use `--drive`.
+
+```sh
+python3 -m campinfo campgrounds --min-sites 2                              # drop 0- and 1-site campgrounds
+python3 -m campinfo campgrounds --min-sites 2 --min-length 30              # 2+ sites that fit 30 ft
+python3 -m campinfo campgrounds --min-sites 2 --states CA,OR --providers us
+python3 -m campinfo campgrounds --near 93720 --max-miles 150 --min-sites 2  # straight-line distance
+python3 -m campinfo campgrounds --near 93720 --max-miles 150 --min-sites 2 --drive   # road miles + time
+python3 -m campinfo campgrounds --near 37.08,-119.3 --max-miles 60         # lat,lon works too
+```
+
+Output goes to `templates/campgrounds_<filters>.txt` (gitignored; `--out FILE` to choose), in the same
+commented-out format as `campgrounds.txt`.
+
+- `--min-sites N`: at least N bookable sites.
+- `--min-length FEET`: at least `--min-sites` (default 1) bookable sites that fit FEET; each line then shows
+  e.g. `(53 sites, 50 fit 30 ft)`. It's **permissive**: a site fits if *any* of its lengths is long enough.
+  - recreation.gov: the largest of Max Vehicle Length, Driveway Length, Site Length, and the permitted
+    Trailer / RV / Fifth Wheel lengths.
+  - ReserveCalifornia: Max Vehicle Length (the only length in its per-campground listing; Site Length and Pad
+    Length are per-site requests).
+  - Sites with no length, or 0 (tent / walk-in), don't count as fitting. Permissive means a site can pass on
+    a long driveway while being rated for shorter rigs, so check the `fetch` columns before booking.
+- Campgrounds whose counts / lengths were never measured are kept, not guessed: ReserveCalifornia needs
+  `templates --providers ca --count-sites` first.
+
+**Straight-line** (default) is instant and offline but can be far off in the mountains.
+
+**`--drive`** asks an [OSRM](https://project-osrm.org/) server for road distance and drive time
+(OpenStreetMap data, © OpenStreetMap contributors) and sorts by road miles; `--max-miles` is then road miles.
+
+- It needs `--max-miles`: only campgrounds within that many *straight-line* miles are routed (road distance
+  is never shorter), at most 2,000 per run. That is ~1 request per 99 locations.
+- Default server: the public OSRM demo (`router.project-osrm.org`), which allows light use only. Results are
+  cached in `.cache/drive_cache.json`, so repeating a search costs nothing. `--router-url` uses another OSRM
+  server, e.g. one you run yourself.
+- **Privacy:** your origin point (the ZIP's center, or the lat,lon you give) is sent to the routing server.
+- `~42 mi` means the campground's point is over 3 miles from any road, so the figure is approximate. This is
+  common for ReserveCalifornia, which has one point per park.
+- Campgrounds with no road route are listed in their own section.
+
+Other notes:
 - ZIP locations come from the Census ZCTA gazetteer in `campinfo/data/` (rebuild with
   `tools/build_zip_centroids.py`). PO-box-only ZIPs have no location; use `lat,lon` for those.
+- Campgrounds with no coordinates are listed at the end; with `--max-miles`, only those in the same states as
+  your results.
+- ReserveCalifornia coordinates are per park, so every campground in a park gets the same distance.
 
-### Regenerating
+## Adding a provider
 
-Both come from RIDB's daily bulk export (no key needed, ~250 MB download). To regenerate:
+Everything outside `campinfo/providers/` is provider-neutral. A provider is a `Provider` subclass
+(`campinfo/providers/__init__.py`) registered in `registry()`, with:
 
-```sh
-python3 -m campinfo templates                 # downloads the export
-python3 -m campinfo templates --zip export.zip  # or use one you already have
-```
+- `campsites(campground_id, wanted)`: all sites as `Campsite` objects, values passed through `normalize`.
+- `catalog(log)`: campgrounds (id, name, state, lat, lon, sites) and attribute names for the templates.
+- `mock(fixtures, state)`: route handler for the local mock, serving `tests/fixtures/<provider>/`.
+- `shared_attributes`: the shared names it fills, for the `[..]` tags in `attributes.txt`.
+
+Then add its prefix to `model.PROVIDER_PREFIXES` and a subclass of `ProviderContract` in
+`tests/test_contract.py` to run the checks every provider must pass.
 
 ## Testing
 
@@ -75,15 +159,26 @@ python3 -m unittest discover -s tests -t .
 All tests run against the local mock. `tests/__init__.py` blocks any non-localhost connection, so a test
 can't accidentally hit the real servers. To try the mock interactively: `python3 -m campinfo.mock_server 8765`.
 
-### Mock behaviour (observed on the real APIs, Nov 2026)
+### Observed API behaviour (Nov 2026), mirrored by the mock
 
+**recreation.gov**
 - JSON API: `?fq=asset_id:<id>&size=N&start=M`. Large `size` works. Unknown id gives 200 with `total: 0`.
 - RIDB: `apikey` header, 401 `{"error":"Unauthorized Access"}` without one. `limit` above 50 works despite
-  the docs. Unknown facility gives 200 with empty `RECDATA` and a blank `FacilityName`.
-- RIDB includes `MANAGEMENT` sites; otherwise both sources agree (same 295 sites and driveway lengths
-  across the three fixture campgrounds).
+  the docs. Unknown facility gives 200 with empty `RECDATA` and a blank `FacilityName`. RIDB includes
+  `MANAGEMENT` sites; otherwise both backends agree.
+
+**ReserveCalifornia**
+- The API host comes from `https://www.reservecalifornia.com/config.json` (`rdrApiUrl`), read on every run;
+  the old host `calirdr.usedirect.com` was retired in 2026 and now resolves to `0.0.0.0`.
+- `POST search/grid` lists a campground's sites with `VehicleLength`; everything else needs
+  `GET search/details/<unit>/…` per site. Unknown id gives 200 with `"Invalid FacilityId…"` and no units.
+- The grid returns sites even for off-season dates; campinfo asks for the next July 15 anyway.
+- Sites with `AllowWebBooking: false` are treated like recreation.gov's `MANAGEMENT` sites.
 
 ### Refreshing fixtures
 
-Fixtures are built by `tools/build_fixtures.py` from raw captures in `research/` (gitignored); its
-docstring lists the URLs. Capture politely, then run `python3 tools/build_fixtures.py [IDS…]`.
+Raw captures live in `research/` (gitignored).
+
+- recreation.gov: `tools/build_fixtures.py` (its docstring lists the URLs to capture).
+- ReserveCalifornia: `python3 tools/capture_reservecal.py --delay 2 797 453 1119`, then
+  `python3 tools/build_fixtures_reservecal.py`.

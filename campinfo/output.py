@@ -3,7 +3,7 @@ import csv
 import re
 from pathlib import Path
 
-LEAD_COLUMNS = ["campground_id", "campground", "site", "loop", "type"]
+LEAD_COLUMNS = ["provider", "campground_id", "campground", "site", "loop", "type"]
 TRAIL_COLUMNS = ["campsite_id", "url"]
 
 
@@ -17,7 +17,7 @@ def slug(name):
 
 def _rows(sites, attributes):
     for s in sorted(sites, key=lambda s: (_natural(s.loop), _natural(s.site))):
-        yield [s.campground_id, s.campground_name, s.site, s.loop, s.type,
+        yield [s.provider, s.ref, s.campground_name, s.site, s.loop, s.type,
                *(s.get(a) for a in attributes), s.campsite_id, s.url]
 
 
@@ -29,14 +29,14 @@ def write_csv(path, sites, attributes):
 
 
 def write_all(out_dir, results, attributes):
-    """results: list of (campground_id, [Campsite]). Returns the paths written."""
+    """results: list of ((provider, campground_id), [Campsite]). Returns the paths written."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []
-    for cg_id, sites in results:
+    for (provider, cg_id), sites in results:
         if not sites:
             continue
-        path = out_dir / f"{cg_id}_{slug(sites[0].campground_name)}.csv"
+        path = out_dir / f"{provider}_{cg_id}_{slug(sites[0].campground_name)}.csv"
         write_csv(path, sites, attributes)
         written.append(path)
     combined = out_dir / "all_campsites.csv"

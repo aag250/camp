@@ -4,17 +4,18 @@ import contextlib
 import os
 import re
 import sys
-import tempfile
 from pathlib import Path
 
-from . import geo, output, sources, templates
+from . import geo, output, templates
 from .http import Client, HttpError
 from .mock_server import MockServer
 from .model import read_campground_ids, read_list_file
+from .providers import ProviderError, registry
 
 ROOT = Path(__file__).resolve().parent.parent
 KEY_FILE = ROOT / ".ridb_api_key"
 MIN_REMOTE_DELAY = 1.0
+ALL_PROVIDERS = ",".join(registry())
 
 
 def _api_key(arg):
@@ -27,50 +28,92 @@ def _api_key(arg):
     return None
 
 
+def _provider_list(text):
+    names = [p.strip().casefold() for p in text.split(",") if p.strip()]
+    unknown = set(names) - set(registry())
+    if unknown:
+        raise argparse.ArgumentTypeError(f"unknown provider(s) {', '.join(sorted(unknown))}; use {ALL_PROVIDERS}")
+    return names
+
+
 def _parser():
-    p = argparse.ArgumentParser(prog="campinfo", description="Pull campsite attributes from recreation.gov into CSV.")
+    p = argparse.ArgumentParser(
+        prog="campinfo", description="Pull campsite attributes from recreation.gov (us:) and ReserveCalifornia (ca:) into CSV.")
     sub = p.add_subparsers(dest="command", required=True)
 
     f = sub.add_parser("fetch", help="query campgrounds and write CSVs")
-    f.add_argument("campgrounds", help="text file, one campground (facility) id per line")
+    f.add_argument("campgrounds", help="text file, one campground per line: us:232805, ca:797 (bare number = us)")
     f.add_argument("attributes", help="text file, one attribute name per line (see templates/attributes.txt)")
     f.add_argument("--source", type=str.lower, choices=["json", "ridb"], default="json",
-                   help="json = recreation.gov web JSON API (no key); ridb = official RIDB API (needs key)")
+                   help="recreation.gov backend: json = web JSON API (no key); ridb = official RIDB API (needs key)")
     f.add_argument("--local", action="store_true", help="use the built-in mock server instead of the real sites")
     f.add_argument("--delay", type=float, default=2.0,
                    help=f"seconds between requests to the real sites (min {MIN_REMOTE_DELAY}; ignored with --local)")
     f.add_argument("--out", default="output", help="output directory (default: ./output)")
+    f.add_argument("--raw", action="store_true", help="keep each site's original value spellings")
     f.add_argument("--include-management", action="store_true",
-                   help="keep MANAGEMENT sites (camp host / staff; RIDB lists them, the JSON API does not)")
+                   help="keep sites the public can't book (camp host / staff / admin; e.g. RIDB MANAGEMENT)")
     f.add_argument("--api-key", help="RIDB key (else $RIDB_API_KEY, else .ridb_api_key)")
 
-    t = sub.add_parser("templates", help="regenerate templates/attributes.txt and templates/campgrounds.txt")
-    t.add_argument("--local", action="store_true", help="use the mock server's small export")
-    t.add_argument("--zip", help="use an already-downloaded RIDBFullExport_V1_CSV.zip")
+    t = sub.add_parser("templates", help="regenerate templates/ (campground and attribute lists)")
+    t.add_argument("--providers", type=_provider_list, help=f"only refresh these (default: {ALL_PROVIDERS}); "
+                                                            "the others' saved rows are kept")
+    t.add_argument("--local", action="store_true", help="use the mock server's fixture data")
+    t.add_argument("--zip", help="recreation.gov: use an already-downloaded RIDBFullExport_V1_CSV.zip")
     t.add_argument("--out", default=str(ROOT / "templates"), help="output directory (default: templates/)")
-    t.add_argument("--near", metavar="ZIP|LAT,LON",
-                   help="also write campgrounds_near_<ZIP>.txt sorted by straight-line distance. Uses the saved "
-                        "campgrounds.csv in --out (no download) unless --zip or --local is given")
-    t.add_argument("--max-miles", type=float, help="with --near: only list campgrounds within this distance")
-    t.add_argument("--min-sites", type=int, default=0,
-                   help="with --near: skip campgrounds with fewer sites on recreation.gov (1 hides first-come-only)")
+    t.add_argument("--count-sites", action="store_true",
+                   help="ReserveCalifornia: count each campground's bookable sites (one request per campground, "
+                        "about 514) so --min-sites can judge state parks too")
+
+    c = sub.add_parser("campgrounds", help="write a filtered / distance-sorted campground list from the saved "
+                                           "catalog (no downloads)")
+    c.add_argument("--min-sites", type=int, default=0, help="drop campgrounds with fewer bookable sites")
+    c.add_argument("--min-length", type=float, default=0, metavar="FEET",
+                   help="keep campgrounds with at least --min-sites (default 1) bookable sites that fit FEET: "
+                        "permissive, any of max vehicle / driveway / site / permitted-equipment length counts")
+    c.add_argument("--providers", type=_provider_list, help=f"only these providers ({ALL_PROVIDERS})")
+    c.add_argument("--states", type=lambda t: [x.strip().upper() for x in t.split(",") if x.strip()],
+                   help="only these states, e.g. CA,OR")
+    c.add_argument("--near", metavar="ZIP|LAT,LON", help="sort by distance from here")
+    c.add_argument("--max-miles", type=float, help="with --near: only campgrounds within this distance")
+    c.add_argument("--drive", action="store_true",
+                   help="with --near and --max-miles: use driving distance (OSRM, OpenStreetMap roads) "
+                        "instead of straight line; --max-miles is then road miles")
+    c.add_argument("--router-url", default=None, help="OSRM server (default: the public demo server)")
+    c.add_argument("--local", action="store_true", help="route with the mock server instead of OSRM")
+    c.add_argument("--delay", type=float, default=2.0, help="seconds between routing requests (min 1)")
+    c.add_argument("--catalog", default=str(ROOT / "templates"), help="directory with campgrounds.csv")
+    c.add_argument("--out", help="output file (default: templates/campgrounds_<filters>.txt)")
     return p
 
 
 @contextlib.contextmanager
-def _endpoints(local):
-    """Yield (json_base, ridb_base, mock_state_or_None)."""
+def _base_url(local):
+    """Yield the base URL every provider should use: the mock's with --local, else None (real sites)."""
     if local:
         with MockServer() as m:
-            yield m.url, m.url, m.state
+            yield m.url
     else:
-        yield sources.JSON_API_BASE, sources.RIDB_BASE, None
+        yield None
+
+
+def _make_provider(prefix, client, base_url, args):
+    cls = registry()[prefix]
+    opts = {"raw": getattr(args, "raw", False)}
+    if prefix == "us":
+        opts["backend"] = getattr(args, "source", "json")
+        opts["export_zip"] = getattr(args, "zip", None)
+        if opts["backend"] == "ridb":
+            opts["api_key"] = _api_key(args.api_key) or ("local-test-key" if base_url else None)
+    if prefix == "ca":
+        opts["count_sites"] = getattr(args, "count_sites", False)
+    return cls(client, base_url, **opts)
 
 
 def cmd_fetch(args, log):
     attributes = read_list_file(args.attributes)
-    ids = read_campground_ids(args.campgrounds)
-    if not ids:
+    refs = read_campground_ids(args.campgrounds)
+    if not refs:
         raise SystemExit(f"{args.campgrounds}: no campground ids (are they all commented out?)")
     if not attributes:
         log(f"warning: {args.attributes} has no uncommented attributes; CSVs will only have site columns")
@@ -78,65 +121,116 @@ def cmd_fetch(args, log):
     if not args.local and args.delay < MIN_REMOTE_DELAY:
         log(f"note: --delay raised to {MIN_REMOTE_DELAY}s to stay polite")
 
-    with _endpoints(args.local) as (json_base, ridb_base, _):
-        client = Client(delay=delay, log=log)
-        if args.source == "json":
-            src = sources.JsonApiSource(client, json_base)
-        else:
-            key = _api_key(args.api_key) or ("local-test-key" if args.local else None)
-            src = sources.RidbSource(client, key, ridb_base)
-
+    client = Client(delay=delay, log=log)
+    with _base_url(args.local) as base:
+        providers = {p: _make_provider(p, client, base, args) for p in dict.fromkeys(p for p, _ in refs)}
         results, failures = [], 0
-        for n, cg in enumerate(ids, 1):
+        for n, (prefix, cg) in enumerate(refs, 1):
+            tag = f"[{n}/{len(refs)}] {prefix}:{cg}"
             try:
-                sites = src.campsites(cg)
-            except (HttpError, OSError) as e:
+                sites = providers[prefix].campsites(cg, attributes)
+            except (HttpError, OSError, ValueError, KeyError) as e:
                 failures += 1
-                log(f"[{n}/{len(ids)}] {cg}: FAILED: {e}")
+                log(f"{tag}: FAILED: {e}")
                 continue
             if not args.include_management:
-                sites = [s for s in sites if s.type.upper() != "MANAGEMENT"]
-            results.append((cg, sites))
+                sites = [s for s in sites if s.bookable]
+            results.append(((prefix, cg), sites))
             label = sites[0].campground_name if sites else "no campsites found (bad id?)"
-            log(f"[{n}/{len(ids)}] {cg}: {label}: {len(sites)} sites")
+            log(f"{tag}: {label}: {len(sites)} sites")
 
-    written = output.write_all(args.out, results, attributes)
-    for path in written:
+    for path in output.write_all(args.out, results, attributes):
         log(f"wrote {path}")
-    log(f"{client.request_count} requests, source={src.name}{' (local mock)' if args.local else ''}")
+    used = ", ".join(registry()[p].label for p in providers)
+    log(f"{client.request_count} requests ({used}{'; local mock' if args.local else ''})")
     return 1 if failures else 0
 
 
 def cmd_templates(args, log):
     out = Path(args.out)
-    origin = geo.parse_origin(args.near) if args.near else None
-    if (args.max_miles is not None or args.min_sites) and not origin:
-        raise ValueError("--max-miles and --min-sites need --near")
+    out.mkdir(parents=True, exist_ok=True)
+    catalog_path, names_path = out / templates.CATALOG_NAME, out / templates.ATTR_NAMES
+    catalog, attr_rows = templates.read_catalog(catalog_path), templates.read_attr_names(names_path)
+    new_catalog, new_attrs = {}, {}
+    with _base_url(args.local) as base:
+        client = Client(delay=0.0 if args.local else 2.0, log=log)
+        for prefix in args.providers or list(registry()):
+            data = _make_provider(prefix, client, base, args).catalog(log)
+            new_catalog[prefix] = [{**c, "provider": prefix} for c in data.campgrounds]
+            new_attrs[prefix] = (
+                [{"provider": prefix, "kind": "attribute", "name": n, "count": c} for n, c in data.attributes.items()]
+                + [{"provider": prefix, "kind": "equipment", "name": n, "count": c} for n, c in data.equipment.items()])
+            log(f"{prefix}: {len(data.campgrounds)} campgrounds, {len(data.attributes)} attribute names")
+    catalog = templates.merge(catalog, new_catalog)
+    attr_rows = templates.merge(attr_rows, new_attrs)
+    templates.write_catalog(catalog_path, catalog)
+    templates.write_attr_names(names_path, attr_rows)
+    templates.write_campgrounds(out / "campgrounds.txt", catalog)
+    shared = {p: cls.shared_attributes for p, cls in registry().items()}
+    n_attrs, n_equip = templates.write_attributes(out / "attributes.txt", attr_rows, shared)
+    log(f"wrote {out}/attributes.txt ({n_attrs} attributes, {n_equip} equipment types)")
+    log(f"wrote {out}/campgrounds.txt and {templates.CATALOG_NAME} ({len(catalog)} campgrounds)")
+    return 0
 
-    if origin and not (args.zip or args.local):
-        catalog_path = out / templates.CATALOG_NAME
-        if not catalog_path.exists():
-            raise FileNotFoundError(f"{catalog_path} not found; run 'templates' once without --near to build it")
-        catalog = templates.read_catalog(catalog_path)
-    else:
-        if args.zip:
-            counts = templates.build(args.zip, out)
-        else:
-            with _endpoints(args.local) as (_, ridb_base, _), tempfile.TemporaryDirectory() as tmp:
-                dest = Path(tmp) / "export.zip"
-                log(f"downloading {ridb_base}{templates.EXPORT_URL_PATH} (about 250 MB unless --local)...")
-                Client(log=log).download(ridb_base + templates.EXPORT_URL_PATH, dest)
-                counts = templates.build(dest, out)
-        catalog = counts["catalog"]
-        log(f"wrote {out}/attributes.txt ({counts['attributes']} attributes, {counts['equipment']} equipment types)")
-        log(f"wrote {out}/campgrounds.txt and {templates.CATALOG_NAME} ({counts['campgrounds']} campgrounds)")
 
-    if origin:
-        point, label = origin
-        name = re.sub(r"[^0-9A-Za-z.-]+", "_", args.near.strip())
-        path = out / f"campgrounds_near_{name}.txt"
-        listed, unknown = templates.write_near(path, catalog, point, label, args.max_miles, args.min_sites)
-        log(f"wrote {path} ({listed} campgrounds by distance, {unknown} with unknown location at the end)")
+def _list_name(args):
+    parts = ["campgrounds"]
+    if args.near:
+        parts.append("near_" + re.sub(r"[^0-9A-Za-z.-]+", "_", args.near.strip()))
+    if args.drive:
+        parts.append("drive")
+    if args.max_miles is not None:
+        parts.append(f"{args.max_miles:g}mi")
+    if args.min_sites:
+        parts.append(f"min{args.min_sites}")
+    if args.min_length:
+        parts.append(f"{args.min_length:g}ft")
+    if args.providers:
+        parts.append("-".join(args.providers))
+    if args.states:
+        parts.append("-".join(args.states).lower())
+    return "_".join(parts) + ".txt"
+
+
+MAX_ROUTED = 2000  # ~20 requests to the demo server; more than that is not "light use"
+
+
+def cmd_campgrounds(args, log):
+    from . import routing
+
+    if (args.max_miles is not None or args.drive) and not args.near:
+        raise ValueError("--max-miles and --drive need --near")
+    if args.drive and args.max_miles is None:
+        raise ValueError("--drive needs --max-miles (it limits how many campgrounds get routed)")
+    catalog_path = Path(args.catalog) / templates.CATALOG_NAME
+    catalog = templates.read_catalog(catalog_path)
+    if not catalog:
+        raise FileNotFoundError(f"{catalog_path} not found; run 'templates' once to build it")
+    origin, label = geo.parse_origin(args.near) if args.near else (None, "")
+    out = Path(args.out) if args.out else Path(args.catalog) / _list_name(args)
+
+    router, base_cm = None, contextlib.nullcontext(None)
+    if args.drive:
+        candidates = [c for c in templates.select(catalog, args.min_sites, args.providers, args.states,
+                                                  args.min_length)
+                      if c["lat"] is not None and geo.miles(origin, (c["lat"], c["lon"])) <= args.max_miles]
+        if len(candidates) > MAX_ROUTED:
+            raise ValueError(f"{len(candidates)} campgrounds within {args.max_miles:g} straight-line miles; "
+                             f"--drive routes at most {MAX_ROUTED}. Use a smaller --max-miles or more filters.")
+        base_cm = _base_url(args.local)
+    with base_cm as base:
+        if args.drive:
+            url = base or args.router_url or routing.OSRM_DEMO
+            client = Client(delay=0.0 if base else max(args.delay, MIN_REMOTE_DELAY), log=log)
+            cache = None if base else ROOT / ".cache" / "drive_cache.json"
+            router = routing.OsrmRouter(client, url, cache, log)
+        stats = templates.write_list(out, catalog, min_sites=args.min_sites, providers=args.providers,
+                                     states=args.states, min_length=args.min_length, origin=origin, label=label, max_miles=args.max_miles,
+                                     router=router)
+    extra = [f"{stats['no_route']} with no road route" if stats["no_route"] else "",
+             f"{stats['no_coords']} with unknown location" if stats["no_coords"] else ""]
+    extra = ", ".join(e for e in extra if e)
+    log(f"wrote {out} ({stats['listed']} campgrounds{'; ' + extra if extra else ''})")
     return 0
 
 
@@ -144,7 +238,7 @@ def main(argv=None, log=None):
     log = log or (lambda msg: print(msg, file=sys.stderr))
     args = _parser().parse_args(argv)
     try:
-        return {"fetch": cmd_fetch, "templates": cmd_templates}[args.command](args, log)
-    except (sources.SourceError, ValueError, FileNotFoundError) as e:
+        return {"fetch": cmd_fetch, "templates": cmd_templates, "campgrounds": cmd_campgrounds}[args.command](args, log)
+    except (ProviderError, ValueError, FileNotFoundError) as e:
         log(f"error: {e}")
         return 2

@@ -1,0 +1,229 @@
+"""recreation.gov ("us"): web JSON API or official RIDB API for sites, RIDB bulk export for the catalog.
+
+Observed behaviour (Nov 2026), mirrored by the mock below:
+  JSON API  GET /api/search/campsites?fq=asset_id:<id>&size=N&start=M  (no key; unknown id -> 200, total 0)
+  RIDB      GET /api/v1/facilities/<id>/campsites?limit=N&offset=M     (apikey header; 401 without;
+                                                                       unknown id -> 200, TOTAL_COUNT 0)
+            GET /api/v1/facilities/<id>                                (unknown id -> 200, FacilityName "")
+  Export    GET /downloads/RIDBFullExport_V1_CSV.zip                   (~250 MB, no key)
+"""
+import collections
+import csv
+import io
+import json
+import tempfile
+import zipfile
+from pathlib import Path
+
+from .. import normalize
+from ..model import Campsite, fmt_number, norm
+from . import CatalogData, Provider, ProviderError
+
+JSON_API_BASE = "https://www.recreation.gov"
+RIDB_BASE = "https://ridb.recreation.gov"
+EXPORT_PATH = "/downloads/RIDBFullExport_V1_CSV.zip"
+PAGE_SIZE = 200
+# Returned by the JSON API but absent from RIDB (seen Nov 2026).
+JSON_API_ONLY = ["Map X Coordinate", "Map Y Coordinate"]
+STATE_CODES = {
+    "ALABAMA": "AL", "ALASKA": "AK", "ARIZONA": "AZ", "ARKANSAS": "AR", "CALIFORNIA": "CA", "COLORADO": "CO",
+    "CONNECTICUT": "CT", "DELAWARE": "DE", "DISTRICT OF COLUMBIA": "DC", "FLORIDA": "FL", "GEORGIA": "GA",
+    "HAWAII": "HI", "IDAHO": "ID", "ILLINOIS": "IL", "INDIANA": "IN", "IOWA": "IA", "KANSAS": "KS",
+    "KENTUCKY": "KY", "LOUISIANA": "LA", "MAINE": "ME", "MARYLAND": "MD", "MASSACHUSETTS": "MA",
+    "MICHIGAN": "MI", "MINNESOTA": "MN", "MISSISSIPPI": "MS", "MISSOURI": "MO", "MONTANA": "MT",
+    "NEBRASKA": "NE", "NEVADA": "NV", "NEW HAMPSHIRE": "NH", "NEW JERSEY": "NJ", "NEW MEXICO": "NM",
+    "NEW YORK": "NY", "NORTH CAROLINA": "NC", "NORTH DAKOTA": "ND", "OHIO": "OH", "OKLAHOMA": "OK",
+    "OREGON": "OR", "PENNSYLVANIA": "PA", "RHODE ISLAND": "RI", "SOUTH CAROLINA": "SC", "SOUTH DAKOTA": "SD",
+    "TENNESSEE": "TN", "TEXAS": "TX", "UTAH": "UT", "VERMONT": "VT", "VIRGINIA": "VA", "WASHINGTON": "WA",
+    "WEST VIRGINIA": "WV", "WISCONSIN": "WI", "WYOMING": "WY", "PUERTO RICO": "PR", "GUAM": "GU",
+    "VIRGIN ISLANDS": "VI", "AMERICAN SAMOA": "AS",
+}
+
+
+def state_code(value):
+    value = " ".join(value.split()).upper()
+    return STATE_CODES.get(value, value)
+
+
+def _site(cg_id, cg_name, campsite_id, site, loop, type_, attrs, equip, raw):
+    attributes = {norm(n): v for n, v in attrs}
+    return Campsite(
+        provider="us", campground_id=cg_id, campground_name=cg_name, campsite_id=str(campsite_id),
+        site=site, loop=(loop or "").strip(), type=type_ or "",
+        attributes=attributes if raw else normalize.attributes(attributes),
+        equipment={norm(n): fmt_number(v) for n, v in equip},
+        url=f"https://www.recreation.gov/camping/campsites/{campsite_id}",
+        bookable=(type_ or "").upper() != "MANAGEMENT",
+    )
+
+
+class RecGov(Provider):
+    prefix = "us"
+    label = "recreation.gov"
+
+    def __init__(self, client, base_url=None, backend="json", api_key=None, export_zip=None, raw=False, **kw):
+        super().__init__(client, base_url, **kw)
+        self.backend = backend
+        self.raw = raw
+        self.export_zip = export_zip
+        self.json_base = (base_url or JSON_API_BASE).rstrip("/")
+        self.ridb_base = (base_url or RIDB_BASE).rstrip("/")
+        if backend == "ridb" and not api_key:
+            raise ProviderError("RIDB needs an API key: set RIDB_API_KEY, use --api-key, or create .ridb_api_key")
+        self.headers = {"apikey": api_key} if api_key else {}
+
+    # ---- sites ----
+    def campsites(self, campground_id, wanted=()):
+        return self._ridb(campground_id) if self.backend == "ridb" else self._json(campground_id)
+
+    def _json(self, cg):
+        sites, start = [], 0
+        while True:
+            data = self.client.get_json(f"{self.json_base}/api/search/campsites",
+                                        {"fq": f"asset_id:{cg}", "size": PAGE_SIZE, "start": start})
+            page = data.get("campsites") or []
+            sites.extend(page)
+            start += len(page)
+            if not page or start >= int(data.get("total", 0)):
+                break
+        return [_site(cg, s.get("parent_asset_name") or s.get("asset_name") or "", s.get("campsite_id", ""),
+                      s.get("name", ""), s.get("loop"), s.get("type"),
+                      [(a["attribute_name"], a.get("attribute_value", "")) for a in s.get("attributes") or []],
+                      [(e["equipment_name"], e.get("max_length")) for e in s.get("permitted_equipment") or []],
+                      self.raw)
+                for s in sites]
+
+    def _ridb(self, cg):
+        facility = self.client.get_json(f"{self.ridb_base}/api/v1/facilities/{cg}", headers=self.headers)
+        name = facility.get("FacilityName", "")
+        sites, offset = [], 0
+        while True:
+            data = self.client.get_json(f"{self.ridb_base}/api/v1/facilities/{cg}/campsites",
+                                        {"limit": PAGE_SIZE, "offset": offset}, headers=self.headers)
+            page = data.get("RECDATA") or []
+            sites.extend(page)
+            offset += len(page)
+            total = int(data.get("METADATA", {}).get("RESULTS", {}).get("TOTAL_COUNT", 0))
+            if not page or offset >= total:
+                break
+        return [_site(cg, name, s.get("CampsiteID", ""), s.get("CampsiteName", ""), s.get("Loop"),
+                      s.get("CampsiteType"),
+                      [(a["AttributeName"], a.get("AttributeValue", "")) for a in s.get("ATTRIBUTES") or []],
+                      [(e["EquipmentName"], e.get("MaxLength")) for e in s.get("PERMITTEDEQUIPMENT") or []],
+                      self.raw)
+                for s in sites]
+
+    # ---- catalog ----
+    def catalog(self, log):
+        if self.export_zip:
+            return catalog_from_export(self.export_zip)
+        url = self.ridb_base + EXPORT_PATH
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "export.zip"
+            log(f"downloading {url} (about 250 MB unless --local)...")
+            self.client.download(url, dest)
+            return catalog_from_export(dest)
+
+    @staticmethod
+    def mock(fixtures, state):
+        return _Mock(Path(fixtures) / "recgov", state)
+
+
+def _rows(z, table):
+    with z.open(f"{table}_API_v1.csv") as f:
+        yield from csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig", newline=""))
+
+
+def _coord(value):
+    """RIDB uses 0 (or blank) for unknown coordinates."""
+    try:
+        f = float(value)
+    except (TypeError, ValueError):
+        return None
+    return f if f != 0 else None
+
+
+# Lengths that say what fits on a site; --min-length uses the largest one a site reports.
+FIT_ATTRIBUTES = ["Max Vehicle Length", "Driveway Length", "Site Length"]
+FIT_EQUIPMENT = ["Trailer", "RV", "Fifth Wheel"]
+
+
+def _fit(fit, site, feet):
+    """Keep the largest positive whole-feet length per site (0 = tent / walk-in, not a 0 ft pad)."""
+    try:
+        value = int(float(feet))
+    except (TypeError, ValueError):
+        return
+    if value > 0 and value > fit.get(site, 0):
+        fit[site] = value
+
+
+def catalog_from_export(zip_path):
+    with zipfile.ZipFile(zip_path) as z:
+        attrs = collections.Counter(r["AttributeName"] for r in _rows(z, "CampsiteAttributes"))
+        attrs.update(JSON_API_ONLY)
+        equip = collections.Counter(r["EquipmentName"] for r in _rows(z, "PermittedEquipment"))
+        facilities = {r["FacilityID"]: r for r in _rows(z, "Facilities")
+                      if r["FacilityTypeDescription"] == "Campground"}
+        states = {r["FacilityID"]: state_code(r["AddressStateCode"]) for r in _rows(z, "FacilityAddresses")
+                  if r["FacilityID"] in facilities and r["AddressStateCode"].strip()}
+        # bookable sites only: MANAGEMENT (camp host / staff) sites would let a staff-only campground look usable
+        site_fac = {r["CampsiteID"]: r["FacilityID"] for r in _rows(z, "Campsites")
+                    if r["FacilityID"] in facilities and r["CampsiteType"].upper() != "MANAGEMENT"}
+        counts = collections.Counter(site_fac.values())
+        # Permissive fit length per site: the largest of every length that says what can park there
+        fit = {}
+        fit_attrs = {norm(a) for a in FIT_ATTRIBUTES}
+        for r in _rows(z, "CampsiteAttributes"):
+            if r["EntityID"] in site_fac and norm(r["AttributeName"]) in fit_attrs:
+                _fit(fit, r["EntityID"], normalize.value(r["AttributeName"], r["AttributeValue"]))
+        fit_equipment = {norm(e) for e in FIT_EQUIPMENT}
+        for r in _rows(z, "PermittedEquipment"):
+            if r["CampsiteID"] in site_fac and norm(r["EquipmentName"]) in fit_equipment:
+                _fit(fit, r["CampsiteID"], fmt_number(r["MaxLength"]))
+        lengths = collections.defaultdict(collections.Counter)  # facility -> {fit length: sites}
+        for site, feet in fit.items():
+            lengths[site_fac[site]][feet] += 1
+    campgrounds = [{"id": fid, "name": f["FacilityName"].strip(), "state": states.get(fid, ""),
+                    "lat": _coord(f["FacilityLatitude"]), "lon": _coord(f["FacilityLongitude"]),
+                    "sites": counts.get(fid, 0), "lengths": dict(lengths.get(fid, {}))}
+                   for fid, f in facilities.items()]
+    return CatalogData(campgrounds, attrs, equip)
+
+
+class _Mock:
+    def __init__(self, fixtures, state):
+        self.fixtures = fixtures
+        self.state = state
+
+    def _load(self, kind, fid):
+        path = self.fixtures / kind / f"{fid}.json"
+        return json.loads(path.read_text()) if fid.isdigit() and path.exists() else None
+
+    def handle(self, method, path, query, body, headers):
+        parts = [p for p in path.split("/") if p]
+        if path == "/api/search/campsites":
+            fq = query.get("fq", "")
+            fid = fq.split(":", 1)[1] if fq.startswith("asset_id:") else ""
+            sites = (self._load("json_api", fid) or {}).get("campsites", [])
+            start, size = int(query.get("start", 0)), int(query.get("size", 10))
+            page = sites[start:start + size]
+            return 200, {"campsites": page, "fq": [fq], "size": len(page), "spelling_autocorrected": False,
+                         "start": str(start), "total": len(sites)}
+        if parts[:3] == ["api", "v1", "facilities"] and len(parts) in (4, 5):
+            key = headers.get("apikey", "")
+            if not key or (self.state.valid_keys is not None and key not in self.state.valid_keys):
+                return 401, {"error": "Unauthorized Access"}
+            data = self._load("ridb", parts[3])
+            if len(parts) == 4:
+                return 200, data["facility"] if data else {"FacilityID": "", "FacilityName": "", "Enabled": False}
+            if parts[4] == "campsites":
+                sites = (data or {}).get("campsites", [])
+                offset, limit = int(query.get("offset", 0)), int(query.get("limit", 50))
+                page = sites[offset:offset + limit]
+                return 200, {"METADATA": {"RESULTS": {"CURRENT_COUNT": len(page), "TOTAL_COUNT": len(sites)},
+                                          "SEARCH_PARAMETERS": {"LIMIT": limit, "OFFSET": offset, "QUERY": ""}},
+                             "RECDATA": page}
+        if path == EXPORT_PATH:
+            return 200, (self.fixtures / "ridb_export.zip").read_bytes(), "application/zip"
+        return None

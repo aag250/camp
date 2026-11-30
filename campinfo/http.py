@@ -35,14 +35,22 @@ class Client:
         self._last = self.clock()
 
     def get_json(self, url, params=None, headers=None):
+        return self._json("GET", url, params, headers)
+
+    def post_json(self, url, body, headers=None):
+        return self._json("POST", url, None, {"Content-Type": "application/json", **(headers or {})},
+                          json.dumps(body).encode("utf-8"))
+
+    def _json(self, method, url, params, headers, data=None):
         if params:
             url = f"{url}?{urllib.parse.urlencode(params)}"
         hdrs = {"User-Agent": USER_AGENT, "Accept": "application/json", **(headers or {})}
         for attempt in range(self.retries + 1):
             self._pace()
             self.request_count += 1
+            req = urllib.request.Request(url, data=data, headers=hdrs, method=method)
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers=hdrs), timeout=self.timeout) as r:
+                with urllib.request.urlopen(req, timeout=self.timeout) as r:
                     return json.loads(r.read().decode("utf-8"))
             except urllib.error.HTTPError as e:
                 body = e.read().decode("utf-8", "replace")
