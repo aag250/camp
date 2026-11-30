@@ -1,0 +1,2190 @@
+{
+ "campsites": [
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "20"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65815",
+   "CampsiteLatitude": 37.326146153,
+   "CampsiteLongitude": -119.016334141,
+   "CampsiteName": "031",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 20
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 20
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 20
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "40"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65847",
+   "CampsiteLatitude": 37.326209262,
+   "CampsiteLongitude": -119.018474015,
+   "CampsiteName": "019",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 40
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 40
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 40
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Double"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "40"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "10"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65473",
+   "CampsiteLatitude": 37.326040525,
+   "CampsiteLongitude": -119.016506967,
+   "CampsiteName": "030",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 40
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 40
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 40
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "20"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65947",
+   "CampsiteLatitude": 37.32630852,
+   "CampsiteLongitude": -119.016153254,
+   "CampsiteName": "032",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 20
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 20
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 20
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "10"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Double"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "40"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65226",
+   "CampsiteLatitude": 37.326312222,
+   "CampsiteLongitude": -119.01676973,
+   "CampsiteName": "023",
+   "CampsiteReservable": false,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 40
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 40
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 40
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "20"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65865",
+   "CampsiteLatitude": 37.32649798,
+   "CampsiteLongitude": -119.021043359,
+   "CampsiteName": "008",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 20
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 20
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 20
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "30"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65018",
+   "CampsiteLatitude": 37.326477398,
+   "CampsiteLongitude": -119.021272381,
+   "CampsiteName": "009",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 30
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "30"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65077",
+   "CampsiteLatitude": 37.32618371,
+   "CampsiteLongitude": -119.020867844,
+   "CampsiteName": "010",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 30
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "30"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65322",
+   "CampsiteLatitude": 37.326380488,
+   "CampsiteLongitude": -119.019384935,
+   "CampsiteName": "001",
+   "CampsiteReservable": false,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 30
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "Driveway Length",
+     "AttributeValue": "15"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "15"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65941",
+   "CampsiteLatitude": 37.326025576,
+   "CampsiteLongitude": -119.017702778,
+   "CampsiteName": "026",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 15
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 15
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 15
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "40"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "10"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Double"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65830",
+   "CampsiteLatitude": 37.326340951,
+   "CampsiteLongitude": -119.020073138,
+   "CampsiteName": "004",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 40
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 40
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 40
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Driveway Length",
+     "AttributeValue": "15"
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "15"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65275",
+   "CampsiteLatitude": 37.32661422,
+   "CampsiteLongitude": -119.021006263,
+   "CampsiteName": "007",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 15
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 15
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 15
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "10"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Double"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "40"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65167",
+   "CampsiteLatitude": 37.32628,
+   "CampsiteLongitude": -119.019458,
+   "CampsiteName": "016",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 40
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 40
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 40
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "30"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65058",
+   "CampsiteLatitude": 37.326268355,
+   "CampsiteLongitude": -119.01864756,
+   "CampsiteName": "018",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 30
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "30"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65665",
+   "CampsiteLatitude": 37.32629123,
+   "CampsiteLongitude": -119.019926714,
+   "CampsiteName": "013",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 30
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "40"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65444",
+   "CampsiteLatitude": 37.326314016,
+   "CampsiteLongitude": -119.019650869,
+   "CampsiteName": "014",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 40
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 40
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 40
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "40"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "10"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Double"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65504",
+   "CampsiteLatitude": 37.326258737,
+   "CampsiteLongitude": -119.020422089,
+   "CampsiteName": "011",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 40
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 40
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 40
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "20"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65758",
+   "CampsiteLatitude": 37.326552308,
+   "CampsiteLongitude": -119.020786614,
+   "CampsiteName": "006",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 20
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 20
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 20
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "30"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65856",
+   "CampsiteLatitude": 37.326379537,
+   "CampsiteLongitude": -119.019615921,
+   "CampsiteName": "002",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 30
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "30"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65761",
+   "CampsiteLatitude": 37.32621092,
+   "CampsiteLongitude": -119.017297437,
+   "CampsiteName": "024",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 30
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Shade",
+     "AttributeValue": "Full"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "30"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65922",
+   "CampsiteLatitude": 37.326327476,
+   "CampsiteLongitude": -119.020570236,
+   "CampsiteName": "005",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 30
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "30"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65682",
+   "CampsiteLatitude": 37.326328146,
+   "CampsiteLongitude": -119.018770217,
+   "CampsiteName": "017",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 30
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  },
+  {
+   "ATTRIBUTES": [
+    {
+     "AttributeName": "Fire Pit",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Campfire Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Pets Allowed",
+     "AttributeValue": "Yes"
+    },
+    {
+     "AttributeName": "Max Num of People",
+     "AttributeValue": "6"
+    },
+    {
+     "AttributeName": "Driveway Entry",
+     "AttributeValue": "Back-In"
+    },
+    {
+     "AttributeName": "Placed on Map",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Capacity/Size Rating",
+     "AttributeValue": "Single"
+    },
+    {
+     "AttributeName": "Min Num of People",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Picnic Table",
+     "AttributeValue": "Y"
+    },
+    {
+     "AttributeName": "Checkin Time",
+     "AttributeValue": "2:00 PM"
+    },
+    {
+     "AttributeName": "IS EQUIPMENT MANDATORY",
+     "AttributeValue": ""
+    },
+    {
+     "AttributeName": "Max Vehicle Length",
+     "AttributeValue": "30"
+    },
+    {
+     "AttributeName": "Max Num of Vehicles",
+     "AttributeValue": "1"
+    },
+    {
+     "AttributeName": "Checkout Time",
+     "AttributeValue": "12:00 PM"
+    },
+    {
+     "AttributeName": "Driveway Surface",
+     "AttributeValue": "Paved"
+    }
+   ],
+   "CampsiteAccessible": false,
+   "CampsiteID": "65104",
+   "CampsiteLatitude": 37.326185025,
+   "CampsiteLongitude": -119.017787897,
+   "CampsiteName": "025",
+   "CampsiteReservable": true,
+   "CampsiteType": "STANDARD NONELECTRIC",
+   "CreatedDate": "2014-05-02",
+   "ENTITYMEDIA": [],
+   "FacilityID": "232805",
+   "LastUpdatedDate": "2025-12-05",
+   "Loop": "AREA MONO HOT SPRINGS",
+   "PERMITTEDEQUIPMENT": [
+    {
+     "EquipmentName": "Trailer",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "Tent",
+     "MaxLength": 30
+    },
+    {
+     "EquipmentName": "RV",
+     "MaxLength": 30
+    }
+   ],
+   "TypeOfUse": "Overnight"
+  }
+ ],
+ "facility": {
+  "Enabled": true,
+  "FacilityAccessibilityText": "",
+  "FacilityAdaAccess": "N",
+  "FacilityEmail": "vista@vista-rec.com",
+  "FacilityID": "232805",
+  "FacilityLatitude": 37.32632,
+  "FacilityLongitude": -119.018939,
+  "FacilityMapURL": "",
+  "FacilityName": "MONO HOT SPRINGS",
+  "FacilityPhone": "559-893-2111",
+  "FacilityReservationURL": "",
+  "FacilityTypeDescription": "Campground",
+  "LastUpdatedDate": "2026-03-11",
+  "LegacyFacilityID": "71583",
+  "OrgFacilityID": "AN371583",
+  "ParentOrgID": "131",
+  "ParentRecAreaID": "1074",
+  "Reservable": true,
+  "StayLimit": ""
+ }
+}

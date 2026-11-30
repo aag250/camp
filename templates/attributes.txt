@@ -1,0 +1,364 @@
+# Attribute template: uncomment (remove the leading '# ') the attributes you want as CSV columns.
+# Matching is case-insensitive. Text after a second '#' is a comment and is ignored.
+# 'Equipment: <name>' is not an attribute; it is the site's permitted max length for that equipment.
+# Generated from the RIDB bulk export by: python3 -m campinfo templates
+
+# ---- Fitting a trailer / RV ----
+# Driveway Length  # feet; length of the parking pad
+# Max Vehicle Length  # feet; longest equipment the site is rated for
+# Equipment: Trailer  # feet; permitted-equipment max length for trailers
+# Equipment: FIFTH WHEEL  # feet
+# Equipment: RV  # feet
+# Driveway Entry  # Back-In / Pull-Through / Parallel
+# Driveway Surface  # Paved / Gravel / ...
+# Driveway Grade  # Slight / Moderate / Severe
+# Double Driveway
+# Site Length  # feet
+# Site Width  # feet
+# Site Height/Overhead Clearance  # feet
+# Max Num of Vehicles  # tow vehicle counts too
+# Site Access  # Drive In / Walk In / Hike In ...
+# Capacity/Size Rating  # Single / Double / Group
+# IS EQUIPMENT MANDATORY
+
+# ---- Hookups ----
+# Electricity Hookup
+# Water Hookup
+# Sewer Hookup
+# Full Hookup
+
+# ---- Permitted equipment max length (feet) ----
+# Equipment: Boat
+# Equipment: CAR
+# Equipment: CARAVAN/CAMPER VAN
+# Equipment: Hammock
+# Equipment: Horse
+# Equipment: LARGE TENT OVER 9X12`
+# Equipment: PICKUP CAMPER
+# Equipment: POP UP
+# Equipment: RV/MOTORHOME
+# Equipment: SMALL TENT
+# Equipment: Tent
+# Equipment: VEHICLE
+
+# ---- Everything else ----
+# Accessibility
+# ACCESSIBLE BOAT RAMP
+# ACCESSIBLE BOCK DOCK
+# ACCESSIBLE CAMPSITES
+# ACCESSIBLE DRINKING WATER
+# ACCESSIBLE FISHING DOCK
+# ACCESSIBLE FLUSH TOILETS
+# ACCESSIBLE GRILLS
+# Accessible Occupant Message
+# ACCESSIBLE PARKING
+# ACCESSIBLE PICNIC AREA
+# ACCESSIBLE PICNIC SHELTERS
+# ACCESSIBLE PIT TOILETS
+# ACCESSIBLE PLAYGROUND
+# ACCESSIBLE SCENIC OVERLOOK
+# ACCESSIBLE SHOWERS
+# ACCESSIBLE SITES
+# ACCESSIBLE TRAILS
+# ACCESSIBLE VAULT TOILETS
+# ACCESSIBLE WALKWAYS
+# ADIRONDACK SHELTER
+# Air Conditioning
+# AMPHITHEATER
+# AMPHITHEATHER
+# ANCHORAGE
+# ARCHEOLOGICAL SITES
+# ATM
+# AXE
+# BAIT SHOP
+# Base Number of People
+# Base Number of Vehicles
+# BASEBALL FIELDS
+# BASKETBALL COURTS
+# BATHTUB
+# BATTERY LIGHTS
+# BAY ACCESS
+# BBQ
+# BEACH ACCESS
+# BEAR POLE
+# Bed Type
+# BED(S)
+# BED(S) WITH MATTRESS
+# BOARDWALK
+# BOAT DOCK
+# BOAT INCLUDED
+# BOAT MAINTENANCE
+# BOAT RAMP
+# BOAT RENTALS
+# BOAT SLIPS
+# BOAT STORAGE
+# BOAT TRAILER PARKING
+# BOAT TRIPS
+# BROOM & DUST PAN
+# BUCKET & SHOVEL
+# BUNKBED(S)
+# BUNKBEDS(S) WITH MATTRESSES
+# BUS STOP
+# BUTTERFLY GARDEN
+# Cabin Electricity
+# Cabin Heating
+# Cable TV Access
+# Campfire Allowed
+# CAMPFIRE CIRCLES
+# CAMPFIRE PROGRAMS
+# CAMPFIRE RINGS
+# CAMPING SUPPLIES
+# CANOE RENTALS
+# CASINO
+# CATEGORY
+# CAVE TOURS
+# CELL PHONE SERVICE
+# Checkin Time
+# Checkout Time
+# CHURCH
+# CLEANING EQUIPMENT
+# CLEANING SUPPLIES
+# CLOTHES DRYER
+# Clothes-Dryer
+# Clothes-Line
+# Clothes-Washer
+# CLOTHESLINE
+# COFFEE POT
+# COIN SHOWERS
+# COLEMAN LANTERN (FUEL NOT PROVIDED)
+# COLEMAN STOVE (FUEL NOT PROVIDED)
+# COMMUNITY PARK
+# CONCESSION (SEASONAL)
+# CONCESSIONS
+# Condition Rating
+# COOKING AREA
+# COOKING POTS
+# COOKING UTENSILS
+# CORRALS
+# COT(S)
+# COUCHES
+# CREEK ACCESS
+# DAY USE AREA
+# Deck
+# DINING AREA
+# Dish-Washer
+# DOCK
+# DRINKING WATER
+# DRINKING WATER (HAND PUMP)
+# DRINKING WATER (PEAK SEASON)
+# DUMP STATION
+# DVD
+# DVD PLAYER
+# EDUCATIONAL PROGRAMS
+# Electric Heating
+# ELECTRIC HOOKUPS
+# ELECTRIC HOOKUPS 50 AMP
+# ELECTRIC STOVE
+# ELECTRICITY
+# EMERGENCY PHONE
+# EMERGENCY SERVICES
+# ENTRANCE STATION
+# EVENT AREA
+# Fax Hookup
+# FENCED PASTURES
+# FIRE EXTINGUISHER
+# FIRE FINDER
+# Fire Pit
+# FIRE RING
+# FIREPLACE
+# FIREWOOD
+# FIREWOOD VENDER
+# FIRST AID KIT
+# FIRST AID STATION
+# FISH CLEANING STATIONS
+# FISH HATCHERY
+# FISHING DOCK
+# FISHING GUIDE
+# FISHING LICENSES
+# FISHING PIER
+# FISHING RENTALS
+# FITNESS TRAILS
+# FLUSH TOILETS
+# FLUSH TOILETS (SEASONAL)
+# Food Locker
+# FOOD STORAGE LOCKER
+# FOOT STORAGE LOCKER
+# Fridge
+# Fridge with Freezer
+# FUEL AVAILABLE
+# Furnished
+# FUTON(S)
+# Gas Heating
+# GENERAL STORE
+# Generator Free
+# GEOLOGICAL ATTRACTIONS
+# GIFT SHOP
+# GRILLS
+# Grills/Fire Ring
+# GROCERY STORE
+# Group Allowed
+# GROUP COOKING FACILITIES
+# HAS RENTALS
+# HEATER
+# HEATING STOVE
+# Hike In Distance to Site
+# HISTORIC SITES
+# HITCHING RACKS
+# HORSE CORRALS
+# Horse Hitching Post
+# HORSE STAGING AREA
+# Horse Stall/Corral
+# HORSE STALLS
+# HORSE WATERING STATION
+# HORSEBACK RIDING TRAILS
+# HORSESHOE PIT
+# HOST
+# Hot Water
+# ICE
+# ICE MACHINE
+# Internet Access
+# INTERPRETIVE TRAILS
+# KAYAK RENTALS
+# KENNEL
+# KITCHEN
+# KITCHEN (NO WATER)
+# LAKE ACCESS
+# LANTERN
+# Lantern Pole
+# LANTERN POSTS
+# LAUNDRY FACILITIES
+# Lean To/Shelter
+# LIFEGUARDS
+# LIGHTHOUSE
+# Lighting
+# LIGHTS
+# Living Room
+# Location Rating
+# LOOKOUT TOWER
+# Manure Disposal
+# MAP NUMBER
+# Map X Coordinate
+# Map Y Coordinate
+# MARINA
+# MATTRESS PAD(S)
+# Max Num of Horses
+# Max Num of People
+# Maximum Group Capacity
+# MEAT SHED
+# Microwave
+# Min Num of People
+# Min Num of Vehicles
+# MOP
+# MOTOR BOAT RENTALS
+# MOTORCYCLE TRAILS
+# MULTI-USE COURT
+# Non Smoking
+# NON-POTABLE WATER
+# Num of Bedrooms
+# Num of Beds
+# Num of Rooms
+# OFF-ROAD VEHICLE RENTALS
+# OFF-ROAD VEHICLE TRAILS
+# Oil Heating
+# OUTDOOR COOLER BOX
+# OUTDOOR SHOWERS
+# OUTHOUSE
+# OVEN
+# PARKING AREA
+# PAVED PARKING
+# PAVED PATHWAYS
+# PAVED ROADS
+# PAVED SITES
+# PAY PHONE
+# Pets Allowed
+# PICNIC AREA
+# PICNIC SHELTERS
+# Picnic Table
+# PICNIC TABLES
+# PIT TOILETS
+# Placed on Map
+# Platform
+# PLAYGROIUND
+# PLAYGROUND
+# PONTOON RENTAL
+# Porch
+# PORTABLE TOILETS
+# Privacy
+# PROPANE
+# PROPANE FIREPLACE
+# PROPANE GRILLS
+# PROPANE HEAT
+# Propane Heating
+# PROPANE LANTERN
+# PROPANE LANTERN (FUEL NOT PROVIDED)
+# PROPANE LIGHTS
+# PROPANE OVEN
+# PROPANE REFRIDGERATOR
+# PROPANE STOVE
+# Proximity to Water
+# Quiet Area
+# Radio
+# RAIN CATCHMENT BARREL
+# RANGER STATION
+# RECYCLING
+# REFRIGERATOR
+# RESTAURANT
+# RIVER ACCESS
+# RV PARKING
+# RV STORAGE
+# RV SUPPLIES
+# Satellite TV Access
+# SAW
+# SCENIC OVERLOOKS
+# SECURITY LIGHTS
+# SELF PAY STATION
+# Shade
+# SHOOTING RANGE
+# Shower/Bath Type
+# SHOWERS
+# SHOWERS (SEASONAL)
+# SHUTTLE BUS SERVICE
+# Site Rating
+# SLEEPING SHELTER
+# SMALL REFRIDGERATOR
+# SMOKE ALARM
+# SNOW SHOVEL
+# SOCCER FIELDS
+# SOFTBALL FIELDS
+# STOCK WATERING TANK
+# Stove/Fridge
+# Stove/Oven
+# Supplies
+# TABLE
+# TABLE & BENCHES
+# TABLE & CHAIRS
+# TABLES
+# Telephone
+# Telephone Hookup
+# Television
+# TENNIS COURTS
+# Tent Pad
+# Tent Pad Length
+# Tent Pad Width
+# TENT PADS
+# Toilet
+# TRAILHEAD PARKING
+# TRAILHEADS
+# TRASH COLLECTION
+# TWIN BED PLATFORM
+# TWIN BED(S)
+# UTILITY SINKS
+# VAULT TOILETS
+# VISITOR CENTER
+# VOLLEYBALL COURTS
+# WASHER & DRYER
+# WATER (SEASONAL)
+# WATER HOOKUPS
+# WATER SPIGOT
+# WATER TROUGHS
+# WATERFRONT SITES
+# WIND SHELTERS
+# WIRELESS INTERNET
+# Wood Heating
+# WOOD STOVE
+# Woodstove/Fireplace

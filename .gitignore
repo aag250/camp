@@ -1,0 +1,6 @@
+.ridb_api_key
+research/
+output/
+__pycache__/
+*.pyc
+.cache/

@@ -1,0 +1,15 @@
+# Attributes that matter for fitting a travel trailer. Full list: templates/attributes.txt
+Driveway Length
+Max Vehicle Length
+Equipment: Trailer
+Driveway Entry
+Driveway Surface
+Driveway Grade
+Site Length
+Site Width
+Site Height/Overhead Clearance
+Max Num of Vehicles
+Site Access
+Electricity Hookup
+Water Hookup
+Sewer Hookup

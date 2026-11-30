@@ -1,0 +1,3459 @@
+{
+ "campsites": [
+  {
+   "accessible": "false",
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "30"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "512.94"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "386.19"
+    }
+   ],
+   "campsite_id": "65322",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Not Reservable",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32638048825560",
+   "longitude": "-119.01938493520900",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "001",
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 30
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/13/65322_387225b5-5d8f-46d3-ab03-ca41e6c10394_700.webp",
+   "reservable": false,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "aggregate_cell_coverage": 1,
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "30"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "511.86"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "365.39"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    }
+   ],
+   "average_rating": 4.714286,
+   "campsite_id": "65856",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32637953737960",
+   "longitude": "-119.01961592076999",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "002",
+   "number_of_ratings": 7,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 30
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/16/65856_5daff269-07f4-41a6-af8a-c305bbee1760_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "aggregate_cell_coverage": 1,
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "10"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Double"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "40"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "513.0"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "297.76"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    }
+   ],
+   "average_rating": 3,
+   "campsite_id": "65830",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32634095106980",
+   "longitude": "-119.02007313769100",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "004",
+   "number_of_ratings": 3,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 40
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 40
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 40
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/19/65830_74d5afde-d12d-436b-9d99-4bc84d64baf1_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "aggregate_cell_coverage": 0.6666666691501936,
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "30"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "507.42138671875"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "228.095199584961"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    }
+   ],
+   "average_rating": 4.571429,
+   "campsite_id": "65922",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32632747571520",
+   "longitude": "-119.02057023620500",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "005",
+   "number_of_ratings": 7,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 30
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/22/65922_b8e20a06-fcdd-49d4-9880-a31360f894c0_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "20"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "447.96"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "216.81"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    }
+   ],
+   "average_rating": 4.4,
+   "campsite_id": "65758",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32655230786300",
+   "longitude": "-119.02078661442700",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "006",
+   "number_of_ratings": 5,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 20
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 20
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 20
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/26/65758_45242494-2955-48fa-ade5-74c8f6d798c8_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "aggregate_cell_coverage": 1.3333333730697632,
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 25,
+     "attribute_name": "Driveway Length",
+     "attribute_value": "15"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "15"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "394.87"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "170.75"
+    }
+   ],
+   "average_rating": 5,
+   "campsite_id": "65275",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32661422048190",
+   "longitude": "-119.02100626317500",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "007",
+   "number_of_ratings": 6,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 15
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 15
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 15
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/29/65275_9ba13c00-97d5-468f-8734-d554d12758cb_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "20"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "445.88"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "121.52"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    }
+   ],
+   "campsite_id": "65865",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32649797977910",
+   "longitude": "-119.02104335856400",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "008",
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 20
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 20
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 20
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/31/65865_4879cf73-a0c1-4d4f-a7fa-d0a9c8a4b475_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "30"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "63.3548278808594"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "408.733551025391"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    }
+   ],
+   "average_rating": 5,
+   "campsite_id": "65018",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32647739811700",
+   "longitude": "-119.02127238073200",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "009",
+   "number_of_ratings": 2,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 30
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/34/65018_1153b04c-35cf-456c-ac9f-c480483f4b8e_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "30"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "142.305114746094"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "544.746948242188"
+    }
+   ],
+   "average_rating": 4.6666665,
+   "campsite_id": "65077",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32618370966550",
+   "longitude": "-119.02086784431199",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "010",
+   "number_of_ratings": 3,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 30
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/37/65077_dc65d34a-6355-4ea9-8891-021a25e148bb_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "aggregate_cell_coverage": 0.6666666666666666,
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "10"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Double"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "40"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "560.380676269531"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "240.211334228516"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    }
+   ],
+   "average_rating": 5,
+   "campsite_id": "65504",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32625873696950",
+   "longitude": "-119.02042208876399",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "011",
+   "number_of_ratings": 5,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 40
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 40
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 40
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/40/65504_d6517bb4-53b3-404c-9650-14af766ad726_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "aggregate_cell_coverage": 2.200000047683716,
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "30"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "297.3"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "557.5"
+    }
+   ],
+   "average_rating": 5,
+   "campsite_id": "65665",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32629123041710",
+   "longitude": "-119.01992671351800",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "013",
+   "number_of_ratings": 4,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 30
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/42/65665_b4f6fad1-b53c-463d-bdb6-d5b4617a0b63_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "40"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "553.69"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "386.17"
+    }
+   ],
+   "average_rating": 4.857143,
+   "campsite_id": "65444",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32631401617530",
+   "longitude": "-119.01965086945100",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "014",
+   "number_of_ratings": 7,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 40
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 40
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 40
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/44/65444_e8c89f75-8f93-45c6-901b-473eb392fde0_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "aggregate_cell_coverage": 3,
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "10"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Double"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "40"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "418.88"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "552.41"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    }
+   ],
+   "average_rating": 5,
+   "campsite_id": "65167",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32628000000000",
+   "longitude": "-119.01945800000000",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "016",
+   "number_of_ratings": 2,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 40
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 40
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 40
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/46/65167_ba5e1e7a-476c-45d0-81a6-f0f11e094855_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "aggregate_cell_coverage": 1.6666666269302368,
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "30"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "533.46"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "508.81"
+    }
+   ],
+   "average_rating": 4.428571,
+   "campsite_id": "65682",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32632814609420",
+   "longitude": "-119.01877021746400",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "017",
+   "number_of_ratings": 7,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 30
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/48/65682_787a1a84-3f38-4a17-a292-7af2ae749838_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "30"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "534.12"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "542.22"
+    }
+   ],
+   "campsite_id": "65058",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32626835473850",
+   "longitude": "-119.01864756013001",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "018",
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 30
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/51/65058_be1df0cf-6335-48bf-8e09-8ec768b7eb7d_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "aggregate_cell_coverage": 2,
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "40"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "533.59"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "574.74"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    }
+   ],
+   "average_rating": 4.6666665,
+   "campsite_id": "65847",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32620926181380",
+   "longitude": "-119.01847401528499",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "019",
+   "number_of_ratings": 3,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 40
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 40
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 40
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/21/55/65847_6da916a0-a0df-4d32-abe6-34af23f086e8_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "10"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Double"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "40"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "440.912963867188"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "884.581298828125"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    }
+   ],
+   "campsite_id": "65226",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Not Reservable",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32631222171110",
+   "longitude": "-119.01676972977199",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "023",
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 40
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 40
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 40
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/22/00/65226_457e2d4a-2dd1-4832-923c-c6ddb3001848_700.webp",
+   "reservable": false,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "30"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "773.712158203125"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "458.956909179688"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    }
+   ],
+   "average_rating": 4.75,
+   "campsite_id": "65761",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32621091963120",
+   "longitude": "-119.01729743703299",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "024",
+   "number_of_ratings": 4,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 30
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/22/02/65761_4e22af1f-cfd1-44c1-830e-c51204934c4f_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "aggregate_cell_coverage": 1.4,
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "30"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "699.452026367188"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "423.585571289063"
+    }
+   ],
+   "average_rating": 4.5454545,
+   "campsite_id": "65104",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32618502530020",
+   "longitude": "-119.01778789743800",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "025",
+   "number_of_ratings": 11,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 30
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 30
+    }
+   ],
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "aggregate_cell_coverage": 2.4999999403953552,
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 25,
+     "attribute_name": "Driveway Length",
+     "attribute_value": "15"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "15"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "569.11"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "698.74"
+    }
+   ],
+   "average_rating": 5,
+   "campsite_id": "65941",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32602557554960",
+   "longitude": "-119.01770277793401",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "026",
+   "number_of_ratings": 4,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 15
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 15
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 15
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/22/06/65941_755a306e-925e-456d-b69a-557730828b66_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "aggregate_cell_coverage": 2,
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "10"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Double"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "40"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "892.205261230469"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "626.435546875"
+    }
+   ],
+   "average_rating": 5,
+   "campsite_id": "65473",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32604052496040",
+   "longitude": "-119.01650696661200",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "030",
+   "number_of_ratings": 1,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 40
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 40
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 40
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/22/08/65473_54b6fe40-8c45-405a-b276-63bd6412d310_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "aggregate_cell_coverage": 1,
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "20"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "949.87"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "579.63"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    }
+   ],
+   "average_rating": 4.5,
+   "campsite_id": "65815",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32614615288470",
+   "longitude": "-119.01633414123600",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "031",
+   "number_of_ratings": 8,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 20
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 20
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 20
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/22/11/65815_81e0cd7f-9395-4b81-a018-078686cebb07_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  },
+  {
+   "accessible": "false",
+   "aggregate_cell_coverage": 1.3333333333333333,
+   "asset_id": "232805",
+   "asset_name": "MONO HOT SPRINGS",
+   "asset_type": "Campground",
+   "attributes": [
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 9,
+     "attribute_name": "Campfire Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 12,
+     "attribute_name": "Checkout Time",
+     "attribute_value": "12:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 65,
+     "attribute_name": "Pets Allowed",
+     "attribute_value": "Yes"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 77,
+     "attribute_name": "Shade",
+     "attribute_value": "Full"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 52,
+     "attribute_name": "Max Num of People",
+     "attribute_value": "6"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 10,
+     "attribute_name": "Capacity/Size Rating",
+     "attribute_value": "Single"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 11,
+     "attribute_name": "Checkin Time",
+     "attribute_value": "2:00 PM"
+    },
+    {
+     "attribute_category": "site_details",
+     "attribute_id": 56,
+     "attribute_name": "Min Num of People",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 53,
+     "attribute_name": "Max Num of Vehicles",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 26,
+     "attribute_name": "Driveway Surface",
+     "attribute_value": "Paved"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 23,
+     "attribute_name": "Driveway Entry",
+     "attribute_value": "Back-In"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 54,
+     "attribute_name": "Max Vehicle Length",
+     "attribute_value": "20"
+    },
+    {
+     "attribute_category": "equipment_details",
+     "attribute_id": 0,
+     "attribute_name": "Is Equipment Mandatory",
+     "attribute_value": ""
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 314,
+     "attribute_name": "Placed on Map",
+     "attribute_value": "1"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 67,
+     "attribute_name": "Picnic Table",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 300,
+     "attribute_name": "Map X Coordinate",
+     "attribute_value": "966.76"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 31,
+     "attribute_name": "Fire Pit",
+     "attribute_value": "Y"
+    },
+    {
+     "attribute_category": "amenities",
+     "attribute_id": 301,
+     "attribute_name": "Map Y Coordinate",
+     "attribute_value": "512.78"
+    }
+   ],
+   "average_rating": 5,
+   "campsite_id": "65947",
+   "campsite_reserve_type": "Site-Specific",
+   "campsite_status": "Open",
+   "city": "Shaver Lake",
+   "country_code": "United States",
+   "latitude": "37.32630852035690",
+   "longitude": "-119.01615325418800",
+   "loop": "AREA MONO HOT SPRINGS",
+   "name": "032",
+   "number_of_ratings": 3,
+   "org_id": "131",
+   "org_name": "USDA Forest Service",
+   "parent_asset_id": "232805",
+   "parent_asset_name": "MONO HOT SPRINGS",
+   "parent_asset_type": "campground",
+   "permitted_equipment": [
+    {
+     "equipment_name": "Trailer",
+     "max_length": 20
+    },
+    {
+     "equipment_name": "Tent",
+     "max_length": 20
+    },
+    {
+     "equipment_name": "RV",
+     "max_length": 20
+    }
+   ],
+   "preview_image_url": "https://cdn.recreation.gov/public/2022/10/25/22/14/65947_a52e5dda-8c1c-4191-909c-5579f58478ea_700.webp",
+   "reservable": true,
+   "state_code": "California",
+   "type": "STANDARD NONELECTRIC",
+   "type_of_use": "Overnight"
+  }
+ ],
+ "fq": [
+  "asset_id:232805"
+ ],
+ "size": 23,
+ "spelling_autocorrected": false,
+ "start": "0",
+ "total": 23
+}
