@@ -4,3 +4,4 @@ output/
 __pycache__/
 *.pyc
 .cache/
+templates/campgrounds_near_*

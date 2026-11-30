@@ -2,11 +2,12 @@
 import argparse
 import contextlib
 import os
+import re
 import sys
 import tempfile
 from pathlib import Path
 
-from . import output, sources, templates
+from . import geo, output, sources, templates
 from .http import Client, HttpError
 from .mock_server import MockServer
 from .model import read_campground_ids, read_list_file
@@ -47,6 +48,12 @@ def _parser():
     t.add_argument("--local", action="store_true", help="use the mock server's small export")
     t.add_argument("--zip", help="use an already-downloaded RIDBFullExport_V1_CSV.zip")
     t.add_argument("--out", default=str(ROOT / "templates"), help="output directory (default: templates/)")
+    t.add_argument("--near", metavar="ZIP|LAT,LON",
+                   help="also write campgrounds_near_<ZIP>.txt sorted by straight-line distance. Uses the saved "
+                        "campgrounds.csv in --out (no download) unless --zip or --local is given")
+    t.add_argument("--max-miles", type=float, help="with --near: only list campgrounds within this distance")
+    t.add_argument("--min-sites", type=int, default=0,
+                   help="with --near: skip campgrounds with fewer sites on recreation.gov (1 hides first-come-only)")
     return p
 
 
@@ -101,16 +108,35 @@ def cmd_fetch(args, log):
 
 
 def cmd_templates(args, log):
-    if args.zip:
-        counts = templates.build(args.zip, args.out)
+    out = Path(args.out)
+    origin = geo.parse_origin(args.near) if args.near else None
+    if (args.max_miles is not None or args.min_sites) and not origin:
+        raise ValueError("--max-miles and --min-sites need --near")
+
+    if origin and not (args.zip or args.local):
+        catalog_path = out / templates.CATALOG_NAME
+        if not catalog_path.exists():
+            raise FileNotFoundError(f"{catalog_path} not found; run 'templates' once without --near to build it")
+        catalog = templates.read_catalog(catalog_path)
     else:
-        with _endpoints(args.local) as (_, ridb_base, _), tempfile.TemporaryDirectory() as tmp:
-            dest = Path(tmp) / "export.zip"
-            log(f"downloading {ridb_base}{templates.EXPORT_URL_PATH} (about 250 MB unless --local)...")
-            Client(log=log).download(ridb_base + templates.EXPORT_URL_PATH, dest)
-            counts = templates.build(dest, args.out)
-    log(f"wrote {args.out}/attributes.txt ({counts['attributes']} attributes, {counts['equipment']} equipment types)")
-    log(f"wrote {args.out}/campgrounds.txt ({counts['campgrounds']} campgrounds)")
+        if args.zip:
+            counts = templates.build(args.zip, out)
+        else:
+            with _endpoints(args.local) as (_, ridb_base, _), tempfile.TemporaryDirectory() as tmp:
+                dest = Path(tmp) / "export.zip"
+                log(f"downloading {ridb_base}{templates.EXPORT_URL_PATH} (about 250 MB unless --local)...")
+                Client(log=log).download(ridb_base + templates.EXPORT_URL_PATH, dest)
+                counts = templates.build(dest, out)
+        catalog = counts["catalog"]
+        log(f"wrote {out}/attributes.txt ({counts['attributes']} attributes, {counts['equipment']} equipment types)")
+        log(f"wrote {out}/campgrounds.txt and {templates.CATALOG_NAME} ({counts['campgrounds']} campgrounds)")
+
+    if origin:
+        point, label = origin
+        name = re.sub(r"[^0-9A-Za-z.-]+", "_", args.near.strip())
+        path = out / f"campgrounds_near_{name}.txt"
+        listed, unknown = templates.write_near(path, catalog, point, label, args.max_miles, args.min_sites)
+        log(f"wrote {path} ({listed} campgrounds by distance, {unknown} with unknown location at the end)")
     return 0
 
 

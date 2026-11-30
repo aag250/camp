@@ -9,9 +9,12 @@ import io
 import zipfile
 from pathlib import Path
 
+from . import geo
 from .model import EQUIPMENT_PREFIX, norm
 
 EXPORT_URL_PATH = "/downloads/RIDBFullExport_V1_CSV.zip"
+CATALOG_NAME = "campgrounds.csv"  # id, name, state, lat, lon, sites: lets --near work without the export
+CATALOG_FIELDS = ["id", "name", "state", "lat", "lon", "sites"]
 
 TRAILER_FIT = [
     ("Driveway Length", "feet; length of the parking pad"),
@@ -31,6 +34,26 @@ TRAILER_FIT = [
     ("Capacity/Size Rating", "Single / Double / Group"),
     ("Is Equipment Mandatory", ""),
 ]
+STATE_CODES = {
+    "ALABAMA": "AL", "ALASKA": "AK", "ARIZONA": "AZ", "ARKANSAS": "AR", "CALIFORNIA": "CA", "COLORADO": "CO",
+    "CONNECTICUT": "CT", "DELAWARE": "DE", "DISTRICT OF COLUMBIA": "DC", "FLORIDA": "FL", "GEORGIA": "GA",
+    "HAWAII": "HI", "IDAHO": "ID", "ILLINOIS": "IL", "INDIANA": "IN", "IOWA": "IA", "KANSAS": "KS",
+    "KENTUCKY": "KY", "LOUISIANA": "LA", "MAINE": "ME", "MARYLAND": "MD", "MASSACHUSETTS": "MA",
+    "MICHIGAN": "MI", "MINNESOTA": "MN", "MISSISSIPPI": "MS", "MISSOURI": "MO", "MONTANA": "MT",
+    "NEBRASKA": "NE", "NEVADA": "NV", "NEW HAMPSHIRE": "NH", "NEW JERSEY": "NJ", "NEW MEXICO": "NM",
+    "NEW YORK": "NY", "NORTH CAROLINA": "NC", "NORTH DAKOTA": "ND", "OHIO": "OH", "OKLAHOMA": "OK",
+    "OREGON": "OR", "PENNSYLVANIA": "PA", "RHODE ISLAND": "RI", "SOUTH CAROLINA": "SC", "SOUTH DAKOTA": "SD",
+    "TENNESSEE": "TN", "TEXAS": "TX", "UTAH": "UT", "VERMONT": "VT", "VIRGINIA": "VA", "WASHINGTON": "WA",
+    "WEST VIRGINIA": "WV", "WISCONSIN": "WI", "WYOMING": "WY", "PUERTO RICO": "PR", "GUAM": "GU",
+    "VIRGIN ISLANDS": "VI", "AMERICAN SAMOA": "AS",
+}
+
+
+def state_code(value):
+    value = " ".join(value.split()).upper()
+    return STATE_CODES.get(value, value)
+
+
 HOOKUPS = ["Electricity Hookup", "Water Hookup", "Sewer Hookup", "Full Hookup"]
 # Returned by the recreation.gov JSON API but absent from RIDB (seen Nov 2026).
 JSON_API_ONLY = ["Map X Coordinate", "Map Y Coordinate"]
@@ -59,16 +82,44 @@ def build(zip_path, out_dir):
         names.update(JSON_API_ONLY)
         attrs = _spellings(names)
         equip = _spellings(collections.Counter(r["EquipmentName"] for r in _rows(z, "PermittedEquipment")))
-        campgrounds = {r["FacilityID"]: r["FacilityName"].strip() for r in _rows(z, "Facilities")
-                       if r["FacilityTypeDescription"] == "Campground"}
-        states = {r["FacilityID"]: r["AddressStateCode"].strip().upper() for r in _rows(z, "FacilityAddresses")
-                  if r["FacilityID"] in campgrounds and r["AddressStateCode"].strip()}
+        facilities = {r["FacilityID"]: r for r in _rows(z, "Facilities")
+                      if r["FacilityTypeDescription"] == "Campground"}
+        states = {r["FacilityID"]: state_code(r["AddressStateCode"]) for r in _rows(z, "FacilityAddresses")
+                  if r["FacilityID"] in facilities and r["AddressStateCode"].strip()}
         site_counts = collections.Counter(r["FacilityID"] for r in _rows(z, "Campsites")
-                                          if r["FacilityID"] in campgrounds)
+                                          if r["FacilityID"] in facilities)
 
+    catalog = [{"id": fid, "name": f["FacilityName"].strip(), "state": states.get(fid, ""),
+                "lat": _coord(f["FacilityLatitude"]), "lon": _coord(f["FacilityLongitude"]),
+                "sites": site_counts.get(fid, 0)} for fid, f in facilities.items()]
     _write_attributes(out_dir / "attributes.txt", attrs, equip)
-    _write_campgrounds(out_dir / "campgrounds.txt", campgrounds, states, site_counts)
-    return {"attributes": len(attrs), "equipment": len(equip), "campgrounds": len(campgrounds)}
+    write_catalog(out_dir / CATALOG_NAME, catalog)
+    _write_campgrounds(out_dir / "campgrounds.txt", catalog)
+    return {"attributes": len(attrs), "equipment": len(equip), "campgrounds": len(catalog), "catalog": catalog}
+
+
+def _coord(value):
+    """RIDB uses 0 (or blank) for unknown coordinates."""
+    try:
+        f = float(value)
+    except (TypeError, ValueError):
+        return None
+    return f if f != 0 else None
+
+
+def write_catalog(path, catalog):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=CATALOG_FIELDS)
+        w.writeheader()
+        for c in sorted(catalog, key=lambda c: int(c["id"]) if c["id"].isdigit() else 0):
+            w.writerow({**c, "lat": "" if c["lat"] is None else f"{c['lat']:.5f}",
+                        "lon": "" if c["lon"] is None else f"{c['lon']:.5f}"})
+
+
+def read_catalog(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return [{**r, "lat": _coord(r["lat"]), "lon": _coord(r["lon"]), "sites": int(r["sites"] or 0)}
+                for r in csv.DictReader(f)]
 
 
 def _write_attributes(path, attrs, equip):
@@ -111,16 +162,55 @@ def _write_attributes(path, attrs, equip):
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def _write_campgrounds(path, campgrounds, states, site_counts):
+def _line(c, width, prefix=""):
+    return f"# {c['id']:<{width}}  # {prefix}{c['state'] or '??'}  {c['name']}  ({c['sites']} sites)"
+
+
+def _write_campgrounds(path, catalog):
     lines = [
         "# Campground template: every campground on recreation.gov (RIDB), sorted by state then name.",
         "# Uncomment a line by removing the leading '# '; the rest of the line stays a comment.",
         "# Site counts are from the bulk export; '0 sites' usually means first-come or not on recreation.gov.",
+        "# For a list sorted by distance: python3 -m campinfo templates --near <ZIP>",
         "",
     ]
-    order = sorted(campgrounds, key=lambda i: (states.get(i, "~"), campgrounds[i].casefold(), i))
-    width = max((len(i) for i in campgrounds), default=0)
-    for fid in order:
-        state = states.get(fid, "??")
-        lines.append(f"# {fid:<{width}}  # {state}  {campgrounds[fid]}  ({site_counts.get(fid, 0)} sites)")
+    width = max((len(c["id"]) for c in catalog), default=0)
+    for c in sorted(catalog, key=lambda c: (c["state"] or "~", c["name"].casefold(), c["id"])):
+        lines.append(_line(c, width))
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_near(path, catalog, origin, label, max_miles=None, min_sites=0):
+    """Campgrounds sorted by straight-line distance from origin (lat, lon). Returns (listed, unknown).
+
+    With max_miles, the no-coordinates section only lists states that have a campground in range.
+    """
+    catalog = [c for c in catalog if c["sites"] >= min_sites]
+    located = sorted(((geo.miles(origin, (c["lat"], c["lon"])), c) for c in catalog if c["lat"] is not None),
+                     key=lambda dc: (dc[0], dc[1]["id"]))
+    if max_miles is not None:
+        located = [(d, c) for d, c in located if d <= max_miles]
+    states = {c["state"] for _, c in located if c["state"]} if max_miles is not None else None
+    no_coords = [c for c in catalog if c["lat"] is None]
+    unknown = sorted((c for c in no_coords if states is None or c["state"] in states),
+                     key=lambda c: (c["state"] or "~", c["name"].casefold(), c["id"]))
+    width = max((len(c["id"]) for c in catalog), default=0)
+    dwidth = len(f"{located[-1][0]:.0f}") if located else 1
+    lines = [
+        f"# Campgrounds by straight-line distance from {label}"
+        + (f", within {max_miles:g} miles" if max_miles is not None else "")
+        + (f", with at least {min_sites} reservable site(s)" if min_sites else "") + ".",
+        "# Driving distance is often much longer, especially in the mountains.",
+        "# Uncomment a line by removing the leading '# '; the rest of the line stays a comment.",
+        "",
+    ]
+    lines += [_line(c, width, f"{d:{dwidth}.0f} mi  ") for d, c in located]
+    if unknown:
+        where = f" in {', '.join(sorted(states))}" if states is not None else ""
+        lines += ["", f"# ---- {len(unknown)} campgrounds{where} with no coordinates in RIDB (distance unknown) ----"]
+        lines += [_line(c, width) for c in unknown]
+    if len(unknown) < len(no_coords):
+        lines += ["", f"# ({len(no_coords) - len(unknown)} more campgrounds without coordinates are elsewhere or have"
+                      " no state; see campgrounds.txt)"]
+    Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return len(located), len(unknown)

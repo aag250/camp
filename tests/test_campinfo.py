@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from campinfo import cli, sources
+from campinfo import cli, geo, sources, templates
 from campinfo.http import Client, HttpError
 from campinfo.mock_server import FIXTURES, MockServer
 from campinfo.model import read_campground_ids, read_list_file
@@ -246,6 +246,91 @@ class TestTemplates(TmpDirTest):
             for s in json.loads((FIXTURES / "json_api" / f"{cg}.json").read_text())["campsites"]:
                 seen |= {a["attribute_name"].casefold() for a in s["attributes"]}
         self.assertEqual(seen - template, set())
+
+
+class TestGeo(unittest.TestCase):
+    def test_zip_and_latlon(self):
+        (lat, lon), label = geo.parse_origin("93720")
+        self.assertAlmostEqual(lat, 36.86, places=1)
+        self.assertAlmostEqual(lon, -119.76, places=1)
+        self.assertEqual(label, "ZIP 93720")
+        self.assertEqual(geo.parse_origin("93720-1234")[0], (lat, lon))
+        self.assertEqual(geo.parse_origin(" 40.5, -121.5 ")[0], (40.5, -121.5))
+
+    def test_bad_origins(self):
+        for bad in ["00000", "9372", "Fresno", "91,0", "40,-200"]:
+            with self.assertRaises(ValueError, msg=bad):
+                geo.parse_origin(bad)
+
+    def test_miles(self):
+        # LAX to JFK is about 2,475 miles great-circle
+        self.assertAlmostEqual(geo.miles((33.9425, -118.4081), (40.6398, -73.7789)), 2475, delta=10)
+        self.assertEqual(geo.miles((40, -120), (40, -120)), 0)
+
+    def test_state_names_normalized(self):
+        self.assertEqual(templates.state_code("CALIFORNIA"), "CA")
+        self.assertEqual(templates.state_code(" new  york "), "NY")
+        self.assertEqual(templates.state_code("or"), "OR")
+
+
+class TestNear(TmpDirTest):
+    def near_lines(self, path):
+        return [l for l in path.read_text().splitlines() if " mi  " in l]
+
+    def test_near_local_sorted_by_distance(self):
+        # Fresno area: Azalea (45 mi) < Mono Hot Springs (52 mi) < Manzanita Lake (~250 mi)
+        code, logs = run_cli("templates", "--local", "--out", self.tmp, "--near", "93720")
+        self.assertEqual(code, 0, logs)
+        lines = self.near_lines(self.tmp / "campgrounds_near_93720.txt")
+        ids = [l[2:].split()[0] for l in lines]
+        self.assertEqual(ids, ["10124502", "232805", "234039"])
+        miles = [int(l.split("#")[2].split("mi")[0]) for l in lines]
+        self.assertEqual(miles, sorted(miles))
+        self.assertTrue(200 < miles[-1] < 300, miles)
+        # uncommented, the near file is a valid campground list
+        self.assertEqual(read_campground_ids(self.write("u.txt", "\n".join(l[2:] for l in lines))), ids)
+
+    def test_max_miles(self):
+        run_cli("templates", "--local", "--out", self.tmp, "--near", "93720", "--max-miles", "100")
+        ids = [l[2:].split()[0] for l in self.near_lines(self.tmp / "campgrounds_near_93720.txt")]
+        self.assertEqual(ids, ["10124502", "232805"])
+
+    def test_min_sites(self):
+        catalog = [
+            {"id": "1", "name": "Big", "state": "CA", "lat": 37.0, "lon": -119.0, "sites": 50},
+            {"id": "2", "name": "Walkup", "state": "CA", "lat": 37.0, "lon": -119.01, "sites": 0},
+            {"id": "3", "name": "NoCoords", "state": "CA", "lat": None, "lon": None, "sites": 5},
+            {"id": "4", "name": "NoCoordsFar", "state": "NY", "lat": None, "lon": None, "sites": 5},
+        ]
+        path = self.tmp / "n.txt"
+        listed, unknown = templates.write_near(path, catalog, (37.0, -119.0), "test", max_miles=10, min_sites=1)
+        self.assertEqual((listed, unknown), (1, 1))
+        text = path.read_text()
+        self.assertIn("Big", text)
+        self.assertNotIn("Walkup", text)
+        self.assertIn("NoCoords ", text)        # same state as in-range results
+        self.assertNotIn("NoCoordsFar", text)   # other state, counted in the footer instead
+        self.assertIn("1 more campgrounds without coordinates", text)
+
+    def test_near_uses_saved_catalog_without_network(self):
+        run_cli("templates", "--local", "--out", self.tmp)
+        (self.tmp / "campgrounds_near_93720.txt").unlink(missing_ok=True)
+        # no --local / --zip: must not download (the socket guard would fail the test if it tried)
+        code, logs = run_cli("templates", "--out", self.tmp, "--near", "93720")
+        self.assertEqual(code, 0, logs)
+        self.assertEqual(len(self.near_lines(self.tmp / "campgrounds_near_93720.txt")), 3)
+
+    def test_near_without_catalog_is_error(self):
+        code, logs = run_cli("templates", "--out", self.tmp, "--near", "93720")
+        self.assertEqual(code, 2)
+        self.assertIn("campgrounds.csv", logs[-1])
+
+    def test_committed_catalog_has_coordinates_and_codes(self):
+        catalog = templates.read_catalog(ROOT / "templates" / templates.CATALOG_NAME)
+        self.assertGreater(len(catalog), 5000)
+        self.assertTrue(all(len(c["state"]) in (0, 2) for c in catalog))
+        mono = next(c for c in catalog if c["id"] == "232805")
+        self.assertAlmostEqual(mono["lat"], 37.33, places=1)
 
 
 if __name__ == "__main__":

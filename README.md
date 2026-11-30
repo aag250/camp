@@ -38,6 +38,26 @@ an attribute. It is often the same as `Max Vehicle Length`, but not always.
 
 `templates/attributes.txt` lists every attribute name (337), trailer-relevant ones first.
 `templates/campgrounds.txt` lists every campground (5,841) with state and site count. Everything is commented out.
+`templates/campgrounds.csv` is the same list with coordinates, used by `--near`.
+
+### Campgrounds near you
+
+```sh
+python3 -m campinfo templates --near 93720 --max-miles 150 --min-sites 1
+python3 -m campinfo templates --near 37.08,-119.3      # lat,lon works too
+```
+
+This writes `templates/campgrounds_near_<ZIP>.txt` (gitignored), closest first, with distances in miles.
+It reads the committed `templates/campgrounds.csv`, so there's no download.
+
+- Distance is a **straight line**; driving distance can be much longer in the mountains.
+- `--min-sites 1` hides campgrounds with no reservable sites on recreation.gov (first-come or listed only).
+- 576 campgrounds have no coordinates in RIDB. They're listed at the end; with `--max-miles`, only
+  those in the same states as your results are listed.
+- ZIP locations come from the Census ZCTA gazetteer in `campinfo/data/` (rebuild with
+  `tools/build_zip_centroids.py`). PO-box-only ZIPs have no location; use `lat,lon` for those.
+
+### Regenerating
 
 Both come from RIDB's daily bulk export (no key needed, ~250 MB download). To regenerate:
 
