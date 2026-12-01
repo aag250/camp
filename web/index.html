@@ -64,9 +64,6 @@
     <section id="step-list" hidden aria-labelledby="h-list">
       <h2 id="h-list"><span class="num">2</span> Pick campgrounds</h2>
       <div class="toolbar">
-        <input type="search" id="cg-search" placeholder="Search campgrounds…" aria-label="Search campground names"
-               autocomplete="off" spellcheck="false">
-        <span id="list-count"></span>
         <label class="inline"><input type="checkbox" id="select-all"> Select all shown</label>
         <button type="button" class="view-sites" id="view-sites" disabled>View sites of selected</button>
       </div>
@@ -74,6 +71,11 @@
       <p class="legend"><span class="key key-us"></span> recreation.gov <span class="key key-ca"></span> ReserveCalifornia
         <span class="key key-sel"></span> selected <span class="key key-home"></span> starting point. Click a pin to select it.</p>
       <p class="note" id="list-note"></p>
+      <div class="toolbar search-row">
+        <input type="search" id="cg-search" placeholder="Search campgrounds…" aria-label="Search campground names"
+               autocomplete="off" spellcheck="false">
+        <span id="list-count"></span>
+      </div>
       <div class="scroll">
         <table id="list">
           <thead><tr><th></th><th>Campground</th><th>State</th><th class="n">Distance</th><th class="n">Sites</th><th class="n">Fit</th><th class="n">Longest</th><th>Booking site</th></tr></thead>

@@ -96,3 +96,4 @@ tr.filters[hidden] { display: none; }
 
 #cg-search { min-width: 16rem; flex: 0 1 22rem; }
 #list tbody tr[hidden] { display: none; }
+.search-row { margin: .25rem 0 .5rem; }
