@@ -149,9 +149,12 @@ class TestFetchStay(TmpDirTest):
         code, logs, out = self.fetch("--arrive", soon(20).isoformat(), "--depart", soon(23).isoformat(),
                                      "--available-only")
         rows = read_rows(out / "all_campsites.csv")
-        self.assertGreater(len(rows), 50)
+        # how many are free depends on the date (the mock varies by night), so check shape, not a count
+        self.assertTrue(rows)
         self.assertEqual({r["available"] for r in rows}, {"Yes"})
         self.assertEqual({r["provider"] for r in rows}, {"us", "ca"})
+        everything = self.fetch("--arrive", soon(20).isoformat(), "--depart", soon(23).isoformat())[2]
+        self.assertLess(len(rows), len(read_rows(everything / "all_campsites.csv")))
 
     def test_no_stay_no_columns(self):
         _, _, out = self.fetch()
