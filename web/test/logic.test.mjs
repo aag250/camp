@@ -196,3 +196,17 @@ test("photoUrl only builds links on allowed photo hosts", async () => {
   assert.equal(photoUrl(base, null), null);
   assert.equal(photoUrl(null, path), null);
 });
+
+test("directionsUrl builds a Google Maps driving link from what the visitor typed", async () => {
+  const { directionsUrl } = await import("../js/logic.js");
+  const u = new URL(directionsUrl("123 Main St, Auburn, CA", [39.53431, -121.46701]));
+  assert.equal(u.origin + u.pathname, "https://www.google.com/maps/dir/");
+  assert.equal(u.searchParams.get("api"), "1");
+  assert.equal(u.searchParams.get("origin"), "123 Main St, Auburn, CA");
+  assert.equal(u.searchParams.get("destination"), "39.53431,-121.46701");
+  assert.equal(u.searchParams.get("travelmode"), "driving");
+  assert.equal(new URL(directionsUrl(" 95713 ", [37, -119])).searchParams.get("origin"), "95713");
+  assert.equal(directionsUrl("", [37, -119]), null);
+  assert.equal(directionsUrl("95713", null), null);
+  assert.equal(directionsUrl("95713", [null, null]), null);
+});

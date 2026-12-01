@@ -1,7 +1,7 @@
 // UI. Reads only this site's own /data/ files (the data branch); never contacts the booking sites.
 import {
-  arrange, decodeCatalog, decodeSites, filterRows, matchesSearch, naturalCompare, parseOrigin, photoUrl, rvAllowed,
-  select, sortRows, toCsv,
+  arrange, decodeCatalog, decodeSites, directionsUrl, filterRows, matchesSearch, naturalCompare, parseOrigin,
+  photoUrl, rvAllowed, select, sortRows, toCsv,
 } from "./logic.js";
 import { geocode } from "./geocode.js";
 import { CampMap } from "./map.js";
@@ -146,6 +146,8 @@ function renderList(c, origin) {
   body.replaceChildren();
   state.rowsByRef = new Map();
   state.listView = { origin, radius: origin ? c.maxMiles : null };
+  // Directions column only when there's a starting point
+  $("#list").classList.toggle("has-directions", Boolean(origin));
   const frag = document.createDocumentFragment();
   for (const cg of state.shown) {
     const box = el("input", {
@@ -161,6 +163,7 @@ function renderList(c, origin) {
       el("td", { class: "n" }, c.minLength ? (cg.fit ?? "?") : ""),
       el("td", { class: "n" }, cg.max ? `${cg.max} ft` : ""),
       el("td", {}, cg.provider === "us" ? "recreation.gov" : "ReserveCalifornia"),
+      el("td", { class: "dir-col" }, directionsLink(c.near, cg)),
     );
     state.rowsByRef.set(cg.ref, tr);
     frag.append(tr);
@@ -215,6 +218,14 @@ let searchTimer = null;
 function onSearchInput() {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => applySearch(), 150);  // rebuilding thousands of map pins per keystroke would lag
+}
+
+/** Link to Google Maps driving directions from the Near text to the campground (no request from this page). */
+function directionsLink(near, cg) {
+  const url = near && directionsUrl(near, [cg.lat, cg.lon]);
+  return url
+    ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer", title: `Driving directions from ${near}` }, "Directions ↗")
+    : "";
 }
 
 function updateSelection() {

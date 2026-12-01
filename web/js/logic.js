@@ -271,3 +271,17 @@ export function photoUrl(base, path) {
   if (!/^[\w\-./]+\.(webp|jpe?g|png)$/i.test(path) || path.includes("..") || path.startsWith("/")) return null;
   return base + path;
 }
+
+/**
+ * Google Maps driving-directions link (a plain link the visitor follows; the page sends no request).
+ * origin: what the visitor typed in Near (address, ZIP or "lat,lon"); dest: [lat, lon]. null if either is missing.
+ * Uses the documented Maps URLs format: https://developers.google.com/maps/documentation/urls/get-started
+ */
+export function directionsUrl(origin, dest) {
+  const from = String(origin ?? "").trim();
+  if (!from || !dest || dest[0] == null || dest[1] == null) return null;
+  const params = new URLSearchParams({
+    api: "1", origin: from, destination: `${dest[0]},${dest[1]}`, travelmode: "driving",
+  });
+  return `https://www.google.com/maps/dir/?${params}`;
+}

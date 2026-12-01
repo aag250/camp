@@ -126,3 +126,7 @@ button.site-photo .cam { font-size: .8em; }
 .photo-pop.failed img { display: none; }
 .photo-pop.failed .fail-msg { display: block; }
 .photo-pop.loading img { opacity: .4; }
+
+/* Directions column (step 2): only when Near was given */
+#list .dir-col { display: none; }
+#list.has-directions .dir-col { display: table-cell; }
