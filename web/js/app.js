@@ -166,7 +166,7 @@ function renderList(c, origin) {
   for (const cg of state.shown) {
     const box = el("input", {
       type: "checkbox", "aria-label": `Select ${cg.name}`, checked: state.selected.has(cg.ref), "data-ref": cg.ref,
-      onchange: (e) => { e.target.checked ? state.selected.add(cg.ref) : state.selected.delete(cg.ref); updateSelection(); },
+      onchange: (e) => setSelected(cg.ref, e.target.checked),
     });
     const tr = el("tr", {},
       el("td", {}, box),
@@ -188,12 +188,7 @@ function renderList(c, origin) {
   if (window.L) {
     state.map ??= new CampMap($("#map"), {
       isSelected: (ref) => state.selected.has(ref),
-      onToggle: (ref, on) => {
-        on ? state.selected.add(ref) : state.selected.delete(ref);
-        const box = document.querySelector(`#list tbody input[data-ref="${CSS.escape(ref)}"]`);
-        if (box) box.checked = on;
-        updateSelection();
-      },
+      onToggle: (ref, on) => setSelected(ref, on),
     });
     const unlocated = state.shown.filter((x) => x.lat == null).length;
     if (unlocated) mapNote = `${unlocated} campground(s) have no coordinates and aren't on the map.`;
@@ -242,8 +237,29 @@ function directionsLink(near, cg) {
     : "";
 }
 
+/** Select or unselect one campground everywhere it shows (list checkbox, map pin, "Selected" list). */
+function setSelected(ref, on) {
+  on ? state.selected.add(ref) : state.selected.delete(ref);
+  const box = state.rowsByRef?.get(ref)?.querySelector("input");
+  if (box) box.checked = on;
+  updateSelection();
+}
+
+/** The "Selected" list under step 2's list: what's picked so far, in list order, each with a remove button. */
+function renderPicked() {
+  const picks = state.shown.filter((c) => state.selected.has(c.ref));
+  $("#picked").hidden = picks.length === 0;
+  $("#picked-list").replaceChildren(...picks.map((cg) => el("li", {},
+    el("button", { type: "button", class: "remove", "aria-label": `Unselect ${cg.name}`, title: "Unselect",
+      onclick: () => setSelected(cg.ref, false) }, "×"),
+    el("span", { class: "name" }, cg.name),
+    el("span", { class: "muted" }, [cg.state || "?", fmtMiles(cg.miles),
+      state.minLength && cg.fit != null ? `${cg.fit} fit` : ""].filter(Boolean).join(" · ")))));
+}
+
 function updateSelection() {
   state.map?.refresh();
+  renderPicked();
   const n = state.selected.size;
   // the same button at the top and bottom of the list, so it's in reach after scrolling
   for (const btn of document.querySelectorAll(".unselect-all")) btn.disabled = n === 0;
@@ -557,17 +573,43 @@ $("#select-all").addEventListener("change", (e) => {
   updateSelection();
 });
 $("#cg-search").addEventListener("input", onSearchInput);
-// bug-11: let step 2's list grow to full height so only the page scrolls; remembered per browser.
-// (Step 3's tables always show every row; they collapse instead.)
-const FULL_HEIGHT_KEY = "campinfo.fullHeight";
-function setFullHeight(on) {
-  document.body.classList.toggle("full-height", on);
-  $("#full-height").checked = on;
-  try { localStorage.setItem(FULL_HEIGHT_KEY, on ? "1" : "0"); } catch { /* storage disabled */ }
-  state.map?.map.invalidateSize();
+// Step 2's list scrolls inside a box; the grip under it resizes the box (pointer drag or arrow keys), remembered
+// per browser. CSSOM style changes are allowed by the CSP (only style="" attributes are blocked).
+const LIST_H_KEY = "campinfo.listHeight";
+const listBox = $("#list-box");
+const grip = $("#list-grip");
+function setListHeight(px, save = true) {
+  const h = Math.round(Math.max(120, Math.min(px, window.innerHeight * 0.95)));
+  listBox.style.height = `${h}px`;
+  grip.setAttribute("aria-valuenow", String(h));
+  if (save) try { localStorage.setItem(LIST_H_KEY, String(h)); } catch { /* storage disabled */ }
 }
-$("#full-height").addEventListener("change", (e) => setFullHeight(e.target.checked));
-try { setFullHeight(localStorage.getItem(FULL_HEIGHT_KEY) === "1"); } catch { setFullHeight(false); }
+grip.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  grip.setPointerCapture(e.pointerId);
+  grip.classList.add("dragging");
+  const startY = e.clientY;
+  const startH = listBox.getBoundingClientRect().height;
+  const move = (m) => setListHeight(startH + m.clientY - startY, false);
+  const end = () => {
+    grip.classList.remove("dragging");
+    grip.removeEventListener("pointermove", move);
+    setListHeight(listBox.getBoundingClientRect().height);
+  };
+  grip.addEventListener("pointermove", move);
+  grip.addEventListener("pointerup", end, { once: true });
+  grip.addEventListener("pointercancel", end, { once: true });
+});
+grip.addEventListener("keydown", (e) => {
+  const step = { ArrowUp: -40, ArrowDown: 40, PageUp: -200, PageDown: 200 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  setListHeight(listBox.getBoundingClientRect().height + step);
+});
+try {
+  const saved = Number(localStorage.getItem(LIST_H_KEY));
+  if (saved > 0) setListHeight(saved, false);
+} catch { /* storage disabled: the CSS default (half the screen) */ }
 
 // bug-10: clear every selection, including campgrounds the search is hiding
 for (const btn of document.querySelectorAll(".unselect-all")) {

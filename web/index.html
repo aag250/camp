@@ -14,7 +14,6 @@
   <header>
     <h1>Campsite finder</h1>
     <p class="sub">Campgrounds and sites from recreation.gov and California State Parks that fit your rig.</p>
-    <label class="inline view-toggle"><input type="checkbox" id="full-height"> Full-height campground list (no scrolling inside it)</label>
     <p class="asof" id="asof">Loading data… If this message doesn't go away, reload with Ctrl+Shift+R (Cmd+Shift+R on a Mac).</p>
   </header>
 
@@ -77,14 +76,20 @@
                autocomplete="off" spellcheck="false">
         <span id="list-count"></span>
       </div>
-      <div class="scroll">
+      <div class="scroll list-box" id="list-box">
         <table id="list">
           <thead><tr><th></th><th>Campground</th><th>State</th><th class="n">Distance</th><th class="n">Sites</th><th class="n">Fit</th><th class="n">Longest</th><th>Booking site</th><th class="dir-col">Directions</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
+      <div class="resize-grip" id="list-grip" role="separator" tabindex="0" aria-orientation="horizontal"
+           aria-controls="list-box" aria-label="Resize the campground list (drag, or use the up and down arrow keys)"
+           title="Drag to make the list taller or shorter"><span></span></div>
+      <div class="picked" id="picked" hidden>
+        <h3 class="selected-count"></h3>
+        <ul id="picked-list"></ul>
+      </div>
       <div class="toolbar toolbar-bottom">
-        <span class="selected-count"></span>
         <button type="button" class="view-sites" disabled>View sites of selected</button>
         <button type="button" class="secondary unselect-all" disabled>Unselect all</button>
       </div>
