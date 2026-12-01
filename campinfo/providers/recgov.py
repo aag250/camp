@@ -223,13 +223,23 @@ def sites_from_export(zip_path, attributes):
         names = {r["FacilityID"]: r["FacilityName"].strip() for r in _rows(z, "Facilities")
                  if r["FacilityTypeDescription"] == "Campground"}
         sites = {}
+        # recreation.gov sometimes re-creates a site under a new id with no position and turns the old record
+        # into a MANAGEMENT one that keeps it (e.g. Shirttail Creek 002). Positions by (campground, site name)
+        # from every record, to fill those gaps; only used when they agree on one point.
+        known = collections.defaultdict(set)
         for r in _rows(z, "Campsites"):
+            lat, lon = _coord(r.get("CampsiteLatitude")), _coord(r.get("CampsiteLongitude"))
+            if r["FacilityID"] in names and lat is not None and lon is not None:
+                known[(r["FacilityID"], r["CampsiteName"].strip())].add((lat, lon))
             if r["FacilityID"] in names and r["CampsiteType"].upper() != "MANAGEMENT":
                 s = sites[r["CampsiteID"]] = _site(r["FacilityID"], names[r["FacilityID"]], r["CampsiteID"],
                                                    r["CampsiteName"], r["Loop"], r["CampsiteType"], [], [], raw=True)
                 s.lat, s.lon = _coord(r.get("CampsiteLatitude")), _coord(r.get("CampsiteLongitude"))
                 if s.lat is None or s.lon is None:
                     s.lat = s.lon = None
+        for s in sites.values():
+            if s.lat is None and len(same := known.get((s.campground_id, s.site.strip()), ())) == 1:
+                s.lat, s.lon = next(iter(same))
         for r in _rows(z, "CampsiteAttributes"):
             s = sites.get(r["EntityID"])
             key = norm(r["AttributeName"])

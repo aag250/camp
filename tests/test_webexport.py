@@ -176,3 +176,41 @@ class TestNoNonFiniteNumbers(TmpDirTest):
         strict = lambda s: json.loads(s, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
         for f in self.tmp.rglob("*.json"):
             strict(f.read_text())  # NaN / Infinity would raise
+
+
+class TestSitePositionsFromOldRecords(TmpDirTest):
+    """recreation.gov re-creates some sites under a new id without a position; the old record (now MANAGEMENT)
+    keeps it. sites_from_export takes the position from a same-named record when they agree on one point."""
+
+    def test_position_borrowed_only_when_unambiguous(self):
+        import csv, io, zipfile
+        from campinfo.providers import recgov
+
+        def table(rows):
+            out = io.StringIO()
+            w = csv.DictWriter(out, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+            return out.getvalue()
+
+        site = lambda cid, name, typ, lat, lon: {"CampsiteID": cid, "FacilityID": "1", "CampsiteName": name,
+                                                 "CampsiteType": typ, "TypeOfUse": "", "Loop": "A",
+                                                 "CampsiteAccessible": "", "CampsiteLongitude": lon,
+                                                 "CampsiteLatitude": lat, "CreatedDate": "", "LastUpdatedDate": ""}
+        path = self.tmp / "x.zip"
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr("Facilities_API_v1.csv", table([{"FacilityID": "1", "FacilityName": "Test",
+                                                        "FacilityTypeDescription": "Campground"}]))
+            z.writestr("Campsites_API_v1.csv", table([
+                site("10", "001", "STANDARD NONELECTRIC", "39.1", "-120.1"),     # has its own
+                site("11", "002", "STANDARD NONELECTRIC", "0.000000", "0.000000"),  # re-created, no position
+                site("90", "002", "MANAGEMENT", "39.2", "-120.2"),               # old record keeps it
+                site("12", "003", "STANDARD NONELECTRIC", "0", "0"),
+                site("91", "003", "MANAGEMENT", "39.3", "-120.3"),               # two old records disagree:
+                site("92", "003", "MANAGEMENT", "39.4", "-120.4"),               # don't guess
+                site("13", "004", "STANDARD NONELECTRIC", "", ""),               # nothing to borrow
+            ]))
+            z.writestr("CampsiteAttributes_API_v1.csv", "EntityID,EntityType,AttributeID,AttributeName,AttributeValue\n")
+            z.writestr("PermittedEquipment_API_v1.csv", "CampsiteID,EquipmentName,MaxLength\n")
+        got = {s.site: (s.lat, s.lon) for s in recgov.sites_from_export(path, [])["1"]}
+        self.assertEqual(got, {"001": (39.1, -120.1), "002": (39.2, -120.2), "003": (None, None), "004": (None, None)})

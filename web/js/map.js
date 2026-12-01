@@ -114,6 +114,11 @@ export class CampMap {
   }
 }
 
+/** Badge text: some campgrounds name sites "Site: 01"; the badge only needs "01". */
+export function shortSite(name) {
+  return String(name ?? "").replace(/^\s*site\s*:?\s*/i, "") || String(name ?? "");
+}
+
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 }
@@ -161,7 +166,7 @@ export class SiteMap {
       // the site number sits on the badge; zoomed out, badges shrink to plain dots (CSS .labels-off)
       const icon = L.divIcon({
         className: on ? "site-dot" : "site-dot site-off", iconSize: null,
-        html: `<span class="${on ? b.cls : "band-off"}">${escapeHtml(r.site)}</span>`,
+        html: `<span class="${on ? b.cls : "band-off"}">${escapeHtml(shortSite(r.site))}</span>`,
       });
       const length = `${escapeHtml(label)}: ${r[lengthKey] > 0 ? `${r[lengthKey]} ft` : "not listed"}`;
       const marker = L.marker([r.lat, r.lon], { icon, title: `Site ${r.site}${on ? "" : " (hidden by filters)"}`,

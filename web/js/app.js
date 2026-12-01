@@ -376,13 +376,13 @@ function renderSiteMap(t, rows) {
   const shown = new Set(rows);
   const { placed, listed } = t.siteMap.show(t.rows, shown, "Driveway Length", { ...MAP_BANDS, label: "Driveway (ft)" });
   const noDriveway = rows.filter((r) => r.lat != null && !(r["Driveway Length"] > 0)).length;
-  const unplaced = rows.length - listed;
+  const unplaced = rows.filter((r) => r.lat == null || r.lon == null).map((r) => r.site).sort(naturalCompare);
   t.el.querySelector(".site-map-note").textContent = [
     `All ${placed} mapped sites are shown; the ${listed} listed below are coloured by driveway length`
       + (placed > listed ? ", the others are outlined." : "."),
     noDriveway === listed && listed ? "This campground lists no driveway lengths, so they're grey."
       : noDriveway ? `${noDriveway} listed site(s) have no driveway length (grey).` : "",
-    unplaced ? `${unplaced} listed site(s) have no map position.` : "",
+    unplaced.length ? `Not on the map (no position in recreation.gov's data): ${unplaced.join(", ")}.` : "",
     "Click a coloured badge to find its row.",
   ].filter(Boolean).join(" ");
 }
