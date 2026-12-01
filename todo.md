@@ -1,4 +1,4 @@
-feat-1. Implement driving distance instead of point-to-point distance
+feat-1. [RESOLVED DIFFERENTLY Dec 2026] Driving distance instead of point-to-point distance. Instead of computing road distances in the web app, step 2 has a "Directions" column (when Near is given) linking to Google Maps driving directions from the visitor's Near text to each campground; distances stay straight-line. Options assessed and declined: browser calls to OpenStreetMap's routing server (routing.openstreetmap.de: works, CORS open, but 1 request/s and best-effort), precomputing ZIP -> campground road distances with a self-hosted OSRM (ZIP-only, heavy compute), and Google/Mapbox APIs (key in the page, billing). The CLI keeps `campgrounds --drive`.
 
 feat-2. Implement log-in credentials
 
