@@ -23,17 +23,17 @@
       <form id="criteria">
         <div class="grid">
           <label><span class="label-row">Rig length (ft) <span class="tip" tabindex="0" role="note" aria-label="At least one site this long. Permissive: any of max vehicle, driveway, site or permitted-equipment length counts." data-tip="At least one site this long. Permissive: any of max vehicle, driveway, site or permitted-equipment length counts.">ⓘ</span></span>
-            <input name="minLength" aria-description="At least one site this long. Permissive: any of max vehicle, driveway, site or permitted-equipment length counts." type="number" min="0" max="100" step="1" placeholder="e.g. 28">
+            <input name="minLength" aria-description="At least one site this long. Permissive: any of max vehicle, driveway, site or permitted-equipment length counts." type="number" min="0" max="100" step="1" placeholder="e.g. 28" value="30">
           </label>
           <label><span class="label-row">Minimum bookable sites <span class="tip" tabindex="0" role="note" aria-label="Bookable sites, long or not (only RV / trailer sites when that box is checked). 2 hides single-site and first-come-only listings." data-tip="Bookable sites, long or not (only RV / trailer sites when that box is checked). 2 hides single-site and first-come-only listings.">ⓘ</span></span>
             <input name="minSites" aria-description="Bookable sites, long or not (only RV / trailer sites when that box is checked). 2 hides single-site and first-come-only listings." type="number" min="0" max="500" step="1" value="2">
           </label>
           <label><span class="label-row">Near (address, ZIP or lat,lon) <span class="tip" tabindex="0" role="note" aria-label="Straight-line distance, no driving distances. Addresses are looked up with OpenStreetMap's Nominatim; ZIPs and lat,lon stay on this site." data-tip="Straight-line distance, no driving distances. Addresses are looked up with OpenStreetMap's Nominatim; ZIPs and lat,lon stay on this site.">ⓘ</span></span>
-            <input name="near" aria-description="Straight-line distance, no driving distances. Addresses are looked up with OpenStreetMap's Nominatim; ZIPs and lat,lon stay on this site." type="text" placeholder="e.g. 93720, or 123 Main St, Auburn, CA" autocomplete="street-address">
+            <input name="near" aria-description="Straight-line distance, no driving distances. Addresses are looked up with OpenStreetMap's Nominatim; ZIPs and lat,lon stay on this site." type="text" placeholder="e.g. 93720, or 123 Main St, Auburn, CA" autocomplete="street-address" value="95713">
             <small class="match" id="near-match" aria-live="polite"></small>
           </label>
           <label>Within (miles)
-            <input name="maxMiles" type="number" min="1" max="3000" step="1" placeholder="e.g. 150">
+            <input name="maxMiles" type="number" min="1" max="3000" step="1" placeholder="e.g. 150" value="300">
           </label>
           <label>States
             <input name="states" type="text" placeholder="e.g. CA, OR (blank = all)">
