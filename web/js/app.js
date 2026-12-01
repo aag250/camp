@@ -328,7 +328,7 @@ function buildTable(t) {
   // Collapsed by default: the heading (name + site count) is a toggle; the table shows every row when open.
   const bodyId = `sites-${t.cg.ref.replace(/\W/g, "-")}`;
   const toggle = el("button", { type: "button", class: "collapse-toggle", "aria-expanded": "false", "aria-controls": bodyId,
-    onclick: () => setOpen(t, toggle.getAttribute("aria-expanded") !== "true") }, t.cg.name, count);
+    onclick: () => setOpen(t, toggle.getAttribute("aria-expanded") !== "true") }, el("span", { class: "name" }, t.cg.name), count);
   const head = el("h3", {}, toggle, filterBtn, clearBtn);
   if (!t.rows.length) {
     t.el = el("article", { class: "site-table" }, head,
@@ -433,6 +433,8 @@ function renderTableRows(t) {
   t.el.querySelector(".count").textContent = ` · ${t.cg.state || "?"} · ${rows.length} of ${t.rows.length} sites`
     + (onlyFit ? ` (fit ${state.minLength} ft)` : "") + (state.rvOnly ? " · RV sites" : "")
     + (filtering ? " · filtered" : "");
+  // Collapsed headings are cut to one line (CSS); the tooltip keeps the full text.
+  t.el.querySelector(".collapse-toggle").title = t.cg.name + t.el.querySelector(".count").textContent;
   for (const btn of t.el.querySelectorAll("button.sort")) {
     const active = btn.dataset.col === t.sort.key;
     btn.closest("th").setAttribute("aria-sort", active ? (t.sort.dir === "asc" ? "ascending" : "descending") : "none");

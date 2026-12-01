@@ -91,6 +91,9 @@ article.site-table h3 .count { font-weight: 400; }
 .scroll-x { overflow-x: auto; }
 .table-body[hidden] { display: none; }
 article.site-table:not(.open) :is(.filter-toggle, .clear-filters) { display: none; }
+/* collapsed: one line, however narrow the screen (cut with "…"; the tooltip has the full text) */
+article.site-table:not(.open) h3 { flex-wrap: nowrap; }
+article.site-table:not(.open) button.collapse-toggle { min-width: 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 button.collapse-toggle { background: none; color: inherit; padding: 0; font: inherit; text-align: left; cursor: pointer; }
 button.collapse-toggle::before { content: "▸"; display: inline-block; width: 1.1em; color: var(--accent); transition: transform .12s; }
 button.collapse-toggle[aria-expanded="true"]::before { transform: rotate(90deg); }
