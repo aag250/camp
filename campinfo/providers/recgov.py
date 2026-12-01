@@ -23,6 +23,7 @@ from . import CatalogData, Provider, ProviderError
 JSON_API_BASE = "https://www.recreation.gov"
 RIDB_BASE = "https://ridb.recreation.gov"
 EXPORT_PATH = "/downloads/RIDBFullExport_V1_CSV.zip"
+PHOTO_BASE = "https://cdn.recreation.gov/"  # campsite photos; the web app loads them from visitors' browsers
 PAGE_SIZE = 200
 # Returned by the JSON API but absent from RIDB (seen Nov 2026).
 JSON_API_ONLY = ["Map X Coordinate", "Map Y Coordinate"]
@@ -234,6 +235,18 @@ def sites_from_export(zip_path, attributes):
             s = sites.get(r["CampsiteID"])
             if s is not None:
                 s.equipment[norm(r["EquipmentName"])] = fmt_number(r["MaxLength"])
+        # Photo links (not photos): the site's preview image, else its primary one, else the first listed.
+        if "Media_API_v1.csv" in z.namelist():
+            rank = {}
+            for r in _rows(z, "Media"):
+                s = sites.get(r["EntityID"])
+                url = r["URL"].strip()
+                if s is None or r["EntityType"] != "Campsite" or r["MediaType"] != "Image" or not url.startswith(PHOTO_BASE):
+                    continue
+                score = 2 if r["IsPreview"] == "true" else 1 if r["IsPrimary"] == "true" else 0
+                if score > rank.get(r["EntityID"], -1):
+                    rank[r["EntityID"]] = score
+                    s.photo = url
     by_facility = collections.defaultdict(list)
     for s in sites.values():
         by_facility[s.campground_id].append(s)

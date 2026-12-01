@@ -181,3 +181,18 @@ test("rvAllowed: exported verdict wins, otherwise the type decides", async () =>
   assert.equal(rvAllowed({ type: "Primitive Campsite" }), "");
   assert.equal(rvAllowed({}), "");
 });
+
+test("photoUrl only builds links on allowed photo hosts", async () => {
+  const { photoUrl } = await import("../js/logic.js");
+  const base = "https://cdn.recreation.gov/";
+  const path = "public/2018/09/01/21/06/68609_0e6b3701-0aaa-4a2c-be3d-c665f345ea41_700.webp";
+  assert.equal(photoUrl(base, path), base + path);
+  assert.equal(photoUrl(base, "public/x/y.JPG"), `${base}public/x/y.JPG`);
+  assert.equal(photoUrl("https://evil.example/", path), null);
+  assert.equal(photoUrl(base, "../../etc/passwd.png"), null);
+  assert.equal(photoUrl(base, "/abs.webp"), null);
+  assert.equal(photoUrl(base, "public/a.svg"), null);
+  assert.equal(photoUrl(base, "public/a b.webp"), null);
+  assert.equal(photoUrl(base, null), null);
+  assert.equal(photoUrl(null, path), null);
+});

@@ -261,3 +261,13 @@ export function rvFromType(type) {
   if (RV_TYPE.test(type || "")) return "Yes";
   return "";
 }
+
+// Photo hosts the page may load images from (keep in sync with img-src in vercel.json).
+export const PHOTO_HOSTS = ["https://cdn.recreation.gov/"];
+
+/** Full photo URL from a provider's photoBase and a site's stored path; null unless both look right. */
+export function photoUrl(base, path) {
+  if (!base || !path || !PHOTO_HOSTS.includes(base)) return null;
+  if (!/^[\w\-./]+\.(webp|jpe?g|png)$/i.test(path) || path.includes("..") || path.startsWith("/")) return null;
+  return base + path;
+}

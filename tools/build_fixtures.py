@@ -64,6 +64,8 @@ def main(ids):
     attr_cols, attrs = read_csv("CampsiteAttributes", lambda r: r["EntityID"] in site_ids)
     eq_cols, equip = read_csv("PermittedEquipment", lambda r: r["CampsiteID"] in site_ids)
     addr_cols, addrs = read_csv("FacilityAddresses", lambda r: r["FacilityID"] in ids)
+    media_cols, media = read_csv("Media", lambda r: r["EntityType"] == "Campsite" and r["EntityID"] in site_ids)
+    media = [{**m, "Description": "", "Credits": ""} for m in media]  # keep the fixture small
 
     # Mini bulk export. Add two non-campground facilities so the template generator's filter is exercised.
     _, extra = read_csv("Facilities", lambda r: r["FacilityTypeDescription"] == "Visitor Center")
@@ -73,6 +75,7 @@ def main(ids):
         "CampsiteAttributes": (attr_cols, attrs),
         "PermittedEquipment": (eq_cols, equip),
         "FacilityAddresses": (addr_cols, addrs),
+        "Media": (media_cols, media),
     }
     with zipfile.ZipFile(FIX / "ridb_export.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for name, (cols, rows) in tables.items():

@@ -43,6 +43,14 @@ class TestExportWeb(TmpDirTest):
         self.assertEqual(a03["url"], "https://www.recreation.gov/camping/campsites/7125")
         self.assertEqual(len(rows), 170)                          # MANAGEMENT sites excluded
         self.assertEqual(a03["Capacity/Size Rating"], "Single")
+        # photo: a path under meta's photoBase (a link only), preview image preferred
+        meta = self.read("meta.json")["providers"]
+        self.assertEqual(meta["us"]["photoBase"], "https://cdn.recreation.gov/")
+        self.assertIsNone(meta["ca"]["photoBase"])
+        self.assertTrue(a03["photo"].startswith("public/") and a03["photo"].endswith((".webp", ".jpg", ".jpeg", ".png")))
+        with_photo = sum(1 for r in rows.values() if r["photo"])
+        self.assertGreater(with_photo, len(rows) // 2)
+        self.assertIsNone(dict(zip(webexport.SITE_COLUMNS, self.read("ca/sites/CA.json")["campgrounds"]["797"][0]))["photo"])
         self.assertIn("Capacity/Size Rating", webexport.SITE_COLUMNS)
         ca = self.read("ca/sites/CA.json")["campgrounds"]
         self.assertEqual(len(ca["453"]), 24)                      # non-web-bookable units excluded

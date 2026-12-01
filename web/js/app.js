@@ -1,7 +1,7 @@
 // UI. Reads only this site's own /data/ files (the data branch); never contacts the booking sites.
 import {
-  arrange, decodeCatalog, decodeSites, filterRows, matchesSearch, naturalCompare, parseOrigin, rvAllowed, select,
-  sortRows, toCsv,
+  arrange, decodeCatalog, decodeSites, filterRows, matchesSearch, naturalCompare, parseOrigin, photoUrl, rvAllowed,
+  select, sortRows, toCsv,
 } from "./logic.js";
 import { geocode } from "./geocode.js";
 import { CampMap } from "./map.js";
@@ -266,7 +266,8 @@ function renderSites(picks, loaded) {
     const json = loaded.get(`${cg.provider}/${cg.state || "XX"}`);
     const rows = decodeSites(json, cg.id)
       .sort((a, b) => naturalCompare(a.loop, b.loop) || naturalCompare(a.site, b.site))
-      .map((r) => ({ campground: cg.name, ref: cg.ref, state: cg.state, ...r, rv: rvAllowed(r) || null }));
+      .map((r) => ({ campground: cg.name, ref: cg.ref, state: cg.state, ...r, rv: rvAllowed(r) || null,
+        photo: photoUrl(state.meta.providers[cg.provider]?.photoBase, r.photo) }));
     const columns = SHOWN_COLUMNS.filter((k) => k !== "campground" && rows.some((r) => r[k] != null && r[k] !== ""));
     const numeric = new Set(columns.filter((k) => rows.some((r) => typeof r[k] === "number")));
     const sortKey = DEFAULT_SORT.find((k) => columns.includes(k)) || null;
@@ -350,11 +351,58 @@ function renderTableRows(t) {
   const frag = document.createDocumentFragment();
   for (const r of rows) {
     frag.append(el("tr", {},
-      t.columns.map((k) => el("td", { class: WRAP.has(k) ? "wrap-sm" : typeof r[k] === "number" ? "n" : "" }, r[k] ?? "")),
+      t.columns.map((k) => el("td", { class: WRAP.has(k) ? "wrap-sm" : typeof r[k] === "number" ? "n" : "" },
+        k === "site" && r.photo ? photoButton(r) : (r[k] ?? ""))),
       el("td", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Book ↗"))));
   }
   body.replaceChildren(frag);
   if (!rows.length) body.append(el("tr", {}, el("td", { colspan: t.columns.length + 1, class: "muted" }, "No sites match.")));
+}
+
+// feat-4: site photos. Links come from the data; the visitor's browser loads the image from the booking site's
+// CDN, only after the pointer rests on a site number (or it gets focus / a tap), one photo at a time.
+const PHOTO_DELAY_MS = 350;
+let photoTimer = null;
+let photoFor = null;
+
+function photoButton(r) {
+  const btn = el("button", { type: "button", class: "site-photo", "aria-label": `Site ${r.site}: show photo` },
+    String(r.site), el("span", { class: "cam", "aria-hidden": "true" }, " 📷"));
+  const show = () => showPhoto(btn, r);
+  btn.addEventListener("mouseenter", () => { clearTimeout(photoTimer); photoTimer = setTimeout(show, PHOTO_DELAY_MS); });
+  btn.addEventListener("mouseleave", hidePhoto);
+  btn.addEventListener("focus", show);
+  btn.addEventListener("blur", hidePhoto);
+  btn.addEventListener("click", () => (photoFor === btn ? hidePhoto() : show()));  // touch
+  return btn;
+}
+
+function showPhoto(anchor, r) {
+  clearTimeout(photoTimer);
+  const pop = $("#photo-pop");
+  const img = pop.querySelector("img");
+  photoFor = anchor;
+  pop.querySelector(".cap").textContent = `${r.campground} · site ${r.site}`;
+  pop.classList.remove("failed");
+  if (img.getAttribute("src") !== r.photo) {
+    pop.classList.add("loading");
+    img.onload = () => pop.classList.remove("loading");
+    img.onerror = () => { pop.classList.remove("loading"); pop.classList.add("failed"); };
+    img.alt = `Photo of ${r.campground} site ${r.site}`;
+    img.src = r.photo;
+  }
+  pop.hidden = false;
+  const a = anchor.getBoundingClientRect();
+  const w = pop.offsetWidth;
+  const left = Math.min(window.scrollX + a.right + 8, window.scrollX + document.documentElement.clientWidth - w - 8);
+  pop.style.left = `${Math.max(8, left)}px`;
+  pop.style.top = `${window.scrollY + a.top - 8}px`;
+}
+
+function hidePhoto() {
+  clearTimeout(photoTimer);
+  photoFor = null;
+  $("#photo-pop").hidden = true;
 }
 
 function renderSiteRows() {

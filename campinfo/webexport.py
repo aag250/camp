@@ -28,7 +28,7 @@ SITE_ATTRIBUTES = [
     "Equipment: Trailer", "Equipment: RV", "Equipment: Fifth Wheel",
 ]
 CATALOG_COLUMNS = ["id", "name", "state", "lat", "lon", "sites", "lengths"]
-SITE_COLUMNS = ["site", "loop", "type", "fit", "rv"] + SITE_ATTRIBUTES + ["campsite_id", "url"]
+SITE_COLUMNS = ["site", "loop", "type", "fit", "rv"] + SITE_ATTRIBUTES + ["campsite_id", "url", "photo"]
 NO_STATE = "XX"
 
 
@@ -45,7 +45,7 @@ def _num(v):
     return int(f) if f.is_integer() else f
 
 
-def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, source):
+def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, source, photo_base=""):
     """campgrounds: catalog rows (dicts as in templates.read_catalog); sites: {id: [Campsite]} (bookable only).
     Replaces out_dir/<prefix>/ entirely and updates meta.json. Returns counts."""
     out_dir = Path(out_dir)
@@ -68,7 +68,7 @@ def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, sour
             continue
         table = [[s.site, s.loop, s.type, fit_length(s) or None, rv_allowed(s.type, s.equipment) or None]
                  + [_num(s.get(a)) if s.get(a) != "" else None for a in SITE_ATTRIBUTES]
-                 + [s.campsite_id, s.url] for s in lst]
+                 + [s.campsite_id, s.url, _photo_path(s.photo, photo_base)] for s in lst]
         by_state[states.get(cid, NO_STATE)][cid] = table
         n_sites += len(table)
     for state, cgs in by_state.items():
@@ -81,9 +81,16 @@ def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, sour
         "label": label, "source": source, "campgrounds": len(rows), "sites": n_sites,
         "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "states": sorted(by_state),
+        # photo column holds paths under this base (links only; browsers fetch the images from the CDN)
+        "photoBase": photo_base or None,
     }
     _write(meta_path, meta)
     return {"campgrounds": len(rows), "sites": n_sites, "files": len(by_state) + 1}
+
+
+def _photo_path(url, base):
+    """Store only the part after the provider's photo base (shorter files); None if no photo / other host."""
+    return url[len(base):] if base and url and url.startswith(base) else None
 
 
 def export_zips(out_dir, zip_file):

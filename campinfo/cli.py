@@ -233,7 +233,7 @@ def cmd_export_web(args, log):
                 data = recgov.catalog_from_export(zip_path)
                 sites = recgov.sites_from_export(zip_path, webexport.SITE_ATTRIBUTES)
                 counts = webexport.export_provider(out, "us", recgov.RecGov.label, data.campgrounds, sites,
-                                                   recgov.fit_length, "RIDB bulk export")
+                                                   recgov.fit_length, "RIDB bulk export", recgov.PHOTO_BASE)
             else:
                 rc = _make_provider("ca", client, base, args)
                 sites = rc.all_sites(log)

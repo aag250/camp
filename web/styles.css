@@ -114,3 +114,15 @@ button.secondary { background: var(--card); color: var(--accent); border: 1px so
 body.full-height .scroll { max-height: none; overflow-y: visible; }
 .view-toggle { float: right; font-size: .85rem; color: var(--muted); margin-top: .35rem; }
 @media (max-width: 700px) { .view-toggle { float: none; margin: .5rem 0 0; } }
+
+/* feat-4: site photo on hover */
+button.site-photo { background: none; color: var(--accent); padding: 0; font: inherit; font-weight: 400; border-bottom: 1px dotted var(--accent); border-radius: 0; cursor: zoom-in; }
+button.site-photo .cam { font-size: .8em; }
+.photo-pop { position: absolute; z-index: 2000; width: 336px; padding: 8px; background: var(--card); border: 1px solid var(--line);
+             border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.25); pointer-events: none; }
+.photo-pop img { display: block; width: 320px; height: 240px; object-fit: cover; border-radius: 4px; background: var(--line); }
+.photo-pop .cap { margin: .35rem 0 0; font-size: .8rem; color: var(--muted); }
+.photo-pop .fail-msg { display: none; margin: .35rem 0 0; font-size: .8rem; color: var(--error); }
+.photo-pop.failed img { display: none; }
+.photo-pop.failed .fail-msg { display: block; }
+.photo-pop.loading img { opacity: .4; }

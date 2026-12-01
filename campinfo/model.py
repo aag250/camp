@@ -37,6 +37,7 @@ class Campsite:
     url: str = ""
     bookable: bool = True  # False for camp-host / staff / admin sites the public can't reserve
     availability: dict = None  # {date: standardized status} when a stay was requested, else None
+    photo: str = ""            # URL of the site's preview photo on the booking site's CDN (link only)
 
     @property
     def ref(self):
