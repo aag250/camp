@@ -13,6 +13,7 @@ import csv
 import datetime
 import gzip
 import json
+import math
 import shutil
 from pathlib import Path
 
@@ -34,14 +35,18 @@ NO_STATE = "XX"
 
 def _write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    # allow_nan=False: browsers reject NaN/Infinity in JSON, so fail the export instead of shipping a broken file
+    path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False, allow_nan=False), encoding="utf-8")
 
 
 def _num(v):
+    """'40' -> 40, '27.5' -> 27.5, other text unchanged; non-finite ('NaN', 'inf') -> None (no value)."""
     try:
         f = float(v)
     except (TypeError, ValueError):
         return v
+    if not math.isfinite(f):
+        return None
     return int(f) if f.is_integer() else f
 
 

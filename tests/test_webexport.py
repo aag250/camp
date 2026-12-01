@@ -127,3 +127,19 @@ class TestRvAllowed(TmpDirTest):
                 by_type.setdefault(r[t], set()).add(r[i])
         self.assertEqual(by_type["TENT ONLY NONELECTRIC"], {"No"})
         self.assertIn("Yes", by_type["STANDARD NONELECTRIC"])
+
+
+class TestNoNonFiniteNumbers(TmpDirTest):
+    def test_num_drops_non_finite(self):
+        self.assertEqual([webexport._num(v) for v in ("40", "27.5", "NaN", "inf", "-Infinity", "Paved", None)],
+                         [40, 27.5, None, None, None, "Paved", None])
+
+    def test_writer_refuses_nan(self):
+        with self.assertRaises(ValueError):
+            webexport._write(self.tmp / "x.json", {"v": float("nan")})
+
+    def test_exported_files_are_strict_json(self):
+        run_cli("export-web", "--local", "--out", self.tmp)
+        strict = lambda s: json.loads(s, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+        for f in self.tmp.rglob("*.json"):
+            strict(f.read_text())  # NaN / Infinity would raise

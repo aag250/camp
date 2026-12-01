@@ -20,6 +20,8 @@ ENTRY = {"back in": "Back-In", "back-in": "Back-In", "backin": "Back-In",
 YES = {"y", "yes", "true"}
 NO = {"n", "no", "false"}
 NA = {"n/a", "na", "none listed", "unknown", "not applicable"}
+# Placeholder text some RIDB records carry instead of a number ("NaN" seen in Max Vehicle Length): no value.
+NO_VALUE = {"nan", "inf", "+inf", "-inf", "infinity", "-infinity", "null", "undefined"}
 # "None" means "there isn't one" for these (ReserveCalifornia), so it becomes "No"
 NONE_IS_NO = {norm(a) for a in ("Electricity Hookup", "Full Hookup", "Water Hookup", "Sewer Hookup", "Shade")}
 
@@ -41,6 +43,8 @@ def value(attr, raw):
     key = norm(attr)
     low = v.casefold().rstrip(".")
 
+    if low in NO_VALUE:
+        return ""
     if low in NA:
         return "N/A"
     if key in LENGTH_ATTRS or key.startswith(EQUIPMENT_PREFIX):

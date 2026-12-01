@@ -103,6 +103,7 @@ class TestNormalize(unittest.TestCase):
         ("Is Equipment Mandatory", "true", "Yes"), ("Driveway Surface", "GRAVEL", "Gravel"),
         ("Site Access", "Drive In", "Drive-In"), ("Site Access", "Hike-In,Boat-In", "Hike-In,Boat-In"),
         ("Driveway Grade", "n/a", "N/A"), ("Capacity/Size Rating", "DOUBLE", "Double"),
+        ("Max Vehicle Length", "NaN", ""), ("Max Num of Horses", "nan", ""), ("Site Length", "Infinity", ""),
         # spellings seen on ReserveCalifornia
         ("Driveway Entry", "Back In", "Back-In"), ("Driveway Entry", "Pull Through", "Pull-Through"),
         ("Driveway Entry", "Unknown", "N/A"), ("Driveway Entry", "Not Applicable", "N/A"),
