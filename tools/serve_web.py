@@ -4,11 +4,16 @@
   python3 tools/serve_web.py /tmp/webdata                       # then open http://127.0.0.1:8000
 """
 import functools
+import json
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-WEB = Path(__file__).resolve().parent.parent / "web"
+ROOT = Path(__file__).resolve().parent.parent
+WEB = ROOT / "web"
+# The deployed site's headers for every path (CSP and friends), so the preview breaks the same way production does.
+SITE_HEADERS = [h for rule in json.loads((ROOT / "vercel.json").read_text()).get("headers", [])
+                 if rule["source"] == "/(.*)" for h in rule["headers"]]
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -19,6 +24,11 @@ class Handler(SimpleHTTPRequestHandler):
         if clean.startswith("/data/"):
             return str(Path(self.data_dir) / clean[len("/data/"):])
         return super().translate_path(path)
+
+    def end_headers(self):
+        for h in SITE_HEADERS:
+            self.send_header(h["key"], h["value"])
+        super().end_headers()
 
 
 def main():

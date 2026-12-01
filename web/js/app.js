@@ -55,8 +55,16 @@ const el = (tag, attrs = {}, ...children) => {
   return e;
 };
 
+// Data files are cached by browsers (vercel.json: an hour, then stale for a day), so each provider's files carry
+// its publish time as ?v=, and meta.json itself is always revalidated (cheap: an ETag check).
+function dataUrl(path) {
+  if (path === "meta.json") return `${DATA}/${path}`;
+  const v = state.meta?.providers?.[path.split("/")[0]]?.generated;
+  return v ? `${DATA}/${path}?v=${encodeURIComponent(v)}` : `${DATA}/${path}`;
+}
+
 async function getJson(path) {
-  const r = await fetch(`${DATA}/${path}`);
+  const r = await fetch(dataUrl(path), path === "meta.json" ? { cache: "no-cache" } : {});
   if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
   return r.json();
 }

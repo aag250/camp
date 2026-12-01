@@ -301,16 +301,16 @@ export function directionsUrl(origin, dest) {
   return `https://www.google.com/maps/dir/?${params}`;
 }
 
-// Step 3 site map: 10 ft colour bands, darker = longer (a sequential ramp that stays visible on map tiles);
-// `text` is the site-number colour that reads on each fill.
+// Step 3 site map: 10 ft colour bands, darker = longer. Colours live in styles.css (.band-*): the CSP
+// (style-src 'self') blocks inline style attributes.
 export const LENGTH_BANDS = [
-  { min: 60, color: "#0d0887", text: "#fff", label: "60+ ft" },
-  { min: 50, color: "#6a00a8", text: "#fff", label: "50–59" },
-  { min: 40, color: "#b12a90", text: "#fff", label: "40–49" },
-  { min: 30, color: "#e16462", text: "#111", label: "30–39" },
-  { min: 0, color: "#fca636", text: "#111", label: "under 30" },
+  { min: 60, cls: "band-60", label: "60+ ft" },
+  { min: 50, cls: "band-50", label: "50–59" },
+  { min: 40, cls: "band-40", label: "40–49" },
+  { min: 30, cls: "band-30", label: "30–39" },
+  { min: 0, cls: "band-0", label: "under 30" },
 ];
-export const UNKNOWN_BAND = { min: null, color: "#ffffff", text: "#111", label: "unknown" };
+export const UNKNOWN_BAND = { min: null, cls: "band-unknown", label: "unknown" };
 
 /** The band for a length in feet; UNKNOWN_BAND when there's no positive number. */
 export function lengthBand(feet) {

@@ -257,3 +257,17 @@ test("lengthBand: 10 ft bands, darker = longer; no length is 'unknown'", async (
   assert.equal(mapLengthKey([{ "Driveway Length": null }, { "Driveway Length": 40 }]), "Driveway Length");
   assert.equal(mapLengthKey([{ fit: 40 }]), "fit");  // ReserveCalifornia: no driveway lengths
 });
+
+test("no inline style attributes: the CSP (style-src 'self') would drop them on the deployed site", () => {
+  const dir = new URL("../", import.meta.url);
+  for (const f of ["index.html", "js/app.js", "js/map.js", "js/logic.js", "js/geocode.js"]) {
+    const text = readFileSync(new URL(f, dir), "utf8");
+    assert.doesNotMatch(text, /\sstyle\s*=\s*["'`$]/, f);
+  }
+});
+
+test("every length band has its colour class in styles.css", async () => {
+  const { LENGTH_BANDS, UNKNOWN_BAND } = await import("../js/logic.js");
+  const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+  for (const b of [...LENGTH_BANDS, UNKNOWN_BAND]) assert.match(css, new RegExp(`\\.${b.cls} \\{ background: #`), b.cls);
+});

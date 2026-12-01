@@ -154,3 +154,10 @@ button.site-photo .cam { font-size: .8em; }
   margin-right: .35rem; vertical-align: -1px; }
 @keyframes flash { from { background: rgba(255, 200, 40, .45); } to { background: transparent; } }
 tr.flash td { animation: flash 2s ease-out; }
+/* length bands (logic.js LENGTH_BANDS): darker = longer; text colour chosen to read on each fill */
+.band-60 { background: #0d0887; color: #fff; }
+.band-50 { background: #6a00a8; color: #fff; }
+.band-40 { background: #b12a90; color: #fff; }
+.band-30 { background: #e16462; color: #111; }
+.band-0 { background: #fca636; color: #111; }
+.band-unknown { background: #fff; color: #111; }

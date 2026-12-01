@@ -152,7 +152,7 @@ export class SiteMap {
       // the site number sits on the dot (a badge); zoomed out, badges shrink to plain dots (CSS .labels-off)
       const icon = L.divIcon({
         className: "site-dot", iconSize: null,
-        html: `<span style="background:${b.color};color:${b.text}">${escapeHtml(r.site)}</span>`,
+        html: `<span class="${b.cls}">${escapeHtml(r.site)}</span>`,
       });
       L.marker([r.lat, r.lon], { icon, title: `Site ${r.site}`, riseOnHover: true })
         .bindPopup(`<b>Site ${escapeHtml(r.site)}</b><br>${escapeHtml(label)}: ${r[lengthKey] != null ? `${r[lengthKey]} ft` : "unknown"}`)
@@ -162,7 +162,7 @@ export class SiteMap {
     const used = new Set(placed.map((r) => band(r[lengthKey])));
     this.legend.getContainer().innerHTML = `<b>${escapeHtml(label)}</b>`
       + [...bands, unknown].filter((b) => used.has(b))
-        .map((b) => `<div><i style="background:${b.color}"></i>${escapeHtml(b.label)}</div>`).join("");
+        .map((b) => `<div><i class="${b.cls}"></i>${escapeHtml(b.label)}</div>`).join("");
     if (!this.fitted && placed.length) {
       this.map.fitBounds(placed.map((r) => [r.lat, r.lon]), { padding: [16, 16], maxZoom: 18 });
       this.fitted = true;
