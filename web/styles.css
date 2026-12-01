@@ -90,6 +90,7 @@ article.site-table h3 .count { font-weight: 400; }
 /* step 3 tables show every row (page scroll only); each campground collapses behind its heading */
 .scroll-x { overflow-x: auto; }
 .table-body[hidden] { display: none; }
+article.site-table:not(.open) :is(.filter-toggle, .clear-filters) { display: none; }
 button.collapse-toggle { background: none; color: inherit; padding: 0; font: inherit; text-align: left; cursor: pointer; }
 button.collapse-toggle::before { content: "▸"; display: inline-block; width: 1.1em; color: var(--accent); transition: transform .12s; }
 button.collapse-toggle[aria-expanded="true"]::before { transform: rotate(90deg); }

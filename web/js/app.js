@@ -301,7 +301,6 @@ function buildTable(t) {
     "aria-label": `Filter sites of ${t.cg.name}`,
     onclick: () => {
       t.showFilters = !t.showFilters;
-      if (t.showFilters) setOpen(t, true);
       t.el.querySelector("tr.filters").hidden = !t.showFilters;
       filterBtn.setAttribute("aria-pressed", String(t.showFilters));
       filterBtn.title = t.showFilters ? "Hide filters" : "Show filters";
@@ -342,6 +341,7 @@ function buildTable(t) {
 function setOpen(t, open) {
   t.el.querySelector(".collapse-toggle").setAttribute("aria-expanded", String(open));
   t.el.querySelector(".table-body").hidden = !open;
+  t.el.classList.toggle("open", open);  // filter buttons only while open (CSS)
 }
 
 function setSort(t, key) {
