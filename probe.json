@@ -1,0 +1,42 @@
+{
+ "when": "2026-12-01T04:19:22+00:00",
+ "ok": false,
+ "results": [
+  {
+   "name": "recgov campsite search",
+   "url": "https://www.recreation.gov/api/search/campsites",
+   "status": 200,
+   "bytes": 43243,
+   "content_type": "application/json; charset=utf-8",
+   "length_header": "43243",
+   "ms": 216,
+   "sites": 5
+  },
+  {
+   "name": "recgov availability month",
+   "url": "https://www.recreation.gov/api/camps/availability/campground/234039/month",
+   "status": 200,
+   "bytes": 58367,
+   "content_type": "application/json; charset=utf-8",
+   "length_header": "58367",
+   "ms": 41,
+   "sites": 170
+  },
+  {
+   "name": "ridb bulk export (first 1 KB)",
+   "url": "https://ridb.recreation.gov/downloads/RIDBFullExport_V1_CSV.zip",
+   "status": 206,
+   "bytes": 1024,
+   "content_type": "application/zip",
+   "length_header": "1024",
+   "ms": 130
+  },
+  {
+   "name": "reservecal config",
+   "url": "https://www.reservecalifornia.com/config.json",
+   "status": 403,
+   "error": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n  <base href=\"/\" id=\"baseIdForEnterprise\" />\n    <meta charset=\"utf-8\" />\n    <link rel=\"icon\" href=\"/favicon.ico\" id=\"favIcon\" />\n    <meta\n      name=\"viewport\"\n      content=\"width=device-width,initial-scale=1\"\n    />\n    <meta name=\"theme-color\" content=",
+   "ms": 43
+  }
+ ]
+}
