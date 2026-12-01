@@ -26,7 +26,7 @@ export class CampMap {
   }
 
   /** Replace markers with the shown campgrounds; origin [lat, lon] or null; radius in miles or null. */
-  show(campgrounds, origin = null, radiusMiles = null) {
+  show(campgrounds, origin = null, radiusMiles = null, originLabel = "") {
     const L = this.L;
     this.layer.clearLayers();
     this.originLayer.clearLayers();
@@ -50,7 +50,7 @@ export class CampMap {
       L.marker(origin, {
         icon: L.divIcon({ className: "home-icon", html: HOUSE_SVG, iconSize: [30, 30], iconAnchor: [15, 26] }),
         title: "Your starting point", keyboard: false, zIndexOffset: 1000,
-      }).bindTooltip("Starting point (distances are measured from here)").addTo(this.originLayer);
+      }).bindTooltip(`Starting point: ${escapeHtml(originLabel || "here")}`).addTo(this.originLayer);
       if (radiusMiles) {
         L.circle(origin, { radius: radiusMiles * METERS_PER_MILE, className: "radius-ring", interactive: false })
           .addTo(this.originLayer);

@@ -2,6 +2,7 @@
 import {
   arrange, decodeCatalog, decodeSites, filterRows, naturalCompare, parseOrigin, select, sortRows, toCsv,
 } from "./logic.js";
+import { geocode } from "./geocode.js";
 import { CampMap } from "./map.js";
 
 const DATA = "/data";
@@ -94,13 +95,15 @@ function readCriteria(form) {
   };
 }
 
+/** -> {point, label} or null. ZIPs and lat,lon resolve locally; only addresses go to the geocoder. */
 async function resolveOrigin(near) {
   if (!near) return null;
   const o = parseOrigin(near);
-  if (o.kind === "point") return o.point;
+  if (o.kind === "point") return { point: o.point, label: `${o.point[0]}, ${o.point[1]}` };
+  if (o.kind === "address") return geocode(o.query);
   const chunk = await cached(state.zipFiles, o.zip.slice(0, 2), () => getJson(`zips/${o.zip.slice(0, 2)}.json`));
-  if (!chunk[o.zip]) throw new Error(`ZIP ${o.zip} not found (PO-box ZIPs have no location); try "lat,lon"`);
-  return chunk[o.zip];
+  if (!chunk[o.zip]) throw new Error(`ZIP ${o.zip} not found (PO-box ZIPs have no location); try an address or "lat,lon"`);
+  return { point: chunk[o.zip], label: `center of ZIP ${o.zip}` };
 }
 
 async function onSubmit(ev) {
@@ -112,8 +115,13 @@ async function onSubmit(ev) {
   try {
     if (c.maxMiles != null && !c.near) throw new Error("“Within” needs a ZIP or lat,lon");
     if (c.sort === "distance" && !c.near) throw new Error("Sorting by distance needs a ZIP or lat,lon");
-    origin = await resolveOrigin(c.near);
+    $("#near-match").textContent = c.near && parseOrigin(c.near).kind === "address" ? "Looking up address…" : "";
+    const found = await resolveOrigin(c.near);
+    origin = found?.point ?? null;
+    state.originLabel = found?.label ?? "";
+    $("#near-match").textContent = found ? `Distances from: ${found.label}` : "";
   } catch (e) {
+    $("#near-match").textContent = "";
     $("#criteria-error").textContent = e.message;
     return;
   }
@@ -160,7 +168,7 @@ function renderList(c, origin) {
         updateSelection();
       },
     });
-    const m = state.map.show(state.shown, origin, origin ? c.maxMiles : null);
+    const m = state.map.show(state.shown, origin, origin ? c.maxMiles : null, state.originLabel);
     if (m.unlocated) mapNote = `${m.unlocated} campground(s) have no coordinates and aren't on the map.`;
   } else {
     mapNote = "Map unavailable (the map library didn't load).";

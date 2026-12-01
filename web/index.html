@@ -30,9 +30,10 @@
             <input name="minSites" type="number" min="0" max="500" step="1" value="2">
             <small>Total sites, long or not. 2 hides single-site and first-come-only listings.</small>
           </label>
-          <label>Near (ZIP or lat,lon)
-            <input name="near" type="text" inputmode="numeric" placeholder="e.g. 93720" autocomplete="postal-code">
-            <small>Straight-line distance from the ZIP's center. No driving distances.</small>
+          <label>Near (address, ZIP or lat,lon)
+            <input name="near" type="text" placeholder="e.g. 93720, or 123 Main St, Auburn, CA" autocomplete="street-address">
+            <small>Straight-line distance, no driving distances. Addresses are looked up with OpenStreetMap's Nominatim; ZIPs and lat,lon stay on this site.</small>
+            <small class="match" id="near-match" aria-live="polite"></small>
           </label>
           <label>Within (miles)
             <input name="maxMiles" type="number" min="1" max="3000" step="1" placeholder="e.g. 150">
@@ -96,7 +97,7 @@
 
   <footer>
     <p>Data is refreshed by hand from public listings; nothing on this page contacts the booking sites. Confirm details on the booking page before you reserve.</p>
-    <p>Map tiles are loaded by your browser from OpenStreetMap, which sees your IP address and the area you view (<a href="https://osmfoundation.org/wiki/Privacy_Policy">privacy policy</a>). Everything else comes from this site.</p>
+    <p>Map tiles, and the lookup of an address you type in "Near", are loaded by your browser from OpenStreetMap (tiles; address search by <a href="https://nominatim.org/">Nominatim</a>), which sees your IP address, the area you view and that address (<a href="https://osmfoundation.org/wiki/Privacy_Policy">privacy policy</a>). ZIP codes and lat,lon never leave this site; everything else comes from this site.</p>
   </footer>
 </body>
 </html>

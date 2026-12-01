@@ -57,7 +57,10 @@ export function miles([lat1, lon1], [lat2, lon2]) {
   return 2 * EARTH_RADIUS_MILES * Math.asin(Math.sqrt(h));
 }
 
-/** "93720", "93720-1234" or "lat,lon" -> {kind, zip} | {kind, point}; throws on anything else. */
+/**
+ * "93720", "93720-1234", "lat,lon", or a street address / place name.
+ * -> {kind: "zip", zip} | {kind: "point", point} | {kind: "address", query}; throws on anything else.
+ */
 export function parseOrigin(text) {
   const t = String(text).trim();
   let m = t.match(/^(\d{5})(?:-\d{4})?$/);
@@ -69,7 +72,8 @@ export function parseOrigin(text) {
     if (lat < -90 || lat > 90 || lon < -180 || lon > 180) throw new Error(`coordinates out of range: ${t}`);
     return { kind: "point", point: [lat, lon] };
   }
-  throw new Error(`enter a 5-digit ZIP or "lat,lon", got "${t}"`);
+  if (/[a-z]/i.test(t) && t.length >= 3 && t.length <= 200) return { kind: "address", query: t.replace(/\s+/g, " ") };
+  throw new Error(`enter an address, a 5-digit ZIP or "lat,lon", got "${t}"`);
 }
 
 /**

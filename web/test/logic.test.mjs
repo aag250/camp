@@ -40,7 +40,10 @@ test("parseOrigin", () => {
   assert.deepEqual(parseOrigin("93720"), { kind: "zip", zip: "93720" });
   assert.deepEqual(parseOrigin("93720-1234"), { kind: "zip", zip: "93720" });
   assert.deepEqual(parseOrigin(" 40.5, -121.5 "), { kind: "point", point: [40.5, -121.5] });
-  for (const bad of ["9372", "Fresno", "91,0", "40,-200"]) assert.throws(() => parseOrigin(bad), bad);
+  assert.deepEqual(parseOrigin("  1600 Pennsylvania Ave  NW, Washington DC "),
+    { kind: "address", query: "1600 Pennsylvania Ave NW, Washington DC" });
+  assert.deepEqual(parseOrigin("Fresno"), { kind: "address", query: "Fresno" });
+  for (const bad of ["9372", "91,0", "40,-200", "12", "", "x".repeat(201)]) assert.throws(() => parseOrigin(bad), bad);
 });
 
 test("miles: LAX to JFK is about 2,475", () => {
