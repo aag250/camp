@@ -2,6 +2,7 @@
 import {
   arrange, decodeCatalog, decodeSites, naturalCompare, parseOrigin, select, toCsv,
 } from "./logic.js";
+import { CampMap } from "./map.js";
 
 const DATA = "/data";
 const SHOWN_COLUMNS = [
@@ -20,6 +21,7 @@ const state = {
   siteFiles: new Map(), // "us/CA" -> Promise<json>
   zipFiles: new Map(),
   siteRows: [],         // last rendered detail rows (for CSV)
+  map: null,
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -118,7 +120,7 @@ function renderList(c, origin) {
   const frag = document.createDocumentFragment();
   for (const cg of state.shown) {
     const box = el("input", {
-      type: "checkbox", "aria-label": `Select ${cg.name}`, checked: state.selected.has(cg.ref),
+      type: "checkbox", "aria-label": `Select ${cg.name}`, checked: state.selected.has(cg.ref), "data-ref": cg.ref,
       onchange: (e) => { e.target.checked ? state.selected.add(cg.ref) : state.selected.delete(cg.ref); updateSelection(); },
     });
     frag.append(el("tr", {},
@@ -133,11 +135,29 @@ function renderList(c, origin) {
     ));
   }
   body.append(frag);
+  $("#step-list").hidden = false;
+  let mapNote = "";
+  if (window.L) {
+    state.map ??= new CampMap($("#map"), {
+      isSelected: (ref) => state.selected.has(ref),
+      onToggle: (ref, on) => {
+        on ? state.selected.add(ref) : state.selected.delete(ref);
+        const box = document.querySelector(`#list tbody input[data-ref="${CSS.escape(ref)}"]`);
+        if (box) box.checked = on;
+        updateSelection();
+      },
+    });
+    const m = state.map.show(state.shown, origin, origin ? c.maxMiles : null);
+    if (m.unlocated) mapNote = `${m.unlocated} campground(s) have no coordinates and aren't on the map.`;
+  } else {
+    mapNote = "Map unavailable (the map library didn't load).";
+  }
   const unknown = state.shown.filter((x) => x.sites == null).length;
   $("#list-count").textContent = `${state.shown.length.toLocaleString()} campgrounds`;
   $("#list-note").textContent = [
     origin ? "Distances are straight-line; roads are often much longer in the mountains." : "",
     unknown ? `${unknown} have no site count yet and are kept unfiltered.` : "",
+    mapNote,
   ].filter(Boolean).join(" ");
   $("#step-list").hidden = false;
   $("#step-sites").hidden = true;
@@ -146,6 +166,7 @@ function renderList(c, origin) {
 }
 
 function updateSelection() {
+  state.map?.refresh();
   const n = state.selected.size;
   $("#view-sites").disabled = n === 0;
   $("#view-sites").textContent = n ? `View sites of ${n} selected` : "View sites of selected";

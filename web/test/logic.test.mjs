@@ -89,3 +89,17 @@ test("parity with the Python CLI on exported data", { skip: !(DATA_DIR && GOLDEN
     assert.ok(decodeSites(file, c.id).length > 0, c.ref);
   }
 });
+
+test("groupByPoint merges campgrounds at the same coordinate and skips unlocated ones", async () => {
+  const { groupByPoint, bounds } = await import("../js/logic.js");
+  const list = [
+    cg(1, 5, null, { lat: 37.0213, lon: -119.66804 }),
+    cg(2, 5, null, { lat: 37.02130000001, lon: -119.66804 }),  // same park point
+    cg(3, 5, null, { lat: 38, lon: -120 }),
+    cg(4, 5, null, { lat: null, lon: null }),
+  ];
+  const groups = groupByPoint(list);
+  assert.deepEqual(groups.map((g) => g.items.map((c) => c.id)), [["1", "2"], ["3"]]);
+  assert.deepEqual(bounds(groups.map((g) => [g.lat, g.lon]), [36, -119]), [[36, -120], [38, -119]]);
+  assert.equal(bounds([]), null);
+});

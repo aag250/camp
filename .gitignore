@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 .cache/
 templates/campgrounds_*.txt
+dist/
+.vercel_deploy_hook
+.vercel/

@@ -18,12 +18,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BRANCH = "data"
+# Vercel Deploy Hook URL (Project Settings -> Git -> Deploy Hooks, branch master). Secret: gitignored.
+HOOK_FILE = ROOT / ".vercel_deploy_hook"
 
 
 def git(*args, cwd, capture=False):
     result = subprocess.run(["git", *args], cwd=cwd, check=True, text=True,
                             stdout=subprocess.PIPE if capture else None)
     return result.stdout.strip() if capture else None
+
+
+def redeploy():
+    """Vercel only rebuilds on pushes to master; a deploy hook makes it pick up the new data."""
+    if not HOOK_FILE.exists():
+        print(f"no {HOOK_FILE.name}: redeploy the site from the Vercel dashboard to pick up the new data")
+        return
+    import urllib.request
+    url = HOOK_FILE.read_text().strip()
+    with urllib.request.urlopen(urllib.request.Request(url, method="POST"), timeout=30) as r:
+        print(f"Vercel redeploy triggered (HTTP {r.status})")
 
 
 def main():
@@ -47,6 +60,8 @@ def main():
     cmd = [sys.executable, "-m", "campinfo", "export-web", "--out", str(work), *export_args]
     subprocess.run(cmd, cwd=ROOT, check=True)
 
+    # Vercel deploys every pushed branch; this branch is data, not a site.
+    (work / "vercel.json").write_text('{"git": {"deploymentEnabled": false}}\n')
     source = git("rev-parse", "--short", "HEAD", cwd=ROOT, capture=True)
     git("add", "-A", cwd=work)
     git("-c", "user.name=campinfo", "-c", "user.email=campinfo@users.noreply.github.com",
@@ -58,6 +73,7 @@ def main():
     else:
         git("push", "-q", "-f", "origin", f"{BRANCH}:{BRANCH}", cwd=work)
         print(f"force-pushed {BRANCH} (single commit, previous data replaced)")
+        redeploy()
     if args.keep or args.no_push:
         print(f"checkout kept at {work}")
     else:

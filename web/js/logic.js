@@ -123,3 +123,27 @@ export function toCsv(columns, rows) {
   };
   return [columns, ...rows].map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n";
 }
+
+/**
+ * Group campgrounds that share a coordinate (ReserveCalifornia has one point per park) into one map marker.
+ * -> [{lat, lon, items: [campground, ...]}], skipping campgrounds without coordinates.
+ */
+export function groupByPoint(list) {
+  const groups = new Map();
+  for (const c of list) {
+    if (c.lat == null || c.lon == null) continue;
+    const key = `${c.lat.toFixed(5)},${c.lon.toFixed(5)}`;
+    if (!groups.has(key)) groups.set(key, { lat: c.lat, lon: c.lon, items: [] });
+    groups.get(key).items.push(c);
+  }
+  return [...groups.values()];
+}
+
+/** [[south, west], [north, east]] covering all points (and the origin), or null if there are none. */
+export function bounds(points, origin = null) {
+  const all = origin ? [...points, origin] : points;
+  if (!all.length) return null;
+  const lats = all.map((p) => p[0]);
+  const lons = all.map((p) => p[1]);
+  return [[Math.min(...lats), Math.min(...lons)], [Math.max(...lats), Math.max(...lons)]];
+}

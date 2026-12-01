@@ -181,7 +181,7 @@ minimum sites, ZIP + radius, states, booking sites, sort), tick campgrounds from
 their sites with booking links and a CSV download.
 
 **The page never contacts the booking sites.** It only reads its own `/data/` files, enforced by a
-`connect-src 'self'` Content-Security-Policy (`web/vercel.json`). Distances are straight-line only.
+`connect-src 'self'` Content-Security-Policy (`vercel.json`). Distances are straight-line only.
 
 The data lives on the **`data` branch**, which holds a single commit (force-pushed, no history). You refresh it
 locally; it is the only thing that queries the booking sites for the web app:
@@ -209,6 +209,18 @@ GitHub-hosted runners can reach recreation.gov but get **403 from ReserveCalifor
 is why refreshes run locally.
 
 Preview locally: `python3 -m campinfo export-web --local --out /tmp/webdata && python3 tools/serve_web.py /tmp/webdata`.
+
+### Deployment (Vercel Hobby)
+
+The Vercel project is connected to this repo and builds `master` with the root `vercel.json`: `web/build.sh`
+copies `web/` to `dist/` and downloads the `data` branch (one tarball from GitHub) into `dist/data/`. If the data
+can't be fetched the build fails and the previous deployment stays live. Pushes to `data` and the probe branches
+don't deploy anything.
+
+Publishing data doesn't push to `master`, so to make the site pick it up automatically create a **Deploy Hook**
+(Vercel → Project Settings → Git → Deploy Hooks, branch `master`) and save its URL in `.vercel_deploy_hook`
+(gitignored; it's a secret). `tools/publish_data.py` calls it after pushing. Without it, redeploy from the
+Vercel dashboard.
 
 ## Adding a provider
 

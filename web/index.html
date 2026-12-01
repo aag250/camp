@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Campsite finder</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
   <script type="module" src="/js/app.js"></script>
 </head>
 <body>
@@ -64,6 +66,9 @@
         <label class="inline"><input type="checkbox" id="select-all"> Select all shown</label>
         <button type="button" id="view-sites" disabled>View sites of selected</button>
       </div>
+      <div id="map" role="region" aria-label="Map of the listed campgrounds"></div>
+      <p class="legend"><span class="key key-us"></span> recreation.gov <span class="key key-ca"></span> ReserveCalifornia
+        <span class="key key-sel"></span> selected <span class="key key-home"></span> starting point. Click a pin to select it.</p>
       <p class="note" id="list-note"></p>
       <div class="scroll">
         <table id="list">
@@ -86,6 +91,7 @@
 
   <footer>
     <p>Data is refreshed by hand from public listings; nothing on this page contacts the booking sites. Confirm details on the booking page before you reserve.</p>
+    <p>Map tiles are loaded by your browser from OpenStreetMap, which sees your IP address and the area you view (<a href="https://osmfoundation.org/wiki/Privacy_Policy">privacy policy</a>). Everything else comes from this site.</p>
   </footer>
 </body>
 </html>

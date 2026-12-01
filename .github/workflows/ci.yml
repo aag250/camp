@@ -63,6 +63,15 @@ jobs:
         env:
           DATA_DIR: ${{ runner.temp }}/data
           GOLDEN: ${{ runner.temp }}/golden.json
+        shell: bash
         run: |
-          node --check web/js/app.js
-          node --test web/test/
+          set -o pipefail
+          { for f in web/js/*.js; do node --check "$f" || exit 1; done && node --test web/test/; } 2>&1 | tee web-test.log
+      - name: Report failures as annotations (readable without logging in)
+        if: failure()
+        shell: bash
+        run: |
+          python - <<'PY'
+          log = open("web-test.log", encoding="utf-8", errors="replace").read()
+          print("::error title=web tests failed::" + log[-6000:].replace("%", "%25").replace("\n", "%0A"))
+          PY
