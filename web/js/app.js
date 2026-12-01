@@ -10,9 +10,17 @@ const SHOWN_COLUMNS = [
   "Driveway Surface", "Driveway Grade", "Site Height/Overhead Clearance", "Max Num of Vehicles",
   "Electricity Hookup", "Water Hookup", "Sewer Hookup",
 ];
-const LABELS = { campground: "Campground", site: "Site", loop: "Loop", type: "Type", fit: "Fits (ft)" };
-const NUMERIC_HINT = "e.g. >=30, 30-40";
-const TEXT_HINT = "contains… (!x = not)";
+// Short headers keep the table narrow; the full name is the header's tooltip.
+const LABELS = {
+  campground: "Campground", site: "Site", loop: "Loop", type: "Type", fit: "Fits (ft)",
+  "Max Vehicle Length": "Max vehicle (ft)", "Driveway Length": "Driveway (ft)", "Site Length": "Site len (ft)",
+  "Driveway Entry": "Entry", "Driveway Surface": "Surface", "Driveway Grade": "Grade",
+  "Site Height/Overhead Clearance": "Clearance (ft)", "Max Num of Vehicles": "Vehicles",
+  "Electricity Hookup": "Electric (A)", "Water Hookup": "Water", "Sewer Hookup": "Sewer",
+};
+const WRAP = new Set(["campground", "loop", "type"]);
+const NUMERIC_HINT = ">=30";
+const TEXT_HINT = "contains";
 
 const state = {
   meta: null,
@@ -227,10 +235,11 @@ function renderSites(picks, loaded) {
   const filterRow = el("tr", { class: "filters" }, state.columns.map((k) => el("th", {},
     el("input", {
       type: "search", value: state.filters[k] || "", "aria-label": `Filter ${LABELS[k] || k}`,
-      placeholder: state.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT, "data-col": k,
+      placeholder: state.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT, title: state.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT,
+      "data-col": k,
       oninput: (e) => { state.filters[k] = e.target.value; renderSiteRows(); },
     }))), el("th", {}));
-  const headRow = el("tr", {}, state.columns.map((k) => el("th", { class: state.numeric.has(k) ? "n" : "" },
+  const headRow = el("tr", {}, state.columns.map((k) => el("th", { class: state.numeric.has(k) ? "n" : "", title: k },
     el("button", { type: "button", class: "sort", "data-col": k, onclick: () => setSort(k) }, LABELS[k] || k))),
   el("th", {}, ""));
   box.append(
@@ -274,7 +283,7 @@ function renderSiteRows() {
   const frag = document.createDocumentFragment();
   for (const r of rows) {
     frag.append(el("tr", {},
-      state.columns.map((k) => el("td", { class: k === "campground" ? "wrap" : typeof r[k] === "number" ? "n" : "" }, r[k] ?? "")),
+      state.columns.map((k) => el("td", { class: WRAP.has(k) ? "wrap-sm" : typeof r[k] === "number" ? "n" : "" }, r[k] ?? "")),
       el("td", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Book ↗"))));
   }
   body.replaceChildren(frag);
