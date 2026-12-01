@@ -103,3 +103,42 @@ test("groupByPoint merges campgrounds at the same coordinate and skips unlocated
   assert.deepEqual(bounds(groups.map((g) => [g.lat, g.lon]), [36, -119]), [[36, -120], [38, -119]]);
   assert.equal(bounds([]), null);
 });
+
+test("sortRows: numbers, natural text, empties last in both directions, stable", async () => {
+  const { sortRows } = await import("../js/logic.js");
+  const rows = [{ s: "A10", n: 40 }, { s: "A2", n: null }, { s: "a1", n: 25 }, { s: "", n: 40 }];
+  assert.deepEqual(sortRows(rows, "n").map((r) => r.n), [25, 40, 40, null]);
+  assert.deepEqual(sortRows(rows, "n", "desc").map((r) => r.n), [40, 40, 25, null]);
+  assert.deepEqual(sortRows(rows, "n", "desc").map((r) => r.s), ["A10", "", "a1", "A2"]);  // ties keep order
+  assert.deepEqual(sortRows(rows, "s").map((r) => r.s), ["a1", "A2", "A10", ""]);
+  assert.deepEqual(sortRows(rows, "s", "desc").map((r) => r.s), ["A10", "A2", "a1", ""]);
+});
+
+test("parseFilter: numeric operators, ranges, text contains / not / exact", async () => {
+  const { parseFilter } = await import("../js/logic.js");
+  const keep = (f, values) => values.filter(parseFilter(f));
+  const nums = [20, 30, 35, 40, null];
+  assert.deepEqual(keep(">=30", nums), [30, 35, 40]);
+  assert.deepEqual(keep(">30", nums), [35, 40]);
+  assert.deepEqual(keep("<= 30", nums), [20, 30]);
+  assert.deepEqual(keep("<30", nums), [20]);
+  assert.deepEqual(keep("30-35", nums), [30, 35]);
+  assert.deepEqual(keep("35 - 30", nums), [30, 35]);
+  assert.deepEqual(keep("35", nums), [35]);
+  assert.deepEqual(keep("", nums), nums);
+  const words = ["Back-In", "Pull-Through", "Paved", "Gravel", null, "20/30/50"];
+  assert.deepEqual(keep("pull", words), ["Pull-Through"]);
+  assert.deepEqual(keep("!gravel", words), ["Back-In", "Pull-Through", "Paved", null, "20/30/50"]);
+  assert.deepEqual(keep("=paved", words), ["Paved"]);
+  // a number typed into a text column (e.g. amps "20/30/50") falls back to "contains"
+  assert.deepEqual(keep("50", words), ["20/30/50"]);
+  assert.deepEqual(keep(">=30", ["20/30/50", "Paved"]), [], "comparisons only apply to numbers");
+});
+
+test("filterRows combines column filters with AND", async () => {
+  const { filterRows } = await import("../js/logic.js");
+  const rows = [{ fit: 40, entry: "Pull-Through" }, { fit: 45, entry: "Back-In" }, { fit: 20, entry: "Pull-Through" }];
+  assert.deepEqual(filterRows(rows, { fit: ">=30", entry: "pull" }), [rows[0]]);
+  assert.deepEqual(filterRows(rows, { fit: "", entry: "  " }), rows);
+  assert.deepEqual(filterRows(rows, {}), rows);
+});

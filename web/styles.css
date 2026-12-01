@@ -69,3 +69,12 @@ code { font-size: .9em; }
 .home-icon .roof { fill: #b0302a; stroke: #fff; stroke-width: 1.2; }
 .map-popup { display: flex; flex-direction: column; gap: .3rem; max-height: 220px; overflow-y: auto; }
 .map-popup label { flex-direction: row; align-items: center; gap: .35rem; font-weight: 400; font-size: .85rem; color: #1f2421; }
+
+/* step 3: sortable, filterable site table */
+#site-table button.sort { background: none; color: inherit; padding: 0; font: inherit; font-weight: 600; cursor: pointer; }
+#site-table button.sort::after { content: " ↕"; color: var(--muted); font-weight: 400; }
+#site-table button.sort[data-dir="asc"]::after { content: " ▲"; color: var(--accent); }
+#site-table button.sort[data-dir="desc"]::after { content: " ▼"; color: var(--accent); }
+#site-table tr.filters th { top: 2.1rem; padding-top: 0; }
+#site-table tr.filters input { width: 100%; min-width: 6rem; font-size: .8rem; padding: .25rem .35rem; }
+button.link { background: none; color: var(--accent); padding: 0; font-weight: 400; text-decoration: underline; }

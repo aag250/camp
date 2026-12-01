@@ -147,3 +147,74 @@ export function bounds(points, origin = null) {
   const lons = all.map((p) => p[1]);
   return [[Math.min(...lats), Math.min(...lons)], [Math.max(...lats), Math.max(...lons)]];
 }
+
+/** Ascending comparison for table cells: numbers numerically, text naturally; empty (null/"") always last. */
+export function compareCells(a, b) {
+  const empty = (v) => v == null || v === "";
+  if (empty(a) || empty(b)) return empty(a) - empty(b);
+  if (typeof a === "number" && typeof b === "number") return a - b;
+  return naturalCompare(a, b);
+}
+
+/** Stable sort of row objects by `key`; dir "asc" | "desc". Empty values stay last either way. */
+export function sortRows(rows, key, dir = "asc") {
+  const sign = dir === "desc" ? -1 : 1;
+  return rows
+    .map((r, i) => [r, i])
+    .sort(([a, i], [b, j]) => {
+      const x = a[key];
+      const y = b[key];
+      const emptyX = x == null || x === "";
+      const emptyY = y == null || y === "";
+      if (emptyX || emptyY) return (emptyX - emptyY) || i - j;
+      return sign * compareCells(x, y) || i - j;
+    })
+    .map(([r]) => r);
+}
+
+/**
+ * One column's filter text -> predicate(value). Empty text matches everything.
+ * Numbers: ">=30", ">30", "<=40", "<40", "=35", "30-40" (inclusive), or a bare number (= exactly).
+ * Text: case-insensitive "contains"; "!text" means "doesn't contain"; "=text" means exactly.
+ * A numeric filter on a column that holds text falls back to the text rules.
+ */
+export function parseFilter(text) {
+  const t = String(text ?? "").trim();
+  if (!t) return () => true;
+  const num = t.match(/^(>=|<=|>|<|=)?\s*(-?\d+(?:\.\d+)?)$/);
+  const range = t.match(/^(-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)$/);
+  const textMatch = textFilter(t);
+  if (range) {
+    const lo = Number(range[1]);
+    const hi = Number(range[2]);
+    return (v) => (typeof v === "number" ? v >= Math.min(lo, hi) && v <= Math.max(lo, hi) : textMatch(v));
+  }
+  if (num) {
+    const n = Number(num[2]);
+    const ops = { ">=": (v) => v >= n, "<=": (v) => v <= n, ">": (v) => v > n, "<": (v) => v < n, "=": (v) => v === n };
+    const op = ops[num[1] || "="];
+    return (v) => (typeof v === "number" ? op(v) : textMatch(v));
+  }
+  return textMatch;
+}
+
+function textFilter(t) {
+  const lower = (v) => (v == null ? "" : String(v)).toLowerCase();
+  if (t.startsWith("!")) {
+    const needle = t.slice(1).trim().toLowerCase();
+    return (v) => !lower(v).includes(needle);
+  }
+  if (t.startsWith("=")) {
+    const needle = t.slice(1).trim().toLowerCase();
+    return (v) => lower(v) === needle;
+  }
+  const needle = t.toLowerCase();
+  return (v) => lower(v).includes(needle);
+}
+
+/** Keep rows matching every column filter: filters = {columnKey: text}. */
+export function filterRows(rows, filters) {
+  const preds = Object.entries(filters || {}).filter(([, t]) => String(t ?? "").trim())
+    .map(([k, t]) => [k, parseFilter(t)]);
+  return preds.length ? rows.filter((r) => preds.every(([k, p]) => p(r[k]))) : rows;
+}

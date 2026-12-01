@@ -1,16 +1,18 @@
 // UI. Reads only this site's own /data/ files (the data branch); never contacts the booking sites.
 import {
-  arrange, decodeCatalog, decodeSites, naturalCompare, parseOrigin, select, toCsv,
+  arrange, decodeCatalog, decodeSites, filterRows, naturalCompare, parseOrigin, select, sortRows, toCsv,
 } from "./logic.js";
 import { CampMap } from "./map.js";
 
 const DATA = "/data";
 const SHOWN_COLUMNS = [
-  "site", "loop", "type", "fit", "Max Vehicle Length", "Driveway Length", "Site Length", "Driveway Entry",
+  "campground", "site", "loop", "type", "fit", "Max Vehicle Length", "Driveway Length", "Site Length", "Driveway Entry",
   "Driveway Surface", "Driveway Grade", "Site Height/Overhead Clearance", "Max Num of Vehicles",
   "Electricity Hookup", "Water Hookup", "Sewer Hookup",
 ];
-const LABELS = { site: "Site", loop: "Loop", type: "Type", fit: "Fits (ft)" };
+const LABELS = { campground: "Campground", site: "Site", loop: "Loop", type: "Type", fit: "Fits (ft)" };
+const NUMERIC_HINT = "e.g. >=30, 30-40";
+const TEXT_HINT = "contains… (!x = not)";
 
 const state = {
   meta: null,
@@ -20,7 +22,10 @@ const state = {
   minLength: 0,
   siteFiles: new Map(), // "us/CA" -> Promise<json>
   zipFiles: new Map(),
-  siteRows: [],         // last rendered detail rows (for CSV)
+  siteRows: [],         // all rows of the selected campgrounds (before table filters)
+  shownRows: [],        // rows currently in the table (for CSV)
+  sort: { key: null, dir: "asc" },
+  filters: {},          // column -> filter text
   map: null,
 };
 
@@ -202,35 +207,83 @@ async function viewSites() {
 }
 
 function renderSites(picks, loaded) {
-  const onlyFit = $("#only-fit").checked && state.minLength > 0;
-  const box = $("#sites");
-  box.replaceChildren();
+  // One table across all selected campgrounds, so sorting and filtering work across them.
   state.siteRows = [];
   for (const c of picks) {
     const json = loaded.get(`${c.provider}/${c.state || "XX"}`);
-    let rows = decodeSites(json, c.id).sort((a, b) => naturalCompare(a.loop, b.loop) || naturalCompare(a.site, b.site));
-    const total = rows.length;
-    if (onlyFit) rows = rows.filter((r) => (r.fit ?? 0) >= state.minLength);
-    const cols = SHOWN_COLUMNS.filter((k) => rows.some((r) => r[k] != null && r[k] !== ""));
-    const head = el("h3", {}, c.name, el("span", { class: "muted" },
-      ` · ${c.state || "?"} · ${onlyFit ? `${rows.length} of ${total} sites fit ${state.minLength} ft` : `${total} sites`}`));
-    if (!rows.length) {
-      box.append(el("article", {}, head, el("p", { class: "muted" }, total ? "No sites fit." : "No site details in this data.")));
-      continue;
-    }
-    const table = el("table", {},
-      el("thead", {}, el("tr", {}, cols.map((k) => el("th", {}, LABELS[k] || k)), el("th", {}, ""))),
-      el("tbody", {}, rows.map((r) => el("tr", {},
-        cols.map((k) => el("td", { class: typeof r[k] === "number" ? "n" : "" }, r[k] ?? "")),
-        el("td", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Book ↗"))))));
-    box.append(el("article", {}, head, el("div", { class: "scroll" }, table)));
+    const rows = decodeSites(json, c.id)
+      .sort((a, b) => naturalCompare(a.loop, b.loop) || naturalCompare(a.site, b.site));
     for (const r of rows) state.siteRows.push({ campground: c.name, ref: c.ref, state: c.state, ...r });
   }
+  state.columns = SHOWN_COLUMNS.filter((k) => state.siteRows.some((r) => r[k] != null && r[k] !== ""));
+  state.numeric = new Set(state.columns.filter((k) => state.siteRows.some((r) => typeof r[k] === "number")));
+  const box = $("#sites");
+  box.replaceChildren();
+  if (!state.siteRows.length) {
+    box.append(el("p", { class: "muted" }, "No site details in this data for the selected campgrounds."));
+    state.shownRows = [];
+    return;
+  }
+  const filterRow = el("tr", { class: "filters" }, state.columns.map((k) => el("th", {},
+    el("input", {
+      type: "search", value: state.filters[k] || "", "aria-label": `Filter ${LABELS[k] || k}`,
+      placeholder: state.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT, "data-col": k,
+      oninput: (e) => { state.filters[k] = e.target.value; renderSiteRows(); },
+    }))), el("th", {}));
+  const headRow = el("tr", {}, state.columns.map((k) => el("th", { class: state.numeric.has(k) ? "n" : "" },
+    el("button", { type: "button", class: "sort", "data-col": k, onclick: () => setSort(k) }, LABELS[k] || k))),
+  el("th", {}, ""));
+  box.append(
+    el("p", { class: "toolbar" }, el("span", { id: "site-count" }),
+      el("button", { type: "button", class: "link", onclick: clearFilters }, "Clear filters")),
+    el("div", { class: "scroll" }, el("table", { id: "site-table" }, el("thead", {}, headRow, filterRow), el("tbody"))));
+  renderSiteRows();
+}
+
+function setSort(key) {
+  state.sort = state.sort.key === key
+    ? { key, dir: state.sort.dir === "asc" ? "desc" : "asc" }
+    : { key, dir: state.numeric.has(key) ? "desc" : "asc" };  // numbers: biggest first is usually wanted
+  renderSiteRows();
+}
+
+function clearFilters() {
+  state.filters = {};
+  for (const input of document.querySelectorAll("#site-table .filters input")) input.value = "";
+  renderSiteRows();
+}
+
+function renderSiteRows() {
+  if (!document.querySelector("#site-table")) return;  // nothing shown yet
+  const onlyFit = $("#only-fit").checked && state.minLength > 0;
+  let rows = onlyFit ? state.siteRows.filter((r) => (r.fit ?? 0) >= state.minLength) : state.siteRows;
+  rows = filterRows(rows, state.filters);
+  if (state.sort.key) rows = sortRows(rows, state.sort.key, state.sort.dir);
+  state.shownRows = rows;
+  const total = state.siteRows.length;
+  const campgrounds = new Set(rows.map((r) => r.ref)).size;
+  $("#site-count").textContent = `${rows.length.toLocaleString()} of ${total.toLocaleString()} sites`
+    + ` in ${campgrounds} campground${campgrounds === 1 ? "" : "s"}`
+    + (onlyFit ? ` (only sites that fit ${state.minLength} ft)` : "");
+  for (const btn of document.querySelectorAll("#site-table button.sort")) {
+    const active = btn.dataset.col === state.sort.key;
+    btn.closest("th").setAttribute("aria-sort", active ? (state.sort.dir === "asc" ? "ascending" : "descending") : "none");
+    btn.dataset.dir = active ? state.sort.dir : "";
+  }
+  const body = document.querySelector("#site-table tbody");
+  const frag = document.createDocumentFragment();
+  for (const r of rows) {
+    frag.append(el("tr", {},
+      state.columns.map((k) => el("td", { class: k === "campground" ? "wrap" : typeof r[k] === "number" ? "n" : "" }, r[k] ?? "")),
+      el("td", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Book ↗"))));
+  }
+  body.replaceChildren(frag);
+  if (!rows.length) body.append(el("tr", {}, el("td", { colspan: state.columns.length + 1, class: "muted" }, "No sites match.")));
 }
 
 function downloadCsv() {
-  const cols = ["ref", "campground", "state", ...SHOWN_COLUMNS, "campsite_id", "url"];
-  const csv = toCsv(cols, state.siteRows.map((r) => cols.map((k) => r[k])));
+  const cols = ["ref", "campground", "state", ...SHOWN_COLUMNS.filter((k) => k !== "campground"), "campsite_id", "url"];
+  const csv = toCsv(cols, state.shownRows.map((r) => cols.map((k) => r[k])));
   const a = el("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "campsites.csv" });
   document.body.append(a);
   a.click();
@@ -256,6 +309,6 @@ $("#select-all").addEventListener("change", (e) => {
   updateSelection();
 });
 for (const btn of document.querySelectorAll(".view-sites")) btn.addEventListener("click", viewSites);
-$("#only-fit").addEventListener("change", viewSites);
+$("#only-fit").addEventListener("change", () => renderSiteRows());
 $("#download-csv").addEventListener("click", downloadCsv);
 init();
