@@ -221,6 +221,7 @@ function updateSelection() {
   state.map?.refresh();
   const n = state.selected.size;
   // the same button at the top and bottom of the list, so it's in reach after scrolling
+  for (const btn of document.querySelectorAll(".unselect-all")) btn.disabled = n === 0;
   for (const btn of document.querySelectorAll(".view-sites")) {
     btn.disabled = n === 0;
     btn.textContent = n ? `View sites of ${n} selected` : "View sites of selected";
@@ -412,6 +413,14 @@ $("#select-all").addEventListener("change", (e) => {
   updateSelection();
 });
 $("#cg-search").addEventListener("input", onSearchInput);
+// bug-10: clear every selection, including campgrounds the search is hiding
+for (const btn of document.querySelectorAll(".unselect-all")) {
+  btn.addEventListener("click", () => {
+    state.selected.clear();
+    for (const tr of state.rowsByRef.values()) tr.querySelector("input").checked = false;
+    updateSelection();
+  });
+}
 for (const btn of document.querySelectorAll(".view-sites")) btn.addEventListener("click", viewSites);
 $("#only-fit").addEventListener("change", () => renderSiteRows());
 $("#download-csv").addEventListener("click", downloadCsv);

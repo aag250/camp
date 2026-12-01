@@ -108,3 +108,4 @@ tr.filters[hidden] { display: none; }
               font-size: .8rem; font-weight: 400; line-height: 1.35; white-space: normal; z-index: 1000;
               opacity: 0; pointer-events: none; transition: opacity .12s; }
 .tip:hover::after, .tip:focus::after { opacity: 1; }
+button.secondary { background: var(--card); color: var(--accent); border: 1px solid var(--accent); }
