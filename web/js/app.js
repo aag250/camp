@@ -168,8 +168,14 @@ function renderList(c, origin) {
 function updateSelection() {
   state.map?.refresh();
   const n = state.selected.size;
-  $("#view-sites").disabled = n === 0;
-  $("#view-sites").textContent = n ? `View sites of ${n} selected` : "View sites of selected";
+  // the same button at the top and bottom of the list, so it's in reach after scrolling
+  for (const btn of document.querySelectorAll(".view-sites")) {
+    btn.disabled = n === 0;
+    btn.textContent = n ? `View sites of ${n} selected` : "View sites of selected";
+  }
+  for (const span of document.querySelectorAll(".selected-count")) {
+    span.textContent = `${n} of ${state.shown.length.toLocaleString()} selected`;
+  }
   $("#select-all").checked = n > 0 && n === state.shown.length;
 }
 
@@ -249,7 +255,7 @@ $("#select-all").addEventListener("change", (e) => {
   for (const box of document.querySelectorAll("#list tbody input")) box.checked = e.target.checked;
   updateSelection();
 });
-$("#view-sites").addEventListener("click", viewSites);
+for (const btn of document.querySelectorAll(".view-sites")) btn.addEventListener("click", viewSites);
 $("#only-fit").addEventListener("change", viewSites);
 $("#download-csv").addEventListener("click", downloadCsv);
 init();
