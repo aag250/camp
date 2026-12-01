@@ -1,20 +1,20 @@
 // UI. Reads only this site's own /data/ files (the data branch); never contacts the booking sites.
 import {
-  arrange, decodeCatalog, decodeSites, filterRows, matchesSearch, naturalCompare, parseOrigin, select, sortRows,
-  toCsv,
+  arrange, decodeCatalog, decodeSites, filterRows, matchesSearch, naturalCompare, parseOrigin, rvAllowed, select,
+  sortRows, toCsv,
 } from "./logic.js";
 import { geocode } from "./geocode.js";
 import { CampMap } from "./map.js";
 
 const DATA = "/data";
 const SHOWN_COLUMNS = [
-  "campground", "site", "loop", "type", "Capacity/Size Rating", "fit", "Max Vehicle Length", "Driveway Length", "Site Length", "Driveway Entry",
+  "campground", "site", "loop", "type", "rv", "Capacity/Size Rating", "fit", "Max Vehicle Length", "Driveway Length", "Site Length", "Driveway Entry",
   "Driveway Surface", "Driveway Grade", "Site Height/Overhead Clearance", "Max Num of Vehicles",
   "Electricity Hookup", "Water Hookup", "Sewer Hookup",
 ];
 // Short headers keep the table narrow; the full name is the header's tooltip.
 const LABELS = {
-  campground: "Campground", site: "Site", loop: "Loop", type: "Type", fit: "Fits (ft)",
+  campground: "Campground", site: "Site", loop: "Loop", type: "Type", fit: "Fits (ft)", rv: "RVs",
   "Capacity/Size Rating": "Single/Double",
   "Max Vehicle Length": "Max vehicle (ft)", "Driveway Length": "Driveway (ft)", "Site Length": "Site len (ft)",
   "Driveway Entry": "Entry", "Driveway Surface": "Surface", "Driveway Grade": "Grade",
@@ -266,7 +266,7 @@ function renderSites(picks, loaded) {
     const json = loaded.get(`${cg.provider}/${cg.state || "XX"}`);
     const rows = decodeSites(json, cg.id)
       .sort((a, b) => naturalCompare(a.loop, b.loop) || naturalCompare(a.site, b.site))
-      .map((r) => ({ campground: cg.name, ref: cg.ref, state: cg.state, ...r }));
+      .map((r) => ({ campground: cg.name, ref: cg.ref, state: cg.state, ...r, rv: rvAllowed(r) || null }));
     const columns = SHOWN_COLUMNS.filter((k) => k !== "campground" && rows.some((r) => r[k] != null && r[k] !== ""));
     const numeric = new Set(columns.filter((k) => rows.some((r) => typeof r[k] === "number")));
     const sortKey = DEFAULT_SORT.find((k) => columns.includes(k)) || null;
@@ -325,6 +325,7 @@ function setSort(t, key) {
 function visibleRows(t) {
   const onlyFit = $("#only-fit").checked && state.minLength > 0;
   let rows = onlyFit ? t.rows.filter((r) => (r.fit ?? 0) >= state.minLength) : t.rows;
+  if ($("#rv-only").checked) rows = rows.filter((r) => r.rv !== "No");  // unknown stays visible
   rows = filterRows(rows, t.filters);
   return t.sort.key ? sortRows(rows, t.sort.key, t.sort.dir) : rows;
 }
@@ -339,7 +340,8 @@ function renderTableRows(t) {
   if (!body) return;
   const rows = visibleRows(t);
   t.el.querySelector(".count").textContent = ` · ${t.cg.state || "?"} · ${rows.length} of ${t.rows.length} sites`
-    + (onlyFit ? ` (fit ${state.minLength} ft)` : "") + (filtering ? " · filtered" : "");
+    + (onlyFit ? ` (fit ${state.minLength} ft)` : "") + ($("#rv-only").checked ? " · RV sites" : "")
+    + (filtering ? " · filtered" : "");
   for (const btn of t.el.querySelectorAll("button.sort")) {
     const active = btn.dataset.col === t.sort.key;
     btn.closest("th").setAttribute("aria-sort", active ? (t.sort.dir === "asc" ? "ascending" : "descending") : "none");
@@ -434,5 +436,6 @@ for (const btn of document.querySelectorAll(".unselect-all")) {
 }
 for (const btn of document.querySelectorAll(".view-sites")) btn.addEventListener("click", viewSites);
 $("#only-fit").addEventListener("change", () => renderSiteRows());
+$("#rv-only").addEventListener("change", () => renderSiteRows());
 $("#download-csv").addEventListener("click", downloadCsv);
 init();

@@ -48,7 +48,19 @@ def main():
     origin, _ = geo.parse_origin("93720")
     distances = {f"{c['provider']}:{c['id']}": geo.miles(origin, (c["lat"], c["lon"]))
                  for c in catalog if c["lat"] is not None}
-    print(json.dumps({"cases": cases, "origin": list(origin), "zip": "93720", "distances": distances}))
+    # RV verdict from the site type alone, for every type in the exported site tables (parity with logic.js)
+    from campinfo.rv import rv_allowed
+    types = set()
+    for f in data_dir.glob("*/sites/*.json"):
+        d = json.loads(f.read_text())
+        t = d["columns"].index("type")
+        types |= {r[t] or "" for rows in d["campgrounds"].values() for r in rows}
+    # plus every type seen in the real data (Dec 2026), so CI covers more than the mock's few
+    types |= set(json.loads((Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "site_types.json")
+                            .read_text()))
+    rv_types = {t: rv_allowed(t) for t in sorted(types)}
+    print(json.dumps({"cases": cases, "origin": list(origin), "zip": "93720", "distances": distances,
+                      "rvTypes": rv_types}))
 
 
 if __name__ == "__main__":

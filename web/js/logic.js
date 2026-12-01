@@ -244,3 +244,20 @@ export function matchesSearch(name, query) {
   const compact = searchKey(name).replace(/ /g, "");
   return words.every((w) => compact.includes(w));
 }
+
+// Copy of campinfo/rv.py's type rules, for site data exported before the "rv" column existed.
+// CI (tools/web_golden.py + web/test) checks these give the same answer as Python for every exported type.
+const NO_RV_TYPE = /\b(tent|walk|hike|bike|boat|cabin|yurt|cottage|lodge|shelter|picnic|parking|mooring|anchorage|lookout|ball field|day ?use|dailyuse|floating|environmental|dorm|hostel|hut|tipi|teepee)\b/i;
+const RV_TYPE = /\b(standard|rv|electric|hook ?up|equestrian)\b/i;
+
+/** "No" (doesn't take RVs), "Yes", or "" (unknown). Uses the exported verdict when there is one. */
+export function rvAllowed(row) {
+  if (row.rv === "Yes" || row.rv === "No") return row.rv;
+  return rvFromType(row.type);
+}
+
+export function rvFromType(type) {
+  if (NO_RV_TYPE.test(type || "")) return "No";
+  if (RV_TYPE.test(type || "")) return "Yes";
+  return "";
+}

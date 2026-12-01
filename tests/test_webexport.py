@@ -86,3 +86,36 @@ class TestExportWeb(TmpDirTest):
             code, logs = run_cli("export-web", "--providers", "ca", "--out", self.tmp / "o")
         self.assertEqual(code, 2)
         self.assertIn("cooldown", logs[-1])
+
+
+class TestRvAllowed(TmpDirTest):
+    def test_rules(self):
+        from campinfo.rv import rv_allowed
+        cases = [
+            ("TENT ONLY NONELECTRIC", ["Trailer", "Tent"], "No"),   # type wins over equipment
+            ("WALK TO", [], "No"), ("HIKE TO", [], "No"), ("BOAT IN", [], "No"), ("CABIN ELECTRIC", [], "No"),
+            ("Tent Only - Walk-In", [], "No"), ("Hike in Campsite", [], "No"), ("Group Day Use", [], "No"),
+            ("Environmental Campsite", [], "No"), ("Yurt (4 ppl)", [], "No"), ("GROUP PICNIC AREA", [], "No"),
+            ("STANDARD NONELECTRIC", ["Tent", "RV", "Trailer"], "Yes"),
+            ("STANDARD NONELECTRIC", ["POP UP", "Tent"], "Yes"),
+            ("STANDARD NONELECTRIC", ["Tent", "CAR", "VEHICLE"], "Yes"),  # STANDARD takes RVs regardless
+            ("STANDARD NONELECTRIC", [], "Yes"),
+            ("Designated Campsite", ["Tent", "CAR"], "No"),   # unclear type: equipment decides
+            ("Zone", ["RV"], "Yes"), ("Zone", [], ""),
+            ("Primitive Campsite", [], ""), ("Off Road Vehicle Campsite", [], ""),
+            ("EQUESTRIAN NONELECTRIC", ["Horse", "Trailer"], "Yes"),
+            ("Hook Up (E/W/S) Campsite", [], "Yes"), ("RV ELECTRIC", [], "Yes"),
+        ]
+        for site_type, equipment, want in cases:
+            self.assertEqual(rv_allowed(site_type, equipment), want, (site_type, equipment))
+
+    def test_exported_column(self):
+        run_cli("export-web", "--local", "--out", self.tmp)
+        us = json.loads((self.tmp / "us" / "sites" / "CA.json").read_text())
+        i, t = us["columns"].index("rv"), us["columns"].index("type")
+        by_type = {}
+        for rows in us["campgrounds"].values():
+            for r in rows:
+                by_type.setdefault(r[t], set()).add(r[i])
+        self.assertEqual(by_type["TENT ONLY NONELECTRIC"], {"No"})
+        self.assertIn("Yes", by_type["STANDARD NONELECTRIC"])

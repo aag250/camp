@@ -72,7 +72,7 @@ test("decodeSites and helpers", () => {
 const DATA_DIR = process.env.DATA_DIR;
 const GOLDEN = process.env.GOLDEN;
 
-test("parity with the Python CLI on exported data", { skip: !(DATA_DIR && GOLDEN) && "needs DATA_DIR and GOLDEN" }, () => {
+test("parity with the Python CLI on exported data", { skip: !(DATA_DIR && GOLDEN) && "needs DATA_DIR and GOLDEN" }, async () => {
   const read = (p) => JSON.parse(readFileSync(join(DATA_DIR, p), "utf8"));
   const golden = JSON.parse(readFileSync(GOLDEN, "utf8"));
   const meta = read("meta.json");
@@ -86,6 +86,9 @@ test("parity with the Python CLI on exported data", { skip: !(DATA_DIR && GOLDEN
     const c = catalog.find((x) => x.ref === ref);
     assert.ok(Math.abs(miles(zip, [c.lat, c.lon]) - d) < 1e-6, ref);
   }
+  // the browser's RV type rules agree with campinfo/rv.py for every exported site type
+  const { rvFromType } = await import("../js/logic.js");
+  for (const [type, verdict] of Object.entries(golden.rvTypes)) assert.equal(rvFromType(type), verdict, type);
   // every catalog row with sites has a site table in its state's file
   for (const c of catalog.filter((x) => x.sites > 0).slice(0, 50)) {
     const file = read(`${c.provider}/sites/${c.state || "XX"}.json`);
@@ -166,4 +169,15 @@ test("matchesSearch is permissive: case, accents, punctuation, spacing, word ord
   assert.ok(matchesSearch("Fish & Game", "fish and game"));
   assert.ok(matchesSearch("Big Basin Redwoods  SP Tent Cabins", "redwoods tent"));
   assert.equal(searchKey("  Año—Nuevo!! "), "ano nuevo");
+});
+
+test("rvAllowed: exported verdict wins, otherwise the type decides", async () => {
+  const { rvAllowed } = await import("../js/logic.js");
+  assert.equal(rvAllowed({ type: "STANDARD NONELECTRIC", rv: "No" }), "No");
+  assert.equal(rvAllowed({ type: "TENT ONLY NONELECTRIC" }), "No");
+  assert.equal(rvAllowed({ type: "Tent Only - Walk-In", rv: null }), "No");
+  assert.equal(rvAllowed({ type: "STANDARD NONELECTRIC" }), "Yes");
+  assert.equal(rvAllowed({ type: "Hook Up (E/W/S) Campsite" }), "Yes");
+  assert.equal(rvAllowed({ type: "Primitive Campsite" }), "");
+  assert.equal(rvAllowed({}), "");
 });

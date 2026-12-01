@@ -16,6 +16,8 @@ import json
 import shutil
 from pathlib import Path
 
+from .rv import rv_allowed
+
 
 SCHEMA = 1
 # Columns shown in the site table. Values are already standardized by the providers.
@@ -26,7 +28,7 @@ SITE_ATTRIBUTES = [
     "Equipment: Trailer", "Equipment: RV", "Equipment: Fifth Wheel",
 ]
 CATALOG_COLUMNS = ["id", "name", "state", "lat", "lon", "sites", "lengths"]
-SITE_COLUMNS = ["site", "loop", "type", "fit"] + SITE_ATTRIBUTES + ["campsite_id", "url"]
+SITE_COLUMNS = ["site", "loop", "type", "fit", "rv"] + SITE_ATTRIBUTES + ["campsite_id", "url"]
 NO_STATE = "XX"
 
 
@@ -64,7 +66,7 @@ def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, sour
         lst = [s for s in lst if s.bookable]
         if not lst:
             continue
-        table = [[s.site, s.loop, s.type, fit_length(s) or None]
+        table = [[s.site, s.loop, s.type, fit_length(s) or None, rv_allowed(s.type, s.equipment) or None]
                  + [_num(s.get(a)) if s.get(a) != "" else None for a in SITE_ATTRIBUTES]
                  + [s.campsite_id, s.url] for s in lst]
         by_state[states.get(cid, NO_STATE)][cid] = table
