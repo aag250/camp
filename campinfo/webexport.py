@@ -70,18 +70,25 @@ def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, sour
     _write(pdir / "catalog.json", {"columns": CATALOG_COLUMNS, "rows": rows})
 
     by_state = collections.defaultdict(dict)
+    unbookable = collections.defaultdict(dict)  # state -> {campground: [[site, lat, lon], ...]} (map only)
     n_sites = 0
     for cid, lst in sites.items():
+        others = [[s.site, _deg(s.lat), _deg(s.lon)] for s in lst if not s.bookable and s.lat is not None]
         lst = [s for s in lst if s.bookable]
         if not lst:
             continue
+        if others:
+            unbookable[states.get(cid, NO_STATE)][cid] = others
         table = [[s.site, s.loop, s.type, fit_length(s) or None, rv_allowed(s.type, s.equipment) or None]
                  + [_num(s.get(a)) if s.get(a) != "" else None for a in SITE_ATTRIBUTES]
                  + [s.campsite_id, s.url, _photo_path(s.photo, photo_base), _deg(s.lat), _deg(s.lon)] for s in lst]
         by_state[states.get(cid, NO_STATE)][cid] = table
         n_sites += len(table)
     for state, cgs in by_state.items():
-        _write(pdir / "sites" / f"{state}.json", {"columns": SITE_COLUMNS, "campgrounds": cgs})
+        doc = {"columns": SITE_COLUMNS, "campgrounds": cgs}
+        if unbookable.get(state):
+            doc["unbookable"] = unbookable[state]  # staff / host sites: [site, lat, lon], for the site map
+        _write(pdir / "sites" / f"{state}.json", doc)
 
     meta_path = out_dir / "meta.json"
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {"schema": SCHEMA, "providers": {}}

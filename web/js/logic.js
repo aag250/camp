@@ -131,6 +131,11 @@ export function decodeSites(json, id) {
   return rows.map((r) => Object.fromEntries(json.columns.map((c, i) => [c, r[i]])));
 }
 
+/** Non-bookable (staff / host) sites of a campground, positions only: [{site, lat, lon}]. */
+export function decodeUnbookable(json, id) {
+  return ((json.unbookable || {})[id] || []).map(([site, lat, lon]) => ({ site, lat, lon }));
+}
+
 export function naturalCompare(a, b) {
   return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
 }

@@ -209,8 +209,18 @@ class TestSitePositionsFromOldRecords(TmpDirTest):
                 site("91", "003", "MANAGEMENT", "39.3", "-120.3"),               # two old records disagree:
                 site("92", "003", "MANAGEMENT", "39.4", "-120.4"),               # don't guess
                 site("13", "004", "STANDARD NONELECTRIC", "", ""),               # nothing to borrow
+                site("93", "HOST", "MANAGEMENT", "39.5", "-120.5"),              # a real staff site: kept
             ]))
             z.writestr("CampsiteAttributes_API_v1.csv", "EntityID,EntityType,AttributeID,AttributeName,AttributeValue\n")
             z.writestr("PermittedEquipment_API_v1.csv", "CampsiteID,EquipmentName,MaxLength\n")
-        got = {s.site: (s.lat, s.lon) for s in recgov.sites_from_export(path, [])["1"]}
+        sites = recgov.sites_from_export(path, [])["1"]
+        got = {s.site: (s.lat, s.lon) for s in sites if s.bookable}
         self.assertEqual(got, {"001": (39.1, -120.1), "002": (39.2, -120.2), "003": (None, None), "004": (None, None)})
+        # old records duplicating a bookable site's name are dropped; other staff sites stay, not bookable
+        self.assertEqual([(s.site, s.lat, s.lon) for s in sites if not s.bookable], [("HOST", 39.5, -120.5)])
+        # ... and reach the web export as map-only positions
+        webexport.export_provider(self.tmp / "out", "us", "t", [{"id": "1", "name": "Test", "state": "CA", "lat": 39,
+                                  "lon": -120, "sites": 4, "lengths": {}}], {"1": sites}, recgov.fit_length, "test")
+        doc = json.loads((self.tmp / "out" / "us" / "sites" / "CA.json").read_text())
+        self.assertEqual(doc["unbookable"], {"1": [["HOST", 39.5, -120.5]]})
+        self.assertEqual(len(doc["campgrounds"]["1"]), 4)

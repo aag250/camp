@@ -164,8 +164,10 @@ tr.flash td { animation: flash 2s ease-out; }
 .band-25 { background: #fdae61; color: #111; }
 .band-20 { background: #f46d43; color: #111; }
 .band-0 { background: #d73027; color: #fff; }
-.band-unknown { background: #c9c9c9; color: #111; }
-/* sites hidden by the filters: drawn, uncoloured, so neighbours are visible */
-.band-off { background: rgba(255, 255, 255, .55); color: #555; }
-.site-dot.site-off span { border: 1.5px dashed #666; box-shadow: none; font-weight: 600; }
-.site-legend i.band-off { border-style: dashed; }
+.band-unknown { background: #9ecae1; color: #111; }                /* listed, no driveway length */
+/* not listed: valid but too short (white, solid border); filtered out or not bookable (grey, dashed border) */
+.band-short { background: #fff; color: #222; }
+.band-off { background: #bdbdbd; color: #333; }
+.site-dot.site-off span, .site-dot.site-unbookable span { border-style: dashed; box-shadow: none; font-weight: 600; }
+.site-dot.site-short span { box-shadow: none; font-weight: 600; }
+.site-legend i.dashed { border-style: dashed; }

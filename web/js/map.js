@@ -146,46 +146,52 @@ export class SiteMap {
   }
 
   /**
-   * all: every site of the campground; shown: the rows the table lists (a Set). Listed sites are coloured by
-   * lengthKey; the rest are drawn as uncoloured outlines underneath, so neighbours stay visible. Returns
-   * {placed, listed}: sites drawn, and how many of them are listed.
+   * items: [{r, kind}] for every site with a position. kind: "on" (listed in the table: coloured by lengthKey),
+   * "short" (valid, only shorter than the rig: white, solid border), "off" (filtered out: grey, dashed) or
+   * "unbookable" (staff / host site: grey, dashed). Returns the number drawn.
    */
-  show(all, shown, lengthKey, { band, bands, unknown, label }) {
+  show(items, lengthKey, { band, bands, unknown, label, rig }) {
     const L = this.L;
     this.layer.clearLayers();
-    const placed = all.filter((r) => r.lat != null && r.lon != null);
+    const placed = items.filter(({ r }) => r.lat != null && r.lon != null);
     const value = (r) => (r[lengthKey] > 0 ? r[lengthKey] : 0);
-    // draw order: filtered-out sites first (underneath), then listed ones shortest to longest (longest on top)
-    const rank = (r) => (shown.has(r) ? 1 + value(r) : 0);
+    // draw order: greyed sites underneath, then too-short, then listed shortest to longest (longest on top)
+    const rank = ({ r, kind }) => ({ unbookable: 0, off: 0, short: 1 })[kind] ?? 2 + value(r);
     placed.sort((a, b) => rank(a) - rank(b));
-    let listed = 0;
-    placed.forEach((r, i) => {
-      const on = shown.has(r);
-      if (on) listed++;
-      const b = band(r[lengthKey]);
-      // the site number sits on the badge; zoomed out, badges shrink to plain dots (CSS .labels-off)
+    const length = (r) => `${escapeHtml(label)}: ${r[lengthKey] > 0 ? `${r[lengthKey]} ft` : "not listed"}`;
+    const NOTE = {
+      short: (r) => `${length(r)}<br><i>Shorter than ${rig} ft (fits ${r.fit ?? "?"} ft)</i>`,
+      off: (r) => `${length(r)}<br><i>Hidden by the filters</i>`,
+      unbookable: () => "<i>Not bookable (staff or host site)</i>",
+    };
+    placed.forEach(({ r, kind }, i) => {
+      const cls = kind === "on" ? band(r[lengthKey]).cls : kind === "short" ? "band-short" : "band-off";
       const icon = L.divIcon({
-        className: on ? "site-dot" : "site-dot site-off", iconSize: null,
-        html: `<span class="${on ? b.cls : "band-off"}">${escapeHtml(shortSite(r.site))}</span>`,
+        className: `site-dot site-${kind}`, iconSize: null,
+        html: `<span class="${cls}">${escapeHtml(shortSite(r.site))}</span>`,
       });
-      const length = `${escapeHtml(label)}: ${r[lengthKey] > 0 ? `${r[lengthKey]} ft` : "not listed"}`;
-      const marker = L.marker([r.lat, r.lon], { icon, title: `Site ${r.site}${on ? "" : " (hidden by filters)"}`,
-        riseOnHover: true, zIndexOffset: i })
-        .bindPopup(`<b>Site ${escapeHtml(r.site)}</b><br>${length}${on ? "" : "<br><i>Hidden by the filters</i>"}`)
+      const marker = L.marker([r.lat, r.lon], { icon, title: `Site ${r.site}`, riseOnHover: true, zIndexOffset: i })
+        .bindPopup(`<b>Site ${escapeHtml(r.site)}</b><br>${kind === "on" ? length(r) : NOTE[kind](r)}`)
         .addTo(this.layer);
-      if (on) marker.on("click", () => this.onPick(r));
+      if (kind === "on") marker.on("click", () => this.onPick(r));
     });
-    const used = new Set(placed.filter((r) => shown.has(r)).map((r) => band(r[lengthKey])));
-    const off = placed.length > listed ? [{ cls: "band-off", label: "hidden by filters" }] : [];
+    const kinds = new Set(placed.map((x) => x.kind));
+    const used = new Set(placed.filter((x) => x.kind === "on").map(({ r }) => band(r[lengthKey])));
+    const extra = [
+      ...(used.has(unknown) ? [unknown] : []),
+      ...(kinds.has("short") ? [{ cls: "band-short", label: `shorter than ${rig} ft` }] : []),
+      ...(kinds.has("off") || kinds.has("unbookable")
+        ? [{ cls: "band-off dashed", label: kinds.has("unbookable") ? "filtered out / not bookable" : "filtered out" }] : []),
+    ];
     this.legend.getContainer().innerHTML = `<b>${escapeHtml(label)}</b>`
-      + [...bands, ...(used.has(unknown) ? [unknown] : []), ...off]  // fixed buckets: the full scale everywhere
+      + [...bands, ...extra]  // fixed buckets: the full scale on every campground
         .map((b) => `<div><i class="${b.cls}"></i>${escapeHtml(b.label)}</div>`).join("");
     if (!this.fitted && placed.length) {
-      this.map.fitBounds(placed.map((r) => [r.lat, r.lon]), { padding: [16, 16], maxZoom: 18 });
+      this.map.fitBounds(placed.map(({ r }) => [r.lat, r.lon]), { padding: [16, 16], maxZoom: 18 });
       this.fitted = true;
     }
     this.labels();
-    return { placed: placed.length, listed };
+    return placed.length;
   }
 
   /** Leaflet measures its container when created; call after the container becomes visible. */

@@ -216,7 +216,8 @@ def catalog_from_export(zip_path):
 
 
 def sites_from_export(zip_path, attributes):
-    """Every bookable site of every campground, straight from the bulk export (no API requests).
+    """Every site of every campground, straight from the bulk export (no API requests); non-bookable
+    (MANAGEMENT) ones have bookable=False, except old records duplicating a bookable site's name.
     -> {facility_id: [Campsite]} with the requested attributes, standardized, plus permitted equipment."""
     wanted = {norm(a) for a in attributes}
     with zipfile.ZipFile(zip_path) as z:
@@ -231,15 +232,18 @@ def sites_from_export(zip_path, attributes):
             lat, lon = _coord(r.get("CampsiteLatitude")), _coord(r.get("CampsiteLongitude"))
             if r["FacilityID"] in names and lat is not None and lon is not None:
                 known[(r["FacilityID"], r["CampsiteName"].strip())].add((lat, lon))
-            if r["FacilityID"] in names and r["CampsiteType"].upper() != "MANAGEMENT":
+            if r["FacilityID"] in names:  # MANAGEMENT (staff / host) sites too, as bookable=False: shown on maps
                 s = sites[r["CampsiteID"]] = _site(r["FacilityID"], names[r["FacilityID"]], r["CampsiteID"],
                                                    r["CampsiteName"], r["Loop"], r["CampsiteType"], [], [], raw=True)
                 s.lat, s.lon = _coord(r.get("CampsiteLatitude")), _coord(r.get("CampsiteLongitude"))
                 if s.lat is None or s.lon is None:
                     s.lat = s.lon = None
         for s in sites.values():
-            if s.lat is None and len(same := known.get((s.campground_id, s.site.strip()), ())) == 1:
+            if s.bookable and s.lat is None and len(same := known.get((s.campground_id, s.site.strip()), ())) == 1:
                 s.lat, s.lon = next(iter(same))
+        # a non-bookable record named like a bookable site is that site's old record, not another site
+        bookable_names = {(s.campground_id, s.site.strip()) for s in sites.values() if s.bookable}
+        sites = {k: s for k, s in sites.items() if s.bookable or (s.campground_id, s.site.strip()) not in bookable_names}
         for r in _rows(z, "CampsiteAttributes"):
             s = sites.get(r["EntityID"])
             key = norm(r["AttributeName"])

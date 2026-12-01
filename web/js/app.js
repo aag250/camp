@@ -1,6 +1,6 @@
 // UI. Reads only this site's own /data/ files (the data branch); never contacts the booking sites.
 import {
-  arrange, decodeCatalog, decodeSites, directionsUrl, filterRows, LENGTH_BANDS, lengthBand, matchesSearch,
+  arrange, decodeCatalog, decodeSites, decodeUnbookable, directionsUrl, filterRows, LENGTH_BANDS, lengthBand, matchesSearch,
   naturalCompare, parseOrigin, photoUrl, UNKNOWN_BAND, rvAllowed, rvCatalog, select, sortRows, toCsv,
 } from "./logic.js";
 import { geocode } from "./geocode.js";
@@ -296,9 +296,10 @@ function renderSites(picks, loaded) {
     const columns = SHOWN_COLUMNS.filter((k) => k !== "campground" && rows.some((r) => r[k] != null && r[k] !== ""));
     const numeric = new Set(columns.filter((k) => rows.some((r) => typeof r[k] === "number")));
     const sortKey = DEFAULT_SORT.find((k) => columns.includes(k)) || null;
+    const unbookable = decodeUnbookable(json, cg.id);
     const located = rows.some((r) => r.lat != null && r.lon != null);
-    return { cg, rows, columns, numeric, sort: { key: sortKey, dir: "desc" }, filters: {}, showFilters: false, el: null,
-      located, siteMap: null };
+    return { cg, rows, unbookable, columns, numeric, sort: { key: sortKey, dir: "desc" }, filters: {}, showFilters: false,
+      el: null, located, siteMap: null };
   });
   const box = $("#sites");
   box.replaceChildren(...state.tables.map(buildTable));
@@ -373,15 +374,23 @@ const MAP_BANDS = { band: lengthBand, bands: LENGTH_BANDS, unknown: UNKNOWN_BAND
 
 function renderSiteMap(t, rows) {
   if (!t.siteMap) return;
-  const shown = new Set(rows);
-  const { placed, listed } = t.siteMap.show(t.rows, shown, "Driveway Length", { ...MAP_BANDS, label: "Driveway (ft)" });
-  const noDriveway = rows.filter((r) => r.lat != null && !(r["Driveway Length"] > 0)).length;
-  const unplaced = rows.filter((r) => r.lat == null || r.lon == null).map((r) => r.site).sort(naturalCompare);
+  const listed = new Set(rows);
+  const valid = new Set(visibleRows(t, { ignoreFit: true }));  // passes everything but the rig length
+  const kind = (r) => (listed.has(r) ? "on" : valid.has(r) ? "short" : "off");
+  const items = [...t.rows.map((r) => ({ r, kind: kind(r) })), ...t.unbookable.map((r) => ({ r, kind: "unbookable" }))];
+  t.siteMap.show(items, "Driveway Length", { ...MAP_BANDS, label: "Driveway (ft)", rig: state.minLength });
+  const onMap = (r) => r.lat != null && r.lon != null;
+  const count = (k) => items.filter((x) => x.kind === k && onMap(x.r)).length;
+  const noDriveway = rows.filter((r) => onMap(r) && !(r["Driveway Length"] > 0)).length;
+  const unplaced = rows.filter((r) => !onMap(r)).map((r) => r.site).sort(naturalCompare);
+  const others = [
+    count("short") ? `${count("short")} white: valid but shorter than ${state.minLength} ft` : "",
+    count("off") ? `${count("off")} grey dashed: filtered out` : "",
+    count("unbookable") ? `${count("unbookable")} grey dashed: not bookable (staff / host)` : "",
+  ].filter(Boolean);
   t.el.querySelector(".site-map-note").textContent = [
-    `All ${placed} mapped sites are shown; the ${listed} listed below are coloured by driveway length`
-      + (placed > listed ? ", the others are outlined." : "."),
-    noDriveway === listed && listed ? "This campground lists no driveway lengths, so they're grey."
-      : noDriveway ? `${noDriveway} listed site(s) have no driveway length (grey).` : "",
+    `${count("on")} listed site(s) coloured by driveway length${others.length ? `; ${others.join("; ")}` : ""}.`,
+    noDriveway ? `${noDriveway} listed site(s) have no driveway length (blue).` : "",
     unplaced.length ? `Not on the map (no position in recreation.gov's data): ${unplaced.join(", ")}.` : "",
     "Click a coloured badge to find its row.",
   ].filter(Boolean).join(" ");
@@ -403,8 +412,9 @@ function setSort(t, key) {
   renderTableRows(t);
 }
 
-function visibleRows(t) {
-  const onlyFit = $("#only-fit").checked && state.minLength > 0;
+/** The rows the table lists; ignoreFit: as if "Only sites that fit" were off (the map's "too short" sites). */
+function visibleRows(t, { ignoreFit = false } = {}) {
+  const onlyFit = !ignoreFit && $("#only-fit").checked && state.minLength > 0;
   let rows = onlyFit ? t.rows.filter((r) => (r.fit ?? 0) >= state.minLength) : t.rows;
   if (state.rvOnly) rows = rows.filter((r) => r.rv !== "No");  // unknown stays visible
   rows = filterRows(rows, t.filters);
