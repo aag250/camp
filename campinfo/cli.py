@@ -1,5 +1,6 @@
 """Command line entry point.  Run:  python3 -m campinfo --help"""
 import argparse
+import collections
 import contextlib
 import os
 import re
@@ -71,6 +72,14 @@ def _parser():
     t.add_argument("--count-sites", action="store_true",
                    help="ReserveCalifornia: count each campground's bookable sites (one request per campground, "
                         "about 514) so --min-sites can judge state parks too")
+
+    w = sub.add_parser("export-web", help="write the web app's static JSON (the data branch's contents)")
+    w.add_argument("--out", required=True, help="output directory (usually a checkout of the data branch)")
+    w.add_argument("--providers", type=_provider_list, help=f"only refresh these (default: {ALL_PROVIDERS})")
+    w.add_argument("--zip", help="recreation.gov: use an already-downloaded RIDBFullExport_V1_CSV.zip")
+    w.add_argument("--local", action="store_true", help="use the mock server's fixture data")
+    w.add_argument("--delay", type=float, default=2.0, help="seconds between requests (min 1)")
+    w.add_argument("--ignore-cooldown", action="store_true", help="skip the back-to-back run cooldown")
 
     c = sub.add_parser("campgrounds", help="write a filtered / distance-sorted campground list from the saved "
                                            "catalog (no downloads)")
@@ -197,6 +206,53 @@ def cmd_templates(args, log):
     return 0
 
 
+def cmd_export_web(args, log):
+    import tempfile
+
+    from . import webexport
+    from .availability import Cooldown
+    from .geo import ZIP_FILE
+    from .providers import recgov
+
+    providers = args.providers or list(registry())
+    touches_network = "ca" in providers or ("us" in providers and not args.zip)
+    if touches_network and not args.local and not args.ignore_cooldown:
+        Cooldown(COOLDOWN_FILE).check_and_record()
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    client = Client(delay=0.0 if args.local else max(args.delay, MIN_REMOTE_DELAY), log=log)
+    with _base_url(args.local) as base, tempfile.TemporaryDirectory() as tmp:
+        for prefix in providers:
+            if prefix == "us":
+                zip_path = args.zip
+                if not zip_path:
+                    zip_path = Path(tmp) / "export.zip"
+                    url = (base or recgov.RIDB_BASE) + recgov.EXPORT_PATH
+                    log(f"downloading {url} (about 250 MB unless --local)...")
+                    client.download(url, zip_path)
+                data = recgov.catalog_from_export(zip_path)
+                sites = recgov.sites_from_export(zip_path, webexport.SITE_ATTRIBUTES)
+                counts = webexport.export_provider(out, "us", recgov.RecGov.label, data.campgrounds, sites,
+                                                   recgov.fit_length, "RIDB bulk export")
+            else:
+                rc = _make_provider("ca", client, base, args)
+                sites = rc.all_sites(log)
+                campgrounds = rc.catalog(log).campgrounds
+                for c in campgrounds:  # counts and lengths from the same pass, no second round of requests
+                    bookable = [s for s in sites.get(c["id"], []) if s.bookable]
+                    c["sites"] = len(bookable)
+                    hist = collections.Counter(int(v) for s in bookable
+                                               if (v := s.get("Max Vehicle Length")).isdigit() and int(v) > 0)
+                    c["lengths"] = dict(hist)
+                fit = lambda s: int(v) if (v := s.get("Max Vehicle Length")).isdigit() else 0  # noqa: E731
+                counts = webexport.export_provider(out, "ca", rc.label, campgrounds, sites, fit,
+                                                   "ReserveCalifornia site lists (no per-site details)")
+            log(f"{prefix}: {counts['campgrounds']} campgrounds, {counts['sites']} sites, {counts['files']} files")
+    log(f"zips: {webexport.export_zips(out, ZIP_FILE)} files")
+    log(f"wrote {out} ({client.request_count} requests{'; local mock' if args.local else ''})")
+    return 0
+
+
 def _list_name(args):
     parts = ["campgrounds"]
     if args.near:
@@ -262,7 +318,9 @@ def main(argv=None, log=None):
     log = log or (lambda msg: print(msg, file=sys.stderr))
     args = _parser().parse_args(argv)
     try:
-        return {"fetch": cmd_fetch, "templates": cmd_templates, "campgrounds": cmd_campgrounds}[args.command](args, log)
+        commands = {"fetch": cmd_fetch, "templates": cmd_templates, "campgrounds": cmd_campgrounds,
+                    "export-web": cmd_export_web}
+        return commands[args.command](args, log)
     except (ProviderError, ValueError, FileNotFoundError, CooldownError) as e:
         log(f"error: {e}")
         return 2

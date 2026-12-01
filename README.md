@@ -174,6 +174,42 @@ Other notes:
   your results.
 - ReserveCalifornia coordinates are per park, so every campground in a park gets the same distance.
 
+## Web app
+
+A static site in `web/` (plain HTML/CSS/JS modules, no build step) for Vercel: pick criteria (rig length,
+minimum sites, ZIP + radius, states, booking sites, sort), tick campgrounds from the resulting list, and see
+their sites with booking links and a CSV download.
+
+**The page never contacts the booking sites.** It only reads its own `/data/` files, enforced by a
+`connect-src 'self'` Content-Security-Policy (`web/vercel.json`). Distances are straight-line only.
+
+The data lives on the **`data` branch**, which holds a single commit (force-pushed, no history). You refresh it
+locally; it is the only thing that queries the booking sites for the web app:
+
+```sh
+python3 tools/publish_data.py                                  # both providers: ~250 MB download + ~520 requests
+python3 tools/publish_data.py --providers us --zip export.zip  # recreation.gov from a downloaded export, 0 requests
+python3 tools/publish_data.py --providers ca                   # state parks only (~17 min at 2 s/request)
+python3 tools/publish_data.py --local --no-push                # dry run against the mock
+```
+
+Under the hood that runs `python3 -m campinfo export-web --out <checkout of data>`:
+
+| file | contents |
+|---|---|
+| `meta.json` | per provider: when generated, counts, source |
+| `<provider>/catalog.json` | every campground: id, name, state, lat/lon, bookable sites, fit-length histogram |
+| `<provider>/sites/<STATE>.json` | every bookable site's standardized attributes and booking link (`XX` = no state) |
+| `zips/<NN>.json` | ZIP centroids by first two digits |
+
+recreation.gov sites come straight from the bulk export (all ~122k bookable sites, about 25 MB raw, ~1.5 MB
+gzipped across 52 state files). ReserveCalifornia sites come from one site-list request per campground, so they
+carry max vehicle length but not driveway grade, surface or hookups (those need a request per site; use `fetch`).
+GitHub-hosted runners can reach recreation.gov but get **403 from ReserveCalifornia** (checked Dec 2026), which
+is why refreshes run locally.
+
+Preview locally: `python3 -m campinfo export-web --local --out /tmp/webdata && python3 tools/serve_web.py /tmp/webdata`.
+
 ## Adding a provider
 
 Everything outside `campinfo/providers/` is provider-neutral. A provider is a `Provider` subclass
@@ -193,7 +229,8 @@ Then add its prefix to `model.PROVIDER_PREFIXES` and a subclass of `ProviderCont
 python3 -m unittest discover -s tests -t .
 ```
 
-All tests run against the local mock. `tests/__init__.py` blocks any non-localhost connection, so a test
+All tests run against the local mock. CI (`.github/workflows/ci.yml`) also runs the web app's logic tests
+under Node (`node --test web/test/`), including a parity check against the CLI's own filtering on the same data. `tests/__init__.py` blocks any non-localhost connection, so a test
 can't accidentally hit the real servers. To try the mock interactively: `python3 -m campinfo.mock_server 8765`.
 
 ### Observed API behaviour (Nov 2026), mirrored by the mock

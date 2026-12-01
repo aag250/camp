@@ -1,0 +1,234 @@
+// UI. Reads only this site's own /data/ files (the data branch); never contacts the booking sites.
+import {
+  arrange, decodeCatalog, decodeSites, naturalCompare, parseOrigin, select, toCsv,
+} from "./logic.js";
+
+const DATA = "/data";
+const SHOWN_COLUMNS = [
+  "site", "loop", "type", "fit", "Max Vehicle Length", "Driveway Length", "Site Length", "Driveway Entry",
+  "Driveway Surface", "Driveway Grade", "Site Height/Overhead Clearance", "Max Num of Vehicles",
+  "Electricity Hookup", "Water Hookup", "Sewer Hookup",
+];
+const LABELS = { site: "Site", loop: "Loop", type: "Type", fit: "Fits (ft)" };
+
+const state = {
+  meta: null,
+  catalog: [],          // all providers, decoded
+  shown: [],            // after filters + arrange
+  selected: new Set(),  // refs
+  minLength: 0,
+  siteFiles: new Map(), // "us/CA" -> Promise<json>
+  zipFiles: new Map(),
+  siteRows: [],         // last rendered detail rows (for CSV)
+};
+
+const $ = (sel) => document.querySelector(sel);
+const el = (tag, attrs = {}, ...children) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat()) e.append(c instanceof Node ? c : document.createTextNode(c ?? ""));
+  return e;
+};
+
+async function getJson(path) {
+  const r = await fetch(`${DATA}/${path}`);
+  if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+  return r.json();
+}
+
+function cached(map, key, load) {
+  if (!map.has(key)) map.set(key, load().catch((e) => { map.delete(key); throw e; }));
+  return map.get(key);
+}
+
+async function init() {
+  try {
+    state.meta = await getJson("meta.json");
+    const providers = Object.keys(state.meta.providers);
+    const catalogs = await Promise.all(providers.map((p) => getJson(`${p}/catalog.json`)));
+    state.catalog = providers.flatMap((p, i) => decodeCatalog(p, catalogs[i]));
+    $("#asof").textContent = providers.map((p) => {
+      const m = state.meta.providers[p];
+      return `${m.label}: ${m.campgrounds.toLocaleString()} campgrounds, data from ${new Date(m.generated).toLocaleDateString()}`;
+    }).join(" · ");
+    for (const p of ["us", "ca"]) {
+      const box = document.querySelector(`input[name=providers][value=${p}]`);
+      if (box && !providers.includes(p)) { box.checked = false; box.disabled = true; }
+    }
+    restoreFromUrl();
+  } catch (e) {
+    $("#asof").textContent = `Could not load data (${e.message}).`;
+  }
+}
+
+function readCriteria(form) {
+  const f = new FormData(form);
+  const num = (k) => (f.get(k) === "" || f.get(k) == null ? null : Number(f.get(k)));
+  return {
+    minLength: num("minLength") || 0,
+    minSites: num("minSites") || 0,
+    near: String(f.get("near") || "").trim(),
+    maxMiles: num("maxMiles"),
+    states: String(f.get("states") || "").split(/[\s,]+/).map((s) => s.trim().toUpperCase()).filter(Boolean),
+    providers: f.getAll("providers"),
+    sort: f.get("sort") || "state",
+  };
+}
+
+async function resolveOrigin(near) {
+  if (!near) return null;
+  const o = parseOrigin(near);
+  if (o.kind === "point") return o.point;
+  const chunk = await cached(state.zipFiles, o.zip.slice(0, 2), () => getJson(`zips/${o.zip.slice(0, 2)}.json`));
+  if (!chunk[o.zip]) throw new Error(`ZIP ${o.zip} not found (PO-box ZIPs have no location); try "lat,lon"`);
+  return chunk[o.zip];
+}
+
+async function onSubmit(ev) {
+  ev.preventDefault();
+  const form = ev.currentTarget;
+  const c = readCriteria(form);
+  $("#criteria-error").textContent = "";
+  let origin = null;
+  try {
+    if (c.maxMiles != null && !c.near) throw new Error("“Within” needs a ZIP or lat,lon");
+    if (c.sort === "distance" && !c.near) throw new Error("Sorting by distance needs a ZIP or lat,lon");
+    origin = await resolveOrigin(c.near);
+  } catch (e) {
+    $("#criteria-error").textContent = e.message;
+    return;
+  }
+  history.replaceState(null, "", `?${new URLSearchParams(new FormData(form)).toString()}`);
+  state.minLength = c.minLength;
+  const picked = select(state.catalog, c);
+  state.shown = arrange(picked, { origin, maxMiles: c.maxMiles, sort: c.sort, minLength: c.minLength });
+  state.selected = new Set([...state.selected].filter((r) => state.shown.some((x) => x.ref === r)));
+  renderList(c, origin);
+}
+
+function fmtMiles(m) { return m == null ? "" : `${Math.round(m)} mi`; }
+
+function renderList(c, origin) {
+  const body = $("#list tbody");
+  body.replaceChildren();
+  const frag = document.createDocumentFragment();
+  for (const cg of state.shown) {
+    const box = el("input", {
+      type: "checkbox", "aria-label": `Select ${cg.name}`, checked: state.selected.has(cg.ref),
+      onchange: (e) => { e.target.checked ? state.selected.add(cg.ref) : state.selected.delete(cg.ref); updateSelection(); },
+    });
+    frag.append(el("tr", {},
+      el("td", {}, box),
+      el("td", {}, cg.name),
+      el("td", {}, cg.state || "?"),
+      el("td", { class: "n" }, fmtMiles(cg.miles)),
+      el("td", { class: "n" }, cg.sites ?? "?"),
+      el("td", { class: "n" }, c.minLength ? (cg.fit ?? "?") : ""),
+      el("td", { class: "n" }, cg.max ? `${cg.max} ft` : ""),
+      el("td", {}, cg.provider === "us" ? "recreation.gov" : "ReserveCalifornia"),
+    ));
+  }
+  body.append(frag);
+  const unknown = state.shown.filter((x) => x.sites == null).length;
+  $("#list-count").textContent = `${state.shown.length.toLocaleString()} campgrounds`;
+  $("#list-note").textContent = [
+    origin ? "Distances are straight-line; roads are often much longer in the mountains." : "",
+    unknown ? `${unknown} have no site count yet and are kept unfiltered.` : "",
+  ].filter(Boolean).join(" ");
+  $("#step-list").hidden = false;
+  $("#step-sites").hidden = true;
+  updateSelection();
+  $("#step-list").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function updateSelection() {
+  const n = state.selected.size;
+  $("#view-sites").disabled = n === 0;
+  $("#view-sites").textContent = n ? `View sites of ${n} selected` : "View sites of selected";
+  $("#select-all").checked = n > 0 && n === state.shown.length;
+}
+
+async function viewSites() {
+  const picks = state.shown.filter((c) => state.selected.has(c.ref));
+  const box = $("#sites");
+  box.replaceChildren(el("p", {}, "Loading sites…"));
+  $("#step-sites").hidden = false;
+  try {
+    const files = new Map();
+    for (const c of picks) {
+      const key = `${c.provider}/${c.state || "XX"}`;
+      if (!files.has(key)) {
+        files.set(key, cached(state.siteFiles, key, () => getJson(`${c.provider}/sites/${c.state || "XX"}.json`)
+          .catch((e) => (String(e.message).includes("404") ? { columns: [], campgrounds: {} } : Promise.reject(e)))));
+      }
+    }
+    const loaded = new Map(await Promise.all([...files].map(async ([k, p]) => [k, await p])));
+    renderSites(picks, loaded);
+  } catch (e) {
+    box.replaceChildren(el("p", { class: "error" }, `Could not load sites (${e.message}).`));
+  }
+  $("#step-sites").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderSites(picks, loaded) {
+  const onlyFit = $("#only-fit").checked && state.minLength > 0;
+  const box = $("#sites");
+  box.replaceChildren();
+  state.siteRows = [];
+  for (const c of picks) {
+    const json = loaded.get(`${c.provider}/${c.state || "XX"}`);
+    let rows = decodeSites(json, c.id).sort((a, b) => naturalCompare(a.loop, b.loop) || naturalCompare(a.site, b.site));
+    const total = rows.length;
+    if (onlyFit) rows = rows.filter((r) => (r.fit ?? 0) >= state.minLength);
+    const cols = SHOWN_COLUMNS.filter((k) => rows.some((r) => r[k] != null && r[k] !== ""));
+    const head = el("h3", {}, c.name, el("span", { class: "muted" },
+      ` · ${c.state || "?"} · ${onlyFit ? `${rows.length} of ${total} sites fit ${state.minLength} ft` : `${total} sites`}`));
+    if (!rows.length) {
+      box.append(el("article", {}, head, el("p", { class: "muted" }, total ? "No sites fit." : "No site details in this data.")));
+      continue;
+    }
+    const table = el("table", {},
+      el("thead", {}, el("tr", {}, cols.map((k) => el("th", {}, LABELS[k] || k)), el("th", {}, ""))),
+      el("tbody", {}, rows.map((r) => el("tr", {},
+        cols.map((k) => el("td", { class: typeof r[k] === "number" ? "n" : "" }, r[k] ?? "")),
+        el("td", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Book ↗")))))));
+    box.append(el("article", {}, head, el("div", { class: "scroll" }, table)));
+    for (const r of rows) state.siteRows.push({ campground: c.name, ref: c.ref, state: c.state, ...r });
+  }
+}
+
+function downloadCsv() {
+  const cols = ["ref", "campground", "state", ...SHOWN_COLUMNS, "campsite_id", "url"];
+  const csv = toCsv(cols, state.siteRows.map((r) => cols.map((k) => r[k])));
+  const a = el("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "campsites.csv" });
+  document.body.append(a);
+  a.click();
+  a.remove();
+}
+
+function restoreFromUrl() {
+  const params = new URLSearchParams(location.search);
+  if (![...params.keys()].length) return;
+  const form = $("#criteria");
+  for (const box of form.querySelectorAll("input[name=providers]")) box.checked = params.getAll("providers").includes(box.value);
+  for (const [k, v] of params) {
+    const field = form.elements.namedItem(k);
+    if (field && k !== "providers" && "value" in field) field.value = v;
+  }
+  form.requestSubmit();
+}
+
+$("#criteria").addEventListener("submit", onSubmit);
+$("#select-all").addEventListener("change", (e) => {
+  for (const c of state.shown) e.target.checked ? state.selected.add(c.ref) : state.selected.delete(c.ref);
+  for (const box of document.querySelectorAll("#list tbody input")) box.checked = e.target.checked;
+  updateSelection();
+});
+$("#view-sites").addEventListener("click", viewSites);
+$("#only-fit").addEventListener("change", viewSites);
+$("#download-csv").addEventListener("click", downloadCsv);
+init();

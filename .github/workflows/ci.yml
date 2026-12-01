@@ -42,3 +42,27 @@ jobs:
               tail = log[-3000:].replace("%", "%25").replace("\n", "%0A")
               print(f"::error title=test run failed::{tail}")
           PY
+
+  web:
+    # Browser logic (filtering, distance, CSV) under Node's built-in test runner, plus parity with the
+    # Python CLI on a freshly exported mock dataset. No network: export-web runs against the local mock.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Export mock data and expected results
+        run: |
+          python -m campinfo export-web --local --out "$RUNNER_TEMP/data" > /dev/null
+          python tools/web_golden.py "$RUNNER_TEMP/data" > "$RUNNER_TEMP/golden.json"
+      - name: JS tests
+        env:
+          DATA_DIR: ${{ runner.temp }}/data
+          GOLDEN: ${{ runner.temp }}/golden.json
+        run: |
+          node --check web/js/app.js
+          node --test web/test/

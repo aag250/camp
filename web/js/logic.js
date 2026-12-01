@@ -1,0 +1,125 @@
+// Pure functions: no DOM, no fetch. Mirrors campinfo/templates.py (select, fitting) and campinfo/geo.py.
+// Tested by web/test/logic.test.mjs, including parity with the Python CLI on the same data.
+
+export const EARTH_RADIUS_MILES = 3958.8;
+
+/** Decode a provider's catalog.json into objects. */
+export function decodeCatalog(provider, json) {
+  const ix = Object.fromEntries(json.columns.map((c, i) => [c, i]));
+  return json.rows.map((r) => {
+    const lengths = r[ix.lengths];
+    return {
+      provider,
+      id: String(r[ix.id]),
+      ref: `${provider}:${r[ix.id]}`,
+      name: r[ix.name],
+      state: r[ix.state] || "",
+      lat: r[ix.lat] ?? null,
+      lon: r[ix.lon] ?? null,
+      sites: r[ix.sites] ?? null,
+      // null = never measured; otherwise [[feet, count], ...] longest first
+      lengths: lengths == null ? null : lengths.map(([ft, n]) => [Number(ft), Number(n)]),
+    };
+  });
+}
+
+/** Bookable sites that fit `minLength` feet; null if the campground was never measured. */
+export function fitting(cg, minLength) {
+  if (cg.lengths == null) return null;
+  return cg.lengths.reduce((sum, [ft, n]) => (ft >= minLength ? sum + n : sum), 0);
+}
+
+export function maxLength(cg) {
+  return cg.lengths && cg.lengths.length ? Math.max(...cg.lengths.map(([ft]) => ft)) : null;
+}
+
+/**
+ * Same rules as `campinfo campgrounds`: min sites counts all bookable sites, min length needs at least one
+ * site that fits, and unknown counts / lengths (null) are kept rather than guessed.
+ */
+export function select(catalog, { minSites = 0, minLength = 0, providers = null, states = null } = {}) {
+  return catalog.filter((c) => {
+    if (providers && providers.length && !providers.includes(c.provider)) return false;
+    if (states && states.length && !states.includes(c.state)) return false;
+    if (minSites && c.sites != null && c.sites < minSites) return false;
+    if (minLength) {
+      const fit = fitting(c, minLength);
+      if (fit != null && fit < 1) return false;
+    }
+    return true;
+  });
+}
+
+export function miles([lat1, lon1], [lat2, lon2]) {
+  const rad = (d) => (d * Math.PI) / 180;
+  const h = Math.sin(rad(lat2 - lat1) / 2) ** 2
+    + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(rad(lon2 - lon1) / 2) ** 2;
+  return 2 * EARTH_RADIUS_MILES * Math.asin(Math.sqrt(h));
+}
+
+/** "93720", "93720-1234" or "lat,lon" -> {kind, zip} | {kind, point}; throws on anything else. */
+export function parseOrigin(text) {
+  const t = String(text).trim();
+  let m = t.match(/^(\d{5})(?:-\d{4})?$/);
+  if (m) return { kind: "zip", zip: m[1] };
+  m = t.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+  if (m) {
+    const lat = Number(m[1]);
+    const lon = Number(m[2]);
+    if (lat < -90 || lat > 90 || lon < -180 || lon > 180) throw new Error(`coordinates out of range: ${t}`);
+    return { kind: "point", point: [lat, lon] };
+  }
+  throw new Error(`enter a 5-digit ZIP or "lat,lon", got "${t}"`);
+}
+
+/**
+ * Add .miles to each campground (null without coordinates), drop those beyond maxMiles, and sort.
+ * sort: "distance" | "name" | "state" | "fit" | "sites"
+ */
+export function arrange(list, { origin = null, maxMiles = null, sort = "state", minLength = 0 } = {}) {
+  let out = list.map((c) => ({
+    ...c,
+    miles: origin && c.lat != null ? miles(origin, [c.lat, c.lon]) : null,
+    fit: minLength ? fitting(c, minLength) : null,
+    max: maxLength(c),
+  }));
+  if (origin && maxMiles != null) out = out.filter((c) => c.miles != null && c.miles <= maxMiles);
+  const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+    || a.provider.localeCompare(b.provider) || Number(a.id) - Number(b.id);
+  const byState = (a, b) => (a.state || "~").localeCompare(b.state || "~") || byName(a, b);
+  const nullsLast = (key, desc) => (a, b) => {
+    const x = a[key];
+    const y = b[key];
+    if (x == null && y == null) return byName(a, b);
+    if (x == null) return 1;
+    if (y == null) return -1;
+    return (desc ? y - x : x - y) || byName(a, b);
+  };
+  const sorters = {
+    distance: nullsLast("miles", false),
+    name: byName,
+    state: byState,
+    fit: nullsLast("fit", true),
+    sites: nullsLast("sites", true),
+  };
+  return out.sort(sorters[sort] || byState);
+}
+
+/** Decode one sites/<STATE>.json table for a campground into objects keyed by column name. */
+export function decodeSites(json, id) {
+  const rows = json.campgrounds[id] || [];
+  return rows.map((r) => Object.fromEntries(json.columns.map((c, i) => [c, r[i]])));
+}
+
+export function naturalCompare(a, b) {
+  return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
+}
+
+/** RFC 4180 CSV. */
+export function toCsv(columns, rows) {
+  const cell = (v) => {
+    const s = v == null ? "" : String(v);
+    return /[",\n\r]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+  };
+  return [columns, ...rows].map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n";
+}

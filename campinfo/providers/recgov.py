@@ -213,6 +213,43 @@ def catalog_from_export(zip_path):
     return CatalogData(campgrounds, attrs, equip)
 
 
+def sites_from_export(zip_path, attributes):
+    """Every bookable site of every campground, straight from the bulk export (no API requests).
+    -> {facility_id: [Campsite]} with the requested attributes, standardized, plus permitted equipment."""
+    wanted = {norm(a) for a in attributes}
+    with zipfile.ZipFile(zip_path) as z:
+        names = {r["FacilityID"]: r["FacilityName"].strip() for r in _rows(z, "Facilities")
+                 if r["FacilityTypeDescription"] == "Campground"}
+        sites = {}
+        for r in _rows(z, "Campsites"):
+            if r["FacilityID"] in names and r["CampsiteType"].upper() != "MANAGEMENT":
+                sites[r["CampsiteID"]] = _site(r["FacilityID"], names[r["FacilityID"]], r["CampsiteID"],
+                                               r["CampsiteName"], r["Loop"], r["CampsiteType"], [], [], raw=True)
+        for r in _rows(z, "CampsiteAttributes"):
+            s = sites.get(r["EntityID"])
+            key = norm(r["AttributeName"])
+            if s is not None and key in wanted:
+                s.attributes[key] = normalize.value(key, r["AttributeValue"])
+        for r in _rows(z, "PermittedEquipment"):
+            s = sites.get(r["CampsiteID"])
+            if s is not None:
+                s.equipment[norm(r["EquipmentName"])] = fmt_number(r["MaxLength"])
+    by_facility = collections.defaultdict(list)
+    for s in sites.values():
+        by_facility[s.campground_id].append(s)
+    return dict(by_facility)
+
+
+def fit_length(site):
+    """Permissive fit length of one Campsite (same rule as the catalog's length histograms); 0 if unknown."""
+    fit = {}
+    for a in FIT_ATTRIBUTES:
+        _fit(fit, "s", site.get(a))
+    for e in FIT_EQUIPMENT:
+        _fit(fit, "s", site.get(f"Equipment: {e}"))
+    return fit.get("s", 0)
+
+
 class _Mock:
     def __init__(self, fixtures, state):
         self.fixtures = fixtures

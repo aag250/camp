@@ -1,0 +1,91 @@
+// Run: node --test web/test   (CI sets DATA_DIR and GOLDEN for the parity tests; see .github/workflows/ci.yml)
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+
+import {
+  arrange, decodeCatalog, decodeSites, fitting, maxLength, miles, naturalCompare, parseOrigin, select, toCsv,
+} from "../js/logic.js";
+
+const cg = (id, sites, lengths, extra = {}) => ({
+  provider: "us", id: String(id), ref: `us:${id}`, name: `CG${id}`, state: "CA", lat: 37, lon: -119,
+  sites, lengths, ...extra,
+});
+
+test("fitting counts sites at or above the length; null when unmeasured", () => {
+  const c = cg(1, 10, [[45, 3], [30, 5], [20, 2]]);
+  assert.equal(fitting(c, 30), 8);
+  assert.equal(fitting(c, 46), 0);
+  assert.equal(fitting(cg(2, null, null), 30), null);
+  assert.equal(maxLength(c), 45);
+  assert.equal(maxLength(cg(3, 0, [])), null);
+});
+
+test("select: min sites counts all sites, min length needs one that fits, unknowns kept", () => {
+  const list = [
+    cg(1, 100, [[45, 1], [20, 99]]),           // many sites, one long one
+    cg(2, 1, [[45, 1]]),                       // single long site
+    cg(3, 10, [[25, 10]]),                     // all short
+    cg(4, null, null, { provider: "ca", ref: "ca:4" }),
+  ];
+  const refs = (c) => select(list, c).map((x) => x.ref);
+  assert.deepEqual(refs({ minSites: 2, minLength: 40 }), ["us:1", "ca:4"]);
+  assert.deepEqual(refs({ minLength: 40 }), ["us:1", "us:2", "ca:4"]);
+  assert.deepEqual(refs({ providers: ["ca"] }), ["ca:4"]);
+  assert.deepEqual(refs({ states: ["NY"] }), []);
+});
+
+test("parseOrigin", () => {
+  assert.deepEqual(parseOrigin("93720"), { kind: "zip", zip: "93720" });
+  assert.deepEqual(parseOrigin("93720-1234"), { kind: "zip", zip: "93720" });
+  assert.deepEqual(parseOrigin(" 40.5, -121.5 "), { kind: "point", point: [40.5, -121.5] });
+  for (const bad of ["9372", "Fresno", "91,0", "40,-200"]) assert.throws(() => parseOrigin(bad), bad);
+});
+
+test("miles: LAX to JFK is about 2,475", () => {
+  assert.ok(Math.abs(miles([33.9425, -118.4081], [40.6398, -73.7789]) - 2475) < 10);
+});
+
+test("arrange: distance filter and sorts (nulls last)", () => {
+  const list = [cg(1, 5, [[30, 5]], { lat: 37.5, name: "B" }), cg(2, 50, [[40, 1]], { lat: 37.1, name: "A" }),
+    cg(3, 9, null, { lat: null, lon: null, name: "C" })];
+  const o = [37, -119];
+  assert.deepEqual(arrange(list, { origin: o, sort: "distance" }).map((x) => x.id), ["2", "1", "3"]);
+  assert.deepEqual(arrange(list, { origin: o, maxMiles: 20 }).map((x) => x.id), ["2"]);
+  assert.deepEqual(arrange(list, { sort: "sites" }).map((x) => x.id), ["2", "3", "1"]);
+  assert.deepEqual(arrange(list, { sort: "fit", minLength: 30 }).map((x) => x.id), ["1", "2", "3"]);
+  assert.deepEqual(arrange(list, { sort: "name" }).map((x) => x.name), ["A", "B", "C"]);
+});
+
+test("decodeSites and helpers", () => {
+  const json = { columns: ["site", "fit"], campgrounds: { 7: [["A1", 40], ["A10", null]] } };
+  assert.deepEqual(decodeSites(json, "7"), [{ site: "A1", fit: 40 }, { site: "A10", fit: null }]);
+  assert.deepEqual(decodeSites(json, "8"), []);
+  assert.deepEqual(["A10", "A2", "a1"].sort(naturalCompare), ["a1", "A2", "A10"]);
+  assert.equal(toCsv(["a", "b"], [["x,y", 'q"'], [null, 3]]), 'a,b\r\n"x,y","q"""\r\n,3\r\n');
+});
+
+const DATA_DIR = process.env.DATA_DIR;
+const GOLDEN = process.env.GOLDEN;
+
+test("parity with the Python CLI on exported data", { skip: !(DATA_DIR && GOLDEN) && "needs DATA_DIR and GOLDEN" }, () => {
+  const read = (p) => JSON.parse(readFileSync(join(DATA_DIR, p), "utf8"));
+  const golden = JSON.parse(readFileSync(GOLDEN, "utf8"));
+  const meta = read("meta.json");
+  const catalog = Object.keys(meta.providers).flatMap((p) => decodeCatalog(p, read(`${p}/catalog.json`)));
+  for (const { criteria, refs } of golden.cases) {
+    assert.deepEqual(select(catalog, criteria).map((c) => c.ref).sort(), refs, JSON.stringify(criteria));
+  }
+  const zip = read(`zips/${golden.zip.slice(0, 2)}.json`)[golden.zip];
+  assert.deepEqual(zip, golden.origin, "ZIP centroid");
+  for (const [ref, d] of Object.entries(golden.distances)) {
+    const c = catalog.find((x) => x.ref === ref);
+    assert.ok(Math.abs(miles(zip, [c.lat, c.lon]) - d) < 1e-6, ref);
+  }
+  // every catalog row with sites has a site table in its state's file
+  for (const c of catalog.filter((x) => x.sites > 0).slice(0, 50)) {
+    const file = read(`${c.provider}/sites/${c.state || "XX"}.json`);
+    assert.ok(decodeSites(file, c.id).length > 0, c.ref);
+  }
+});

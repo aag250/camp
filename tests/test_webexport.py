@@ -1,0 +1,86 @@
+"""export-web: the static data the web app reads (the data branch's contents)."""
+import json
+from unittest import mock
+
+from campinfo import cli, webexport
+from campinfo.mock_server import FIXTURES
+
+from .helpers import TmpDirTest, run_cli
+
+EXPORT_ZIP = FIXTURES / "recgov" / "ridb_export.zip"
+
+
+class TestExportWeb(TmpDirTest):
+    def export(self, *extra):
+        code, logs = run_cli("export-web", "--local", "--out", self.tmp, *extra)
+        self.assertEqual(code, 0, logs)
+        return logs
+
+    def read(self, path):
+        return json.loads((self.tmp / path).read_text())
+
+    def test_layout(self):
+        self.export()
+        meta = self.read("meta.json")
+        self.assertEqual(meta["schema"], webexport.SCHEMA)
+        self.assertEqual(set(meta["providers"]), {"us", "ca"})
+        self.assertEqual(meta["providers"]["us"]["sites"], 23 + 102 + 170)
+        for p in ("us", "ca"):
+            cat = self.read(f"{p}/catalog.json")
+            self.assertEqual(cat["columns"], webexport.CATALOG_COLUMNS)
+            self.assertTrue((self.tmp / p / "sites" / "CA.json").exists())
+        self.assertEqual(len(self.read("ca/catalog.json")["rows"]), 514)
+        self.assertEqual(self.read("zips/93.json")["93720"], [36.86221, -119.76079])
+
+    def test_site_rows(self):
+        self.export()
+        us = self.read("us/sites/CA.json")
+        self.assertEqual(us["columns"], webexport.SITE_COLUMNS)
+        rows = {r[0]: dict(zip(us["columns"], r)) for r in us["campgrounds"]["234039"]}
+        a03 = rows["A03"]
+        self.assertEqual((a03["Driveway Length"], a03["Max Vehicle Length"], a03["fit"]), (95, 40, 95))
+        self.assertEqual(a03["Driveway Entry"], "Pull-Through")
+        self.assertEqual(a03["url"], "https://www.recreation.gov/camping/campsites/7125")
+        self.assertEqual(len(rows), 170)                          # MANAGEMENT sites excluded
+        ca = self.read("ca/sites/CA.json")["campgrounds"]
+        self.assertEqual(len(ca["453"]), 24)                      # non-web-bookable units excluded
+        bidwell = dict(zip(webexport.SITE_COLUMNS, ca["797"][0]))
+        self.assertEqual((bidwell["Max Vehicle Length"], bidwell["fit"]), (40, 40))
+        self.assertIsNone(bidwell["Driveway Length"])
+
+    def test_catalog_counts_and_lengths(self):
+        self.export()
+        ca = {r[0]: r for r in self.read("ca/catalog.json")["rows"]}
+        ix = {c: i for i, c in enumerate(webexport.CATALOG_COLUMNS)}
+        self.assertEqual(ca["797"][ix["sites"]], 31)
+        self.assertEqual(ca["797"][ix["lengths"]], [[40, 31]])
+        self.assertEqual(ca["1119"][ix["name"]], "Millerton Lake SRA - Rocky Point and Mono Loops (sites 1-37)")
+        us = {r[0]: r for r in self.read("us/catalog.json")["rows"]}
+        self.assertEqual(us["232805"][ix["lengths"]], [[40, 7], [30, 10], [20, 4], [15, 2]])
+
+    def test_refreshing_one_provider_keeps_the_other(self):
+        self.export()
+        before = self.read("meta.json")["providers"]["us"]
+        (self.tmp / "us" / "marker").write_text("x")
+        self.export("--providers", "ca")
+        meta = self.read("meta.json")
+        self.assertEqual(meta["providers"]["us"], before)
+        self.assertTrue((self.tmp / "us" / "marker").exists())
+        self.export("--providers", "us")
+        self.assertFalse((self.tmp / "us" / "marker").exists())  # a provider's folder is replaced whole
+
+    def test_zip_only_us_run_skips_cooldown(self):
+        with mock.patch.object(cli, "COOLDOWN_FILE", self.tmp / "cd.json"):
+            for _ in range(3):  # no network involved: never refused
+                code, logs = run_cli("export-web", "--providers", "us", "--zip", EXPORT_ZIP, "--out", self.tmp / "o")
+                self.assertEqual(code, 0, logs)
+            self.assertFalse((self.tmp / "cd.json").exists())
+
+    def test_real_run_uses_cooldown(self):
+        with mock.patch.object(cli, "COOLDOWN_FILE", self.tmp / "cd.json"), \
+                mock.patch("campinfo.cli.Client", side_effect=RuntimeError("stop before any request")):
+            with self.assertRaises(RuntimeError):
+                run_cli("export-web", "--providers", "ca", "--out", self.tmp / "o")
+            code, logs = run_cli("export-web", "--providers", "ca", "--out", self.tmp / "o")
+        self.assertEqual(code, 2)
+        self.assertIn("cooldown", logs[-1])

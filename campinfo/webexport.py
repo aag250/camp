@@ -1,0 +1,99 @@
+"""Static JSON for the web app (served from the `data` branch). Provider-neutral.
+
+Layout of the output directory (= root of the data branch):
+  meta.json                          {"schema": 1, "providers": {"us": {...}, "ca": {...}}}
+  <provider>/catalog.json            {"columns": [...], "rows": [[...], ...]}      one row per campground
+  <provider>/sites/<STATE>.json      {"columns": [...], "campgrounds": {"<id>": [[...], ...]}}
+  zips/<first two digits>.json       {"93720": [lat, lon], ...}
+
+Refreshing one provider rewrites only its folder and its meta.json entry.
+"""
+import collections
+import csv
+import datetime
+import gzip
+import json
+import shutil
+from pathlib import Path
+
+
+SCHEMA = 1
+# Columns shown in the site table. Values are already standardized by the providers.
+SITE_ATTRIBUTES = [
+    "Max Vehicle Length", "Driveway Length", "Site Length", "Site Width", "Driveway Entry", "Driveway Surface",
+    "Driveway Grade", "Site Height/Overhead Clearance", "Max Num of Vehicles", "Electricity Hookup",
+    "Water Hookup", "Sewer Hookup", "Full Hookup", "Shade", "Site Access", "Pets Allowed",
+    "Equipment: Trailer", "Equipment: RV", "Equipment: Fifth Wheel",
+]
+CATALOG_COLUMNS = ["id", "name", "state", "lat", "lon", "sites", "lengths"]
+SITE_COLUMNS = ["site", "loop", "type", "fit"] + SITE_ATTRIBUTES + ["campsite_id", "url"]
+NO_STATE = "XX"
+
+
+def _write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+
+
+def _num(v):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return v
+    return int(f) if f.is_integer() else f
+
+
+def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, source):
+    """campgrounds: catalog rows (dicts as in templates.read_catalog); sites: {id: [Campsite]} (bookable only).
+    Replaces out_dir/<prefix>/ entirely and updates meta.json. Returns counts."""
+    out_dir = Path(out_dir)
+    pdir = out_dir / prefix
+    if pdir.exists():
+        shutil.rmtree(pdir)
+    states = {c["id"]: (c["state"] or NO_STATE) for c in campgrounds}
+    rows = []
+    for c in sorted(campgrounds, key=lambda c: int(c["id"])):
+        hist = c.get("lengths")
+        rows.append([c["id"], c["name"], c["state"], c["lat"], c["lon"], c["sites"],
+                     None if hist is None else sorted(([ft, n] for ft, n in hist.items()), reverse=True)])
+    _write(pdir / "catalog.json", {"columns": CATALOG_COLUMNS, "rows": rows})
+
+    by_state = collections.defaultdict(dict)
+    n_sites = 0
+    for cid, lst in sites.items():
+        lst = [s for s in lst if s.bookable]
+        if not lst:
+            continue
+        table = [[s.site, s.loop, s.type, fit_length(s) or None]
+                 + [_num(s.get(a)) if s.get(a) != "" else None for a in SITE_ATTRIBUTES]
+                 + [s.campsite_id, s.url] for s in lst]
+        by_state[states.get(cid, NO_STATE)][cid] = table
+        n_sites += len(table)
+    for state, cgs in by_state.items():
+        _write(pdir / "sites" / f"{state}.json", {"columns": SITE_COLUMNS, "campgrounds": cgs})
+
+    meta_path = out_dir / "meta.json"
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {"schema": SCHEMA, "providers": {}}
+    meta["schema"] = SCHEMA
+    meta["providers"][prefix] = {
+        "label": label, "source": source, "campgrounds": len(rows), "sites": n_sites,
+        "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "states": sorted(by_state),
+    }
+    _write(meta_path, meta)
+    return {"campgrounds": len(rows), "sites": n_sites, "files": len(by_state) + 1}
+
+
+def export_zips(out_dir, zip_file):
+    """Split the ZIP-code centroids into small files by first two digits."""
+    groups = collections.defaultdict(dict)
+    with gzip.open(zip_file, "rt", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            groups[r["zip"][:2]][r["zip"]] = [float(r["lat"]), float(r["lon"])]
+    zdir = Path(out_dir) / "zips"
+    if zdir.exists():
+        shutil.rmtree(zdir)
+    for prefix, entries in groups.items():
+        _write(zdir / f"{prefix}.json", entries)
+    return len(groups)
+

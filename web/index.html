@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campsite finder</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Campsite finder</h1>
+    <p class="sub">Campgrounds and sites from recreation.gov and California State Parks that fit your rig.</p>
+    <p class="asof" id="asof">Loading data…</p>
+  </header>
+
+  <main>
+    <section id="step-criteria" aria-labelledby="h-criteria">
+      <h2 id="h-criteria"><span class="num">1</span> What are you looking for?</h2>
+      <form id="criteria">
+        <div class="grid">
+          <label>Rig length (ft)
+            <input name="minLength" type="number" min="0" max="100" step="1" placeholder="e.g. 28">
+            <small>At least one site this long. Permissive: any of max vehicle, driveway, site or permitted-equipment length counts.</small>
+          </label>
+          <label>Minimum bookable sites
+            <input name="minSites" type="number" min="0" max="500" step="1" value="2">
+            <small>Total sites, long or not. 2 hides single-site and first-come-only listings.</small>
+          </label>
+          <label>Near (ZIP or lat,lon)
+            <input name="near" type="text" inputmode="numeric" placeholder="e.g. 93720" autocomplete="postal-code">
+            <small>Straight-line distance from the ZIP's center. No driving distances.</small>
+          </label>
+          <label>Within (miles)
+            <input name="maxMiles" type="number" min="1" max="3000" step="1" placeholder="e.g. 150">
+          </label>
+          <label>States
+            <input name="states" type="text" placeholder="e.g. CA, OR (blank = all)">
+          </label>
+          <fieldset>
+            <legend>Booking sites</legend>
+            <label class="inline"><input type="checkbox" name="providers" value="us" checked> recreation.gov</label>
+            <label class="inline"><input type="checkbox" name="providers" value="ca" checked> ReserveCalifornia</label>
+          </fieldset>
+          <label>Sort by
+            <select name="sort">
+              <option value="distance">Distance</option>
+              <option value="fit">Sites that fit</option>
+              <option value="sites">Total sites</option>
+              <option value="state" selected>State, then name</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+        </div>
+        <p class="error" id="criteria-error" role="alert"></p>
+        <button type="submit">Show campgrounds</button>
+      </form>
+    </section>
+
+    <section id="step-list" hidden aria-labelledby="h-list">
+      <h2 id="h-list"><span class="num">2</span> Pick campgrounds</h2>
+      <div class="toolbar">
+        <span id="list-count"></span>
+        <label class="inline"><input type="checkbox" id="select-all"> Select all shown</label>
+        <button type="button" id="view-sites" disabled>View sites of selected</button>
+      </div>
+      <p class="note" id="list-note"></p>
+      <div class="scroll">
+        <table id="list">
+          <thead><tr><th></th><th>Campground</th><th>State</th><th class="n">Distance</th><th class="n">Sites</th><th class="n">Fit</th><th class="n">Longest</th><th>Site</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="step-sites" hidden aria-labelledby="h-sites">
+      <h2 id="h-sites"><span class="num">3</span> Sites</h2>
+      <div class="toolbar">
+        <label class="inline"><input type="checkbox" id="only-fit" checked> Only sites that fit</label>
+        <button type="button" id="download-csv">Download CSV</button>
+      </div>
+      <p class="note">ReserveCalifornia lists only each site's max vehicle length here; use the CLI's <code>fetch</code> for driveway grade, surface and hookups.</p>
+      <div id="sites"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data is refreshed by hand from public listings; nothing on this page contacts the booking sites. Confirm details on the booking page before you reserve.</p>
+  </footer>
+</body>
+</html>

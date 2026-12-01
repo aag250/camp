@@ -122,6 +122,18 @@ class ReserveCal(Provider):
         return sites
 
     # ---- catalog ----
+    def all_sites(self, log):
+        """Every campground's sites from the grid alone (one request each, ~514): names, types and
+        Max Vehicle Length; no per-site detail requests. -> {facility_id: [Campsite]}"""
+        _, facilities = self._lookups()
+        out = {}
+        log(f"ca: listing sites in {len(facilities)} campgrounds (one request each)...")
+        for n, fid in enumerate(sorted(facilities), 1):
+            out[str(fid)] = self.campsites(str(fid), ["Max Vehicle Length"])
+            if n % 50 == 0:
+                log(f"  {n}/{len(facilities)}")
+        return out
+
     def site_count(self, facility_id):
         """(bookable sites, {VehicleLength: sites}) for one campground (one grid request)."""
         grid = self.client.post_json(f"{self.rdr}/search/grid", grid_body(facility_id, query_date()))
