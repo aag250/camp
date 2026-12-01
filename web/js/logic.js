@@ -301,14 +301,17 @@ export function directionsUrl(origin, dest) {
   return `https://www.google.com/maps/dir/?${params}`;
 }
 
-// Step 3 site map: 10 ft colour bands, darker = longer. Colours live in styles.css (.band-*): the CSP
+// Step 3 site map: fixed length buckets, red = short to green = long. Colours live in styles.css (.band-*): the CSP
 // (style-src 'self') blocks inline style attributes.
 export const LENGTH_BANDS = [
-  { min: 60, cls: "band-60", label: "60+ ft" },
-  { min: 50, cls: "band-50", label: "50–59" },
-  { min: 40, cls: "band-40", label: "40–49" },
-  { min: 30, cls: "band-30", label: "30–39" },
-  { min: 0, cls: "band-0", label: "under 30" },
+  { min: 50, cls: "band-50", label: "50+ ft" },
+  { min: 45, cls: "band-45", label: "45–49" },
+  { min: 40, cls: "band-40", label: "40–44" },
+  { min: 35, cls: "band-35", label: "35–39" },
+  { min: 30, cls: "band-30", label: "30–34" },
+  { min: 25, cls: "band-25", label: "25–29" },
+  { min: 20, cls: "band-20", label: "20–24" },
+  { min: 0, cls: "band-0", label: "19 and under" },
 ];
 export const UNKNOWN_BAND = { min: null, cls: "band-unknown", label: "unknown" };
 

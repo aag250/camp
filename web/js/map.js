@@ -161,7 +161,7 @@ export class SiteMap {
     }
     const used = new Set(placed.map((r) => band(r[lengthKey])));
     this.legend.getContainer().innerHTML = `<b>${escapeHtml(label)}</b>`
-      + [...bands, unknown].filter((b) => used.has(b))
+      + [...bands, ...(used.has(unknown) ? [unknown] : [])]  // fixed buckets: the full scale on every campground
         .map((b) => `<div><i class="${b.cls}"></i>${escapeHtml(b.label)}</div>`).join("");
     if (!this.fitted && placed.length) {
       this.map.fitBounds(placed.map((r) => [r.lat, r.lon]), { padding: [16, 16], maxZoom: 18 });

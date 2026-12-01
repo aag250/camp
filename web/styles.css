@@ -154,10 +154,14 @@ button.site-photo .cam { font-size: .8em; }
   margin-right: .35rem; vertical-align: -1px; }
 @keyframes flash { from { background: rgba(255, 200, 40, .45); } to { background: transparent; } }
 tr.flash td { animation: flash 2s ease-out; }
-/* length bands (logic.js LENGTH_BANDS): darker = longer; text colour chosen to read on each fill */
-.band-60 { background: #0d0887; color: #fff; }
-.band-50 { background: #6a00a8; color: #fff; }
-.band-40 { background: #b12a90; color: #fff; }
-.band-30 { background: #e16462; color: #111; }
-.band-0 { background: #fca636; color: #111; }
+/* length bands (logic.js LENGTH_BANDS): red = short, green = long (ColorBrewer RdYlGn, 8 classes);
+   text colour chosen to read on each fill */
+.band-50 { background: #1a9850; color: #fff; }
+.band-45 { background: #66bd63; color: #111; }
+.band-40 { background: #a6d96a; color: #111; }
+.band-35 { background: #d9ef8b; color: #111; }
+.band-30 { background: #fee08b; color: #111; }
+.band-25 { background: #fdae61; color: #111; }
+.band-20 { background: #f46d43; color: #111; }
+.band-0 { background: #d73027; color: #fff; }
 .band-unknown { background: #fff; color: #111; }
