@@ -1,8 +1,5 @@
-# Campground template: every campground from every provider, sorted by state then name.
-# us: = recreation.gov, ca: = ReserveCalifornia (California State Parks).
+# Campground list.
 # Uncomment a line by removing the leading '# '; the rest of the line stays a comment.
-# Site counts are bookable sites; '0 sites' usually means first-come or not bookable online.
-# Filtered / nearby lists: python3 -m campinfo campgrounds --help
 
 # us:232928    # AK  ADMIRALTY COVE CABIN  (1 sites)
 # us:232962    # AK  ALAVA BAY CABIN  (1 sites)

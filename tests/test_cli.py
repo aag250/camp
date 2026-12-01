@@ -213,7 +213,7 @@ class TestCampgroundLists(TmpDirTest):
     def test_min_length_cli(self):
         self.run_list("--min-length", "38", "--min-sites", "5")
         refs = self.refs("campgrounds_min5_38ft.txt")
-        # Bidwell (31 x 40 ft), Manzanita (32 >= 38), Azalea (47 >= 38) in; Mono (7 x 40) in; Rocky Point (36 ft) out
+        # Bidwell (40 ft), Manzanita, Azalea, Mono in; Rocky Point (all 36 ft) and Lower Pine (18 ft) out
         self.assertIn("ca:797", refs)
         self.assertNotIn("ca:1119", refs)
         self.assertNotIn("ca:453", refs)
@@ -361,15 +361,24 @@ class TestNearUnits(TmpDirTest):
         ]
         names = lambda **kw: [c["name"] for c in templates.select(catalog, **kw)]
         self.assertEqual(names(min_length=30), ["BigRigs", "OneLong", "Unmeasured"])
-        self.assertEqual(names(min_length=30, min_sites=2), ["BigRigs", "Unmeasured"])
-        self.assertEqual(names(min_length=45, min_sites=4), ["Unmeasured"])
+        # min_sites counts all sites; min_length needs just one that fits
+        self.assertEqual(names(min_length=30, min_sites=2), ["BigRigs", "OneLong", "Unmeasured"])
+        self.assertEqual(names(min_length=45, min_sites=4), ["BigRigs", "Unmeasured"])
+        self.assertEqual(names(min_length=40, min_sites=11), ["Unmeasured"])
         self.assertEqual(templates.fitting(catalog[0], 30), 8)
         path = self.tmp / "l.txt"
         templates.write_list(path, catalog, min_length=30, min_sites=2)
         text = path.read_text()
-        self.assertIn("(10 sites, 8 fit 30 ft)", text)
-        self.assertIn("fitting 30 ft", text.splitlines()[0])
+        self.assertIn("(10 sites, 8 fit 30 ft, max 45 ft)", text)
+        self.assertIn("(10 sites, 1 fit 30 ft, max 40 ft)", text)  # OneLong
+        self.assertIn("at least 2 bookable site(s); at least one site fitting 30 ft", text.splitlines()[0])
         self.assertIn("without site lengths", text)
+
+    def test_many_sites_one_long_is_in_single_site_is_out(self):
+        catalog = [_cg("us", "1", "HundredOneLong", 37.0, -119.0, 100) | {"lengths": {45: 1, 20: 99}},
+                   _cg("us", "2", "SingleLong", 37.0, -119.0, 1) | {"lengths": {45: 1}}]
+        self.assertEqual([c["name"] for c in templates.select(catalog, min_sites=2, min_length=40)],
+                         ["HundredOneLong"])
 
     def test_lengths_roundtrip(self):
         catalog = [_cg("us", "1", "A", 1.0, 1.0, 3) | {"lengths": {40: 2, 35: 1}},

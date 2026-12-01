@@ -93,7 +93,7 @@ lengths, so they are fetched with `--count-sites` (one request per campground, ~
 
 ```sh
 python3 -m campinfo campgrounds --min-sites 2                              # drop 0- and 1-site campgrounds
-python3 -m campinfo campgrounds --min-sites 2 --min-length 30              # 2+ sites that fit 30 ft
+python3 -m campinfo campgrounds --min-sites 2 --min-length 30              # 2+ sites, 1+ fits 30 ft
 python3 -m campinfo campgrounds --min-sites 2 --states CA,OR --providers us
 python3 -m campinfo campgrounds --near 93720 --max-miles 150 --min-sites 2  # straight-line distance
 python3 -m campinfo campgrounds --near 93720 --max-miles 150 --min-sites 2 --drive   # road miles + time
@@ -103,9 +103,10 @@ python3 -m campinfo campgrounds --near 37.08,-119.3 --max-miles 60         # lat
 Output goes to `templates/campgrounds_<filters>.txt` (gitignored; `--out FILE` to choose), in the same
 commented-out format as `campgrounds.txt`.
 
-- `--min-sites N`: at least N bookable sites.
-- `--min-length FEET`: at least `--min-sites` (default 1) bookable sites that fit FEET; each line then shows
-  e.g. `(53 sites, 50 fit 30 ft)`. It's **permissive**: a site fits if *any* of its lengths is long enough.
+- `--min-sites N`: at least N bookable sites in total.
+- `--min-length FEET`: at least one bookable site that fits FEET; each line then shows e.g.
+  `(53 sites, 50 fit 30 ft, max 106 ft)`, where max is the longest site. The two are independent: 100 sites with one that fits passes
+  `--min-sites 2 --min-length 40`; a campground with a single site doesn't. It's **permissive**: a site fits if *any* of its lengths is long enough.
   - recreation.gov: the largest of Max Vehicle Length, Driveway Length, Site Length, and the permitted
     Trailer / RV / Fifth Wheel lengths.
   - ReserveCalifornia: Max Vehicle Length (the only length in its per-campground listing; Site Length and Pad

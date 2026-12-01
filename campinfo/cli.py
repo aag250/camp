@@ -67,10 +67,12 @@ def _parser():
 
     c = sub.add_parser("campgrounds", help="write a filtered / distance-sorted campground list from the saved "
                                            "catalog (no downloads)")
-    c.add_argument("--min-sites", type=int, default=0, help="drop campgrounds with fewer bookable sites")
+    c.add_argument("--min-sites", type=int, default=0,
+                   help="drop campgrounds with fewer bookable sites in total (fitting --min-length or not)")
     c.add_argument("--min-length", type=float, default=0, metavar="FEET",
-                   help="keep campgrounds with at least --min-sites (default 1) bookable sites that fit FEET: "
-                        "permissive, any of max vehicle / driveway / site / permitted-equipment length counts")
+                   help="keep campgrounds with at least one bookable site that fits FEET (permissive: any of max "
+                        "vehicle / driveway / site / permitted-equipment length counts). Independent of --min-sites, "
+                        "which counts all bookable sites")
     c.add_argument("--providers", type=_provider_list, help=f"only these providers ({ALL_PROVIDERS})")
     c.add_argument("--states", type=lambda t: [x.strip().upper() for x in t.split(",") if x.strip()],
                    help="only these states, e.g. CA,OR")

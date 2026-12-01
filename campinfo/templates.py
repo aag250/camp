@@ -186,6 +186,8 @@ def _line(c, width, prefix="", min_length=0):
     sites = "" if c["sites"] is None else f"{c['sites']} sites"
     if min_length and c.get("lengths") is not None:
         sites += f", {fitting(c, min_length)} fit {min_length:g} ft"
+        if c["lengths"]:
+            sites += f", max {max(c['lengths'])} ft"
     sites = f"  ({sites})" if sites else ""
     return f"# {_ref(c):<{width}}  # {prefix}{c['state'] or '??'}  {c['name']}{sites}"
 
@@ -211,16 +213,20 @@ def write_campgrounds(path, catalog):
 def select(catalog, min_sites=0, providers=None, states=None, min_length=0):
     """Filter catalog rows. Unknown counts / lengths (None) are kept: they can't be judged.
 
-    With min_length, a campground needs at least max(min_sites, 1) bookable sites whose fit length (the
-    largest length the site reports; see providers) is min_length feet or more.
+    The two size filters are independent: min_sites counts all bookable sites; min_length needs at least one
+    site whose fit length (the largest length the site reports; see providers) is min_length feet or more.
+    So 100 sites with 1 long one passes --min-sites 2 --min-length 40; a 1-site campground does not.
     """
     def ok(c):
         if providers and c["provider"] not in providers or states and c["state"] not in states:
             return False
+        if min_sites and c["sites"] is not None and c["sites"] < min_sites:
+            return False
         if min_length:
             fit = fitting(c, min_length)
-            return fit is None or fit >= max(min_sites, 1)
-        return c["sites"] is None or c["sites"] >= min_sites
+            if fit is not None and fit < 1:
+                return False
+        return True
     return [c for c in catalog if ok(c)]
 
 
@@ -237,9 +243,9 @@ def write_list(path, catalog, *, min_sites=0, providers=None, states=None, min_l
     picked = select(catalog, min_sites, providers, states, min_length)
     line = lambda c, prefix="": _line(c, width, prefix, min_length)
     width = max((len(_ref(c)) for c in catalog), default=0)
-    filters = [f"at least {max(min_sites, 1)} bookable site(s) fitting {min_length:g} ft (any of max vehicle, "
-               "driveway, site or permitted-equipment length)"
-               if min_length else f"at least {min_sites} bookable site(s)" if min_sites else "",
+    filters = [f"at least {min_sites} bookable site(s)" if min_sites else "",
+               f"at least one site fitting {min_length:g} ft (any of max vehicle, driveway, site or "
+               "permitted-equipment length)" if min_length else "",
                f"providers {', '.join(providers)}" if providers else "",
                f"states {', '.join(states)}" if states else ""]
     filters = [f for f in filters if f]
