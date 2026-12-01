@@ -115,7 +115,6 @@ async function onSubmit(ev) {
   let origin = null;
   try {
     if (c.maxMiles != null && !c.near) throw new Error("“Within” needs a ZIP or lat,lon");
-    if (c.sort === "distance" && !c.near) throw new Error("Sorting by distance needs a ZIP or lat,lon");
     $("#near-match").textContent = c.near && parseOrigin(c.near).kind === "address" ? "Looking up address…" : "";
     const found = await resolveOrigin(c.near);
     origin = found?.point ?? null;
@@ -129,7 +128,10 @@ async function onSubmit(ev) {
   history.replaceState(null, "", `?${new URLSearchParams(new FormData(form)).toString()}`);
   state.minLength = c.minLength;
   const picked = select(state.catalog, c);
-  state.shown = arrange(picked, { origin, maxMiles: c.maxMiles, sort: c.sort, minLength: c.minLength });
+  // Distance is the default sort; without a starting point there's no distance, so fall back to state.
+  state.sortNote = c.sort === "distance" && !origin ? "Sorted by state, then name: enter a Near location to sort by distance." : "";
+  const sort = state.sortNote ? "state" : c.sort;
+  state.shown = arrange(picked, { origin, maxMiles: c.maxMiles, sort, minLength: c.minLength });
   state.selected = new Set([...state.selected].filter((r) => state.shown.some((x) => x.ref === r)));
   renderList(c, origin);
 }
@@ -178,6 +180,7 @@ function renderList(c, origin) {
   $("#list-count").textContent = `${state.shown.length.toLocaleString()} campgrounds`;
   $("#list-note").textContent = [
     origin ? "Distances are straight-line; roads are often much longer in the mountains." : "",
+    state.sortNote,
     unknown ? `${unknown} have no site count yet and are kept unfiltered.` : "",
     mapNote,
   ].filter(Boolean).join(" ");
