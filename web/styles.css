@@ -109,3 +109,8 @@ tr.filters[hidden] { display: none; }
               opacity: 0; pointer-events: none; transition: opacity .12s; }
 .tip:hover::after, .tip:focus::after { opacity: 1; }
 button.secondary { background: var(--card); color: var(--accent); border: 1px solid var(--accent); }
+
+/* bug-11: full-height mode, no scroll boxes inside the page */
+body.full-height .scroll { max-height: none; overflow-y: visible; }
+.view-toggle { float: right; font-size: .85rem; color: var(--muted); margin-top: .35rem; }
+@media (max-width: 700px) { .view-toggle { float: none; margin: .5rem 0 0; } }

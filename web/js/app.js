@@ -413,6 +413,17 @@ $("#select-all").addEventListener("change", (e) => {
   updateSelection();
 });
 $("#cg-search").addEventListener("input", onSearchInput);
+// bug-11: let lists and tables grow to full height so only the page scrolls; remembered per browser
+const FULL_HEIGHT_KEY = "campinfo.fullHeight";
+function setFullHeight(on) {
+  document.body.classList.toggle("full-height", on);
+  $("#full-height").checked = on;
+  try { localStorage.setItem(FULL_HEIGHT_KEY, on ? "1" : "0"); } catch { /* storage disabled */ }
+  state.map?.map.invalidateSize();
+}
+$("#full-height").addEventListener("change", (e) => setFullHeight(e.target.checked));
+try { setFullHeight(localStorage.getItem(FULL_HEIGHT_KEY) === "1"); } catch { setFullHeight(false); }
+
 // bug-10: clear every selection, including campgrounds the search is hiding
 for (const btn of document.querySelectorAll(".unselect-all")) {
   btn.addEventListener("click", () => {
