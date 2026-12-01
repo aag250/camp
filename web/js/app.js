@@ -216,7 +216,7 @@ function renderSites(picks, loaded) {
       el("thead", {}, el("tr", {}, cols.map((k) => el("th", {}, LABELS[k] || k)), el("th", {}, ""))),
       el("tbody", {}, rows.map((r) => el("tr", {},
         cols.map((k) => el("td", { class: typeof r[k] === "number" ? "n" : "" }, r[k] ?? "")),
-        el("td", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Book ↗")))))));
+        el("td", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Book ↗"))))));
     box.append(el("article", {}, head, el("div", { class: "scroll" }, table)));
     for (const r of rows) state.siteRows.push({ campground: c.name, ref: c.ref, state: c.state, ...r });
   }
