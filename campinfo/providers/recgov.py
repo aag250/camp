@@ -12,6 +12,7 @@ import csv
 import datetime
 import io
 import json
+import math
 import tempfile
 import zipfile
 from pathlib import Path
@@ -163,7 +164,7 @@ def _coord(value):
         f = float(value)
     except (TypeError, ValueError):
         return None
-    return f if f != 0 else None
+    return f if f != 0 and math.isfinite(f) else None
 
 
 # Lengths that say what fits on a site; --min-length uses the largest one a site reports.
@@ -224,8 +225,11 @@ def sites_from_export(zip_path, attributes):
         sites = {}
         for r in _rows(z, "Campsites"):
             if r["FacilityID"] in names and r["CampsiteType"].upper() != "MANAGEMENT":
-                sites[r["CampsiteID"]] = _site(r["FacilityID"], names[r["FacilityID"]], r["CampsiteID"],
-                                               r["CampsiteName"], r["Loop"], r["CampsiteType"], [], [], raw=True)
+                s = sites[r["CampsiteID"]] = _site(r["FacilityID"], names[r["FacilityID"]], r["CampsiteID"],
+                                                   r["CampsiteName"], r["Loop"], r["CampsiteType"], [], [], raw=True)
+                s.lat, s.lon = _coord(r.get("CampsiteLatitude")), _coord(r.get("CampsiteLongitude"))
+                if s.lat is None or s.lon is None:
+                    s.lat = s.lon = None
         for r in _rows(z, "CampsiteAttributes"):
             s = sites.get(r["EntityID"])
             key = norm(r["AttributeName"])

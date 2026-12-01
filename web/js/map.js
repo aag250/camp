@@ -117,3 +117,58 @@ export class CampMap {
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 }
+
+/**
+ * Step 3: one campground's sites at their own coordinates, coloured by length band. rows: decoded site rows with
+ * lat / lon; onPick(row) when a dot is clicked. Labels (site numbers) appear once zoomed in enough to read them.
+ */
+export class SiteMap {
+  constructor(container, { onPick }) {
+    const L = window.L;
+    this.L = L;
+    this.onPick = onPick;
+    this.map = L.map(container, { scrollWheelZoom: false, maxZoom: 19 });
+    L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(this.map);
+    this.layer = L.layerGroup().addTo(this.map);
+    this.legend = L.control({ position: "topright" });
+    this.legend.onAdd = () => L.DomUtil.create("div", "site-legend");
+    this.legend.addTo(this.map);
+    const labels = () => container.classList.toggle("labels-off", this.map.getZoom() < 17);
+    this.map.on("zoomend", labels);
+    container.addEventListener("click", () => this.map.scrollWheelZoom.enable(), { once: true });
+    this.fitted = false;
+    this.labels = labels;
+  }
+
+  /** rows: the sites to draw (already filtered); lengthKey: "Driveway Length" or "fit". */
+  show(rows, lengthKey, { band, bands, unknown, label }) {
+    const L = this.L;
+    this.layer.clearLayers();
+    const placed = rows.filter((r) => r.lat != null && r.lon != null);
+    // longest last, so they're drawn on top where dots overlap
+    placed.sort((a, b) => (a[lengthKey] ?? 0) - (b[lengthKey] ?? 0));
+    for (const r of placed) {
+      const b = band(r[lengthKey]);
+      L.circleMarker([r.lat, r.lon], {
+        radius: 7, weight: 1.5, color: "#222", fillColor: b.color, fillOpacity: 0.95, className: "site-dot",
+      })
+        .bindTooltip(escapeHtml(r.site), { permanent: true, direction: "right", offset: [6, 0], className: "site-label" })
+        .bindPopup(`<b>Site ${escapeHtml(r.site)}</b><br>${escapeHtml(label)}: ${r[lengthKey] != null ? `${r[lengthKey]} ft` : "unknown"}`)
+        .on("click", () => this.onPick(r))
+        .addTo(this.layer);
+    }
+    const used = new Set(placed.map((r) => band(r[lengthKey])));
+    this.legend.getContainer().innerHTML = `<b>${escapeHtml(label)}</b>`
+      + [...bands, unknown].filter((b) => used.has(b))
+        .map((b) => `<div><i style="background:${b.color}"></i>${escapeHtml(b.label)}</div>`).join("");
+    if (!this.fitted && placed.length) {
+      this.map.fitBounds(placed.map((r) => [r.lat, r.lon]), { padding: [20, 20], maxZoom: 18 });
+      this.fitted = true;
+    }
+    this.labels();
+    return placed.length;
+  }
+
+  /** Leaflet measures its container when created; call after the container becomes visible. */
+  resize() { this.map.invalidateSize(); }
+}

@@ -31,7 +31,8 @@ SITE_ATTRIBUTES = [
 # rvSites / rvLengths: the same counts over sites that may take RVs (rv_allowed != "No"); None if the campground
 # has no site details in this export (the web app then falls back to sites / lengths).
 CATALOG_COLUMNS = ["id", "name", "state", "lat", "lon", "sites", "lengths", "rvSites", "rvLengths"]
-SITE_COLUMNS = ["site", "loop", "type", "fit", "rv"] + SITE_ATTRIBUTES + ["campsite_id", "url", "photo"]
+# lat / lon: the site's own position (5 decimals, about 1 m), for step 3's site map; None if unknown
+SITE_COLUMNS = ["site", "loop", "type", "fit", "rv"] + SITE_ATTRIBUTES + ["campsite_id", "url", "photo", "lat", "lon"]
 NO_STATE = "XX"
 
 
@@ -76,7 +77,7 @@ def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, sour
             continue
         table = [[s.site, s.loop, s.type, fit_length(s) or None, rv_allowed(s.type, s.equipment) or None]
                  + [_num(s.get(a)) if s.get(a) != "" else None for a in SITE_ATTRIBUTES]
-                 + [s.campsite_id, s.url, _photo_path(s.photo, photo_base)] for s in lst]
+                 + [s.campsite_id, s.url, _photo_path(s.photo, photo_base), _deg(s.lat), _deg(s.lon)] for s in lst]
         by_state[states.get(cid, NO_STATE)][cid] = table
         n_sites += len(table)
     for state, cgs in by_state.items():
@@ -94,6 +95,10 @@ def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, sour
     }
     _write(meta_path, meta)
     return {"campgrounds": len(rows), "sites": n_sites, "files": len(by_state) + 1}
+
+
+def _deg(v):
+    return None if v is None else round(v, 5)
 
 
 def _hist(hist):

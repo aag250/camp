@@ -1,10 +1,10 @@
 // UI. Reads only this site's own /data/ files (the data branch); never contacts the booking sites.
 import {
-  arrange, decodeCatalog, decodeSites, directionsUrl, filterRows, matchesSearch, naturalCompare, parseOrigin,
-  photoUrl, rvAllowed, rvCatalog, select, sortRows, toCsv,
+  arrange, decodeCatalog, decodeSites, directionsUrl, filterRows, LENGTH_BANDS, lengthBand, mapLengthKey, matchesSearch,
+  naturalCompare, parseOrigin, photoUrl, UNKNOWN_BAND, rvAllowed, rvCatalog, select, sortRows, toCsv,
 } from "./logic.js";
 import { geocode } from "./geocode.js";
-import { CampMap } from "./map.js";
+import { CampMap, SiteMap } from "./map.js";
 
 const DATA = "/data";
 const SHOWN_COLUMNS = [
@@ -288,7 +288,9 @@ function renderSites(picks, loaded) {
     const columns = SHOWN_COLUMNS.filter((k) => k !== "campground" && rows.some((r) => r[k] != null && r[k] !== ""));
     const numeric = new Set(columns.filter((k) => rows.some((r) => typeof r[k] === "number")));
     const sortKey = DEFAULT_SORT.find((k) => columns.includes(k)) || null;
-    return { cg, rows, columns, numeric, sort: { key: sortKey, dir: "desc" }, filters: {}, showFilters: false, el: null };
+    const located = rows.some((r) => r.lat != null && r.lon != null);
+    return { cg, rows, columns, numeric, sort: { key: sortKey, dir: "desc" }, filters: {}, showFilters: false, el: null,
+      located, lengthKey: mapLengthKey(rows), siteMap: null };
   });
   const box = $("#sites");
   box.replaceChildren(...state.tables.map(buildTable));
@@ -333,7 +335,12 @@ function buildTable(t) {
       placeholder: t.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT, title: t.numeric.has(k) ? NUMERIC_HELP : TEXT_HELP,
       oninput: (e) => { t.filters[k] = e.target.value; renderTableRows(t); },
     }))), el("th", {}));
+  const mapBox = t.located && window.L
+    ? [el("div", { class: "site-map", role: "region", "aria-label": `Map of the sites at ${t.cg.name}` }),
+      el("p", { class: "muted site-map-note" })]
+    : [];
   t.el = el("article", { class: "site-table" }, head, el("div", { class: "table-body", id: bodyId, hidden: true },
+    ...mapBox,
     el("div", { class: "scroll-x" }, el("table", {}, el("thead", {}, headRow, filterRow), el("tbody")))));
   return t.el;
 }
@@ -342,6 +349,39 @@ function setOpen(t, open) {
   t.el.querySelector(".collapse-toggle").setAttribute("aria-expanded", String(open));
   t.el.querySelector(".table-body").hidden = !open;
   t.el.classList.toggle("open", open);  // filter buttons only while open (CSS)
+  // The site map is made the first time its campground opens: Leaflet needs a visible container to measure.
+  const box = t.el.querySelector(".site-map");
+  if (open && box) {
+    if (!t.siteMap) {
+      t.siteMap = new SiteMap(box, { onPick: (r) => highlightRow(t, r) });
+      renderSiteMap(t, visibleRows(t));
+    } else {
+      t.siteMap.resize();
+    }
+  }
+}
+
+const MAP_BANDS = { band: lengthBand, bands: LENGTH_BANDS, unknown: UNKNOWN_BAND };
+
+function renderSiteMap(t, rows) {
+  if (!t.siteMap) return;
+  const label = t.lengthKey === "fit" ? "Fits (ft)" : "Driveway (ft)";
+  const placed = t.siteMap.show(rows, t.lengthKey, { ...MAP_BANDS, label });
+  const missing = rows.length - placed;
+  t.el.querySelector(".site-map-note").textContent = [
+    `Showing the ${placed} site(s) listed below, coloured by ${t.lengthKey === "fit" ? "the longest length each site lists" : "driveway length"}.`,
+    missing ? `${missing} have no map position.` : "",
+    "Click a dot to find its row.",
+  ].filter(Boolean).join(" ");
+}
+
+function highlightRow(t, r) {
+  const tr = t.el.querySelector(`tbody tr[data-id="${CSS.escape(String(r.campsite_id))}"]`);
+  if (!tr) return;
+  tr.scrollIntoView({ behavior: "smooth", block: "center" });
+  tr.classList.remove("flash");
+  void tr.offsetWidth;  // restart the animation
+  tr.classList.add("flash");
 }
 
 function setSort(t, key) {
@@ -378,12 +418,13 @@ function renderTableRows(t) {
   }
   const frag = document.createDocumentFragment();
   for (const r of rows) {
-    frag.append(el("tr", {},
+    frag.append(el("tr", { "data-id": r.campsite_id },
       t.columns.map((k) => el("td", { class: WRAP.has(k) ? "wrap-sm" : typeof r[k] === "number" ? "n" : "" },
         k === "site" && r.photo ? photoButton(r) : (r[k] ?? ""))),
       el("td", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Book ↗"))));
   }
   body.replaceChildren(frag);
+  renderSiteMap(t, rows);
   if (!rows.length) body.append(el("tr", {}, el("td", { colspan: t.columns.length + 1, class: "muted" }, "No sites match.")));
 }
 

@@ -300,3 +300,24 @@ export function directionsUrl(origin, dest) {
   });
   return `https://www.google.com/maps/dir/?${params}`;
 }
+
+// Step 3 site map: 10 ft colour bands, darker = longer (a sequential ramp that stays visible on map tiles).
+export const LENGTH_BANDS = [
+  { min: 60, color: "#0d0887", label: "60+ ft" },
+  { min: 50, color: "#6a00a8", label: "50–59" },
+  { min: 40, color: "#b12a90", label: "40–49" },
+  { min: 30, color: "#e16462", label: "30–39" },
+  { min: 0, color: "#fca636", label: "under 30" },
+];
+export const UNKNOWN_BAND = { min: null, color: "#ffffff", label: "unknown" };
+
+/** The band for a length in feet; UNKNOWN_BAND when there's no positive number. */
+export function lengthBand(feet) {
+  if (typeof feet !== "number" || !(feet > 0)) return UNKNOWN_BAND;
+  return LENGTH_BANDS.find((b) => feet >= b.min);
+}
+
+/** Which length colours a campground's site map: driveway length when any site has one, else fit length. */
+export function mapLengthKey(rows) {
+  return rows.some((r) => typeof r["Driveway Length"] === "number" && r["Driveway Length"] > 0) ? "Driveway Length" : "fit";
+}

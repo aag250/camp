@@ -138,3 +138,17 @@ button.site-photo .cam { font-size: .8em; }
 /* Directions column (step 2): only when Near was given */
 #list .dir-col { display: none; }
 #list.has-directions .dir-col { display: table-cell; }
+
+/* step 3 site map: each campground's sites at their own positions, coloured by length band */
+.site-map { height: min(480px, 70vh); margin: .4rem 0 .2rem; border: 1px solid var(--line); border-radius: 8px; }
+.site-map-note { font-size: .8rem; margin: 0 0 .5rem; }
+.site-map.labels-off .site-label { display: none; }
+.leaflet-tooltip.site-label { background: none; border: 0; box-shadow: none; padding: 0; font: 600 10px/1 system-ui, sans-serif;
+  color: #111; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 2px #fff; }
+.leaflet-tooltip.site-label::before { display: none; }
+.site-legend { background: var(--card); color: var(--fg); padding: .35rem .5rem; border-radius: 6px; font-size: .75rem; line-height: 1.45;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.site-legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; border: 1px solid #222;
+  margin-right: .35rem; vertical-align: -1px; }
+@keyframes flash { from { background: rgba(255, 200, 40, .45); } to { background: transparent; } }
+tr.flash td { animation: flash 2s ease-out; }

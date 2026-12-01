@@ -58,6 +58,19 @@ class TestExportWeb(TmpDirTest):
         self.assertEqual((bidwell["Max Vehicle Length"], bidwell["fit"]), (40, 40))
         self.assertIsNone(bidwell["Driveway Length"])
 
+    def test_site_coordinates(self):
+        """recreation.gov sites carry their own position (step 3's site map); ReserveCalifornia's are None."""
+        self.export()
+        us = self.read("us/sites/CA.json")
+        lat, lon = us["columns"].index("lat"), us["columns"].index("lon")
+        rows = us["campgrounds"]["234039"]
+        self.assertTrue(all(isinstance(r[lat], float) and isinstance(r[lon], float) for r in rows))
+        self.assertTrue(all(40.5 < r[lat] < 40.56 and -121.6 < r[lon] < -121.54 for r in rows))  # Manzanita Lake
+        self.assertGreater(len({(r[lat], r[lon]) for r in rows}), len(rows) * 0.9)              # one point per site
+        self.assertTrue(all(len(str(r[lat]).split(".")[1]) <= 5 for r in rows))                 # ~1 m precision
+        ca = self.read("ca/sites/CA.json")
+        self.assertTrue(all(r[lat] is None and r[lon] is None for t in ca["campgrounds"].values() for r in t))
+
     def test_catalog_counts_and_lengths(self):
         self.export()
         ca = {r[0]: r for r in self.read("ca/catalog.json")["rows"]}

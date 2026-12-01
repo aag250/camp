@@ -244,3 +244,16 @@ test("rvCatalog: RV-only counts, drops campgrounds without RV sites, keeps unkno
   assert.deepEqual(select(rv, { minLength: 30 }).map((c) => c.id), ["1", "3"]);
   assert.equal(catalog[0].sites, 10, "the full catalog is left as it was");
 });
+
+test("lengthBand: 10 ft bands, darker = longer; no length is 'unknown'", async () => {
+  const { lengthBand, LENGTH_BANDS, UNKNOWN_BAND, mapLengthKey } = await import("../js/logic.js");
+  assert.equal(lengthBand(106), LENGTH_BANDS[0]);
+  assert.equal(lengthBand(60), LENGTH_BANDS[0]);
+  assert.equal(lengthBand(59), LENGTH_BANDS[1]);
+  assert.equal(lengthBand(40), LENGTH_BANDS[2]);
+  assert.equal(lengthBand(30), LENGTH_BANDS[3]);
+  assert.equal(lengthBand(12), LENGTH_BANDS[4]);
+  for (const v of [null, undefined, 0, "40", Number.NaN]) assert.equal(lengthBand(v), UNKNOWN_BAND, String(v));
+  assert.equal(mapLengthKey([{ "Driveway Length": null }, { "Driveway Length": 40 }]), "Driveway Length");
+  assert.equal(mapLengthKey([{ fit: 40 }]), "fit");  // ReserveCalifornia: no driveway lengths
+});
