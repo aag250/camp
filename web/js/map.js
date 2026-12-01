@@ -120,20 +120,20 @@ function escapeHtml(s) {
 
 /**
  * Step 3: one campground's sites at their own coordinates, coloured by length band. rows: decoded site rows with
- * lat / lon; onPick(row) when a dot is clicked. Labels (site numbers) appear once zoomed in enough to read them.
+ * lat / lon; onPick(row) when a dot is clicked. Site numbers are on the dots once zoomed in enough to read them.
  */
 export class SiteMap {
   constructor(container, { onPick }) {
     const L = window.L;
     this.L = L;
     this.onPick = onPick;
-    this.map = L.map(container, { scrollWheelZoom: false, maxZoom: 19 });
+    this.map = L.map(container, { scrollWheelZoom: false, maxZoom: 19, zoomSnap: 0.25, zoomDelta: 0.5 });
     L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(this.map);
     this.layer = L.layerGroup().addTo(this.map);
     this.legend = L.control({ position: "topright" });
     this.legend.onAdd = () => L.DomUtil.create("div", "site-legend");
     this.legend.addTo(this.map);
-    const labels = () => container.classList.toggle("labels-off", this.map.getZoom() < 17);
+    const labels = () => container.classList.toggle("labels-off", this.map.getZoom() < 16);
     this.map.on("zoomend", labels);
     container.addEventListener("click", () => this.map.scrollWheelZoom.enable(), { once: true });
     this.fitted = false;
@@ -149,10 +149,12 @@ export class SiteMap {
     placed.sort((a, b) => (a[lengthKey] ?? 0) - (b[lengthKey] ?? 0));
     for (const r of placed) {
       const b = band(r[lengthKey]);
-      L.circleMarker([r.lat, r.lon], {
-        radius: 7, weight: 1.5, color: "#222", fillColor: b.color, fillOpacity: 0.95, className: "site-dot",
-      })
-        .bindTooltip(escapeHtml(r.site), { permanent: true, direction: "right", offset: [6, 0], className: "site-label" })
+      // the site number sits on the dot (a badge); zoomed out, badges shrink to plain dots (CSS .labels-off)
+      const icon = L.divIcon({
+        className: "site-dot", iconSize: null,
+        html: `<span style="background:${b.color};color:${b.text}">${escapeHtml(r.site)}</span>`,
+      });
+      L.marker([r.lat, r.lon], { icon, title: `Site ${r.site}`, riseOnHover: true })
         .bindPopup(`<b>Site ${escapeHtml(r.site)}</b><br>${escapeHtml(label)}: ${r[lengthKey] != null ? `${r[lengthKey]} ft` : "unknown"}`)
         .on("click", () => this.onPick(r))
         .addTo(this.layer);
@@ -162,7 +164,7 @@ export class SiteMap {
       + [...bands, unknown].filter((b) => used.has(b))
         .map((b) => `<div><i style="background:${b.color}"></i>${escapeHtml(b.label)}</div>`).join("");
     if (!this.fitted && placed.length) {
-      this.map.fitBounds(placed.map((r) => [r.lat, r.lon]), { padding: [20, 20], maxZoom: 18 });
+      this.map.fitBounds(placed.map((r) => [r.lat, r.lon]), { padding: [16, 16], maxZoom: 18 });
       this.fitted = true;
     }
     this.labels();
