@@ -574,7 +574,7 @@ $("#select-all").addEventListener("change", (e) => {
 });
 $("#cg-search").addEventListener("input", onSearchInput);
 // Step 2's list scrolls inside a box; the grip under it resizes the box (pointer drag or arrow keys), remembered
-// per browser. CSSOM style changes are allowed by the CSP (only style="" attributes are blocked).
+// per browser. CSSOM style changes are allowed by the CSP (it blocks only inline style attributes in markup).
 const LIST_H_KEY = "campinfo.listHeight";
 const listBox = $("#list-box");
 const grip = $("#list-grip");
