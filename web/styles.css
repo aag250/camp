@@ -10,7 +10,9 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); }
-header, main, footer { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+/* Fluid up to a wide cap, so wide windows show tables without sideways scrolling. */
+header, main, footer { max-width: 1800px; margin: 0 auto; padding: 0 clamp(.75rem, 2vw, 2rem); }
+header .sub, footer p { max-width: 75ch; }
 header { padding-top: 1.5rem; }
 h1 { margin: 0; font-size: 1.6rem; }
 .sub, .asof, .muted, .note, small, footer { color: var(--muted); }
@@ -41,6 +43,7 @@ table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 th, td { padding: .35rem .5rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
 th { position: sticky; top: 0; background: var(--card); font-weight: 600; }
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td.wrap { white-space: normal; min-width: 12rem; }
 tbody tr:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 a { color: var(--accent); }
 footer { font-size: .85rem; padding-bottom: 2rem; }

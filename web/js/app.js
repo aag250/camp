@@ -125,7 +125,7 @@ function renderList(c, origin) {
     });
     frag.append(el("tr", {},
       el("td", {}, box),
-      el("td", {}, cg.name),
+      el("td", { class: "wrap" }, cg.name),
       el("td", {}, cg.state || "?"),
       el("td", { class: "n" }, fmtMiles(cg.miles)),
       el("td", { class: "n" }, cg.sites ?? "?"),
