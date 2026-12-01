@@ -15,7 +15,7 @@ import datetime
 import json
 from pathlib import Path
 
-from .. import normalize
+from .. import availability as av, normalize
 from ..model import Campsite, norm
 from . import CatalogData, Provider
 
@@ -36,9 +36,11 @@ NATIVE_ATTRIBUTES = [
 ]
 
 
-def grid_body(facility_id, start):
+def grid_body(facility_id, start, last_night=None):
+    """EndDate is the last night stayed (inclusive), not the departure day."""
+    end = last_night or start + datetime.timedelta(days=1)
     return {"FacilityId": int(facility_id), "UnitSort": "", "StartDate": start.isoformat(),
-            "EndDate": (start + datetime.timedelta(days=1)).isoformat(), "InSeasonOnly": True, "WebOnly": True,
+            "EndDate": end.isoformat(), "InSeasonOnly": True, "WebOnly": True,
             "IsADA": False, "RestrictADA": False, "UnitCategoryId": 0, "SleepingUnitId": 0, "MinVehicleLength": 0,
             "UnitTypesGroupIds": [], "AmenityIds": [], "CustomerId": 0, "customerClassificationId": 0}
 
@@ -79,9 +81,11 @@ class ReserveCal(Provider):
         return self._places, self._facilities
 
     # ---- sites ----
-    def campsites(self, campground_id, wanted=()):
-        start = query_date()
-        grid = self.client.post_json(f"{self.rdr}/search/grid", grid_body(campground_id, start))
+    def campsites(self, campground_id, wanted=(), stay=None):
+        start = stay.arrive if stay else query_date()
+        body = grid_body(campground_id, start, stay.last_night if stay else None)
+        grid = self.client.post_json(f"{self.rdr}/search/grid", body)
+        max_date = _date(grid.get("MaxDate"))
         facility = grid.get("Facility") or {}
         units = sorted((facility.get("Units") or {}).values(), key=lambda u: (u.get("OrderBy", 0), u["UnitId"]))
         if not units:
@@ -113,7 +117,8 @@ class ReserveCal(Provider):
                 provider="ca", campground_id=str(campground_id), campground_name=name,
                 campsite_id=str(u["UnitId"]), site=site.strip(), loop="", type=type_.strip(),
                 attributes=attrs if self.raw else normalize.attributes(attrs), url=url,
-                bookable=bool(u.get("AllowWebBooking", True))))
+                bookable=bool(u.get("AllowWebBooking", True)),
+                availability=_nights(u, stay, max_date) if stay else None))
         return sites
 
     # ---- catalog ----
@@ -154,6 +159,35 @@ class ReserveCal(Provider):
         return _Mock(Path(fixtures) / "reservecal", state)
 
 
+def _date(text):
+    try:
+        return datetime.date.fromisoformat(str(text)[:10])
+    except ValueError:
+        return None
+
+
+def _nights(unit, stay, max_date):
+    """Grid 'Slices' -> {date: standardized status}. A night with no slice is either beyond the booking
+    window (Not Yet Released) or not offered (out of season, closed): Unavailable."""
+    slices = {_date(k): v for k, v in (unit.get("Slices") or {}).items()}
+    out = {}
+    for day in stay.nights:
+        sl = slices.get(day)
+        if sl is None:
+            out[day] = av.NOT_YET_RELEASED if max_date and day > max_date else av.UNAVAILABLE
+        elif sl.get("IsWalkin"):
+            out[day] = av.WALK_IN
+        elif sl.get("IsFree"):
+            out[day] = av.AVAILABLE
+        elif sl.get("IsBlocked"):
+            out[day] = av.UNAVAILABLE
+        elif sl.get("ReservationId"):
+            out[day] = av.RESERVED
+        else:
+            out[day] = av.UNAVAILABLE
+    return out
+
+
 class _Mock:
     def __init__(self, fixtures, state):
         self.fixtures = fixtures
@@ -162,6 +196,28 @@ class _Mock:
     def _json(self, *parts):
         path = self.fixtures.joinpath(*parts)
         return json.loads(path.read_text()) if path.exists() else None
+
+    @staticmethod
+    def _with_slices(grid, start, end):
+        """Deterministic nights for the requested dates, inside a 180-day booking window:
+        a third of sites booked solid, the rest mostly free, every 5th site walk-in only."""
+        first, last = _date(start), _date(end)
+        max_date = datetime.date.today() + datetime.timedelta(days=180)
+        grid = {**grid, "StartDate": start, "EndDate": end, "MaxDate": max_date.isoformat()}
+        units = {}
+        for n, (k, u) in enumerate(grid["Facility"]["Units"].items()):
+            slices = {}
+            day = first
+            while first and last and day <= last and day <= max_date:
+                taken = u["UnitId"] % 3 == 0 or (u["UnitId"] + day.toordinal()) % 11 == 0
+                slices[f"{day.isoformat()}T00:00:00"] = {
+                    "Date": day.isoformat(), "IsFree": not taken and n % 5 != 4, "IsBlocked": False,
+                    "IsWalkin": n % 5 == 4, "ReservationId": 1000 + n if taken and n % 5 != 4 else None,
+                    "MinStay": 1}
+                day += datetime.timedelta(days=1)
+            units[k] = {**u, "Slices": slices}
+        grid["Facility"] = {**grid["Facility"], "Units": units}
+        return grid
 
     def handle(self, method, path, query, body, headers):
         if path == "/config.json":
@@ -174,9 +230,16 @@ class _Mock:
         if parts == ["fd", "facilities"]:
             return 200, self._json("facilities.json")
         if parts == ["search", "grid"] and method == "POST":
-            fid = str((body or {}).get("FacilityId", ""))
+            body = body or {}
+            fid = str(body.get("FacilityId", ""))
+            start, end = body.get("StartDate", ""), body.get("EndDate", "")
+            captured = self._json("availability", f"{fid}_{start}_{end}.json") if fid.isdigit() else None
+            if captured:
+                return 200, captured
             grid = self._json("grid", f"{fid}.json") if fid.isdigit() else None
-            return 200, grid or self._json("grid_invalid.json")
+            if not grid:
+                return 200, self._json("grid_invalid.json")
+            return 200, self._with_slices(grid, start, end)
         if parts[:2] == ["search", "details"] and len(parts) >= 3:
             detail = self._json("details", f"{parts[2]}.json") if parts[2].isdigit() else None
             return (200, detail) if detail else (200, {"Message": "Unit not found", "Unit": None})

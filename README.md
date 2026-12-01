@@ -30,6 +30,9 @@ Output goes to `output/`: one `<provider>_<id>_<name>.csv` per campground plus `
 | `--out DIR` | Output directory (default `output/`). |
 | `--raw` | Keep each site's original value spellings instead of the standardized ones. |
 | `--include-management` | Keep sites the public can't book (camp host / staff / admin). |
+| `--arrive D --depart D` | Check availability for a stay (dates as `2027-06-12`; depart = the morning you leave). |
+| `--available-only` | With a stay: keep only sites free every night. |
+| `--ignore-cooldown` | Skip the growing wait between back-to-back real runs (see below). |
 
 Requests that get 429 or 5xx back off and retry (honouring `Retry-After`). Request cost per campground:
 
@@ -38,6 +41,39 @@ Requests that get 429 or 5xx back off and retry (honouring `Retry-After`). Reque
 | `us` (json) | 1 (more over 200 sites) |
 | `us` (ridb) | 2 |
 | `ca` | 1 if you only ask for `Max Vehicle Length`; otherwise 1 + one per site (e.g. 32 for a 31-site campground). Plus 3 once per run. |
+
+### Availability
+
+```sh
+python3 -m campinfo fetch my_list.txt examples/trailer_attributes.txt --arrive 2027-06-12 --depart 2027-06-15
+python3 -m campinfo fetch my_list.txt examples/trailer_attributes.txt --arrive 2027-06-12 --depart 2027-06-15 --available-only
+```
+
+Adds three columns: `available` (`Yes` = free every night, `Partial`, `No`), `nights_free` (`2/3`), and
+`nights` (`06-12 Available; 06-13 Reserved; 06-14 Available`). Night statuses are the same for every provider:
+
+| status | meaning |
+|---|---|
+| Available | can be reserved |
+| Reserved | already booked |
+| Walk-in | first-come, first-served that night |
+| Not Reservable | first-come site (recreation.gov) |
+| Not Yet Released | beyond the booking window (about 6 months ahead on both sites) |
+| Closed | closed that night |
+| Unavailable | blocked, out of season, or no data for that night |
+
+Cost: recreation.gov adds 1 request per campground per calendar month the stay touches (always via its web
+API, even with `--source ridb`, which has no availability). ReserveCalifornia adds nothing: the site list
+request carries the nights. It's a snapshot; popular sites go within minutes of release. Not a cancellation
+watcher: don't loop it.
+
+### Cooldown
+
+Real (non-`--local`) `fetch` runs are logged in `.cache/cooldown.json`. Back-to-back runs must be spaced out
+by a gap that doubles each time: 30 s before the 2nd, then 1, 2, 4, 8, 16 min, then 30 min (cap). An hour
+without runs resets it. A run that comes too soon is refused before sending anything, with the time left.
+`--ignore-cooldown` overrides it. This is on top of the per-request `--delay` and the automatic back-off when
+a site answers 429 / 5xx.
 
 ### Input files
 

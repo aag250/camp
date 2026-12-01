@@ -31,9 +31,10 @@ class Provider:
         self.base_url = base_url
         self.options = options
 
-    def campsites(self, campground_id, wanted):
+    def campsites(self, campground_id, wanted, stay=None):
         """All sites in a campground. `wanted` = requested attribute names, so a provider can skip
-        requests for data nobody asked for. Unknown id -> []."""
+        requests for data nobody asked for. With `stay` (availability.Stay), each site's .availability is
+        filled with {date: standardized status} for the nights of the stay. Unknown id -> []."""
         raise NotImplementedError
 
     def catalog(self, log):

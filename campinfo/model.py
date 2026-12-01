@@ -36,6 +36,7 @@ class Campsite:
     equipment: dict = field(default_factory=dict)   # norm(name) -> max length (str)
     url: str = ""
     bookable: bool = True  # False for camp-host / staff / admin sites the public can't reserve
+    availability: dict = None  # {date: standardized status} when a stay was requested, else None
 
     @property
     def ref(self):

@@ -104,7 +104,8 @@ class TestFetch(TmpDirTest):
         """Don't touch the network: stop right after the Client is built."""
         with mock.patch("campinfo.cli.Client", side_effect=RuntimeError("stop")) as c:
             with self.assertRaises(RuntimeError):
-                run_cli("fetch", EXAMPLES / "campgrounds.txt", TRAILER, "--delay", "0.1", "--out", self.tmp / "o")
+                run_cli("fetch", EXAMPLES / "campgrounds.txt", TRAILER, "--delay", "0.1", "--out", self.tmp / "o",
+                        "--ignore-cooldown")
         self.assertEqual(c.call_args.kwargs["delay"], cli.MIN_REMOTE_DELAY)
 
 

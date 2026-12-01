@@ -9,13 +9,14 @@ Observed behaviour (Nov 2026), mirrored by the mock below:
 """
 import collections
 import csv
+import datetime
 import io
 import json
 import tempfile
 import zipfile
 from pathlib import Path
 
-from .. import normalize
+from .. import availability, normalize
 from ..model import Campsite, fmt_number, norm
 from . import CatalogData, Provider, ProviderError
 
@@ -73,8 +74,29 @@ class RecGov(Provider):
         self.headers = {"apikey": api_key} if api_key else {}
 
     # ---- sites ----
-    def campsites(self, campground_id, wanted=()):
-        return self._ridb(campground_id) if self.backend == "ridb" else self._json(campground_id)
+    def campsites(self, campground_id, wanted=(), stay=None):
+        sites = self._ridb(campground_id) if self.backend == "ridb" else self._json(campground_id)
+        if stay and sites:
+            nights = self.availability(campground_id, stay)
+            for s in sites:
+                s.availability = nights.get(s.campsite_id, {})
+        return sites
+
+    def availability(self, campground_id, stay):
+        """{campsite_id: {date: status}} for the stay's nights: one request per calendar month touched.
+        Always the web JSON API (RIDB has no availability), whichever backend lists the sites."""
+        wanted = set(stay.nights)
+        out = {}
+        for first in stay.months():
+            data = self.client.get_json(
+                f"{self.json_base}/api/camps/availability/campground/{campground_id}/month",
+                {"start_date": f"{first.isoformat()}T00:00:00.000Z"})
+            for cid, site in (data.get("campsites") or {}).items():
+                for stamp, code in (site.get("availabilities") or {}).items():
+                    day = datetime.date.fromisoformat(stamp[:10])
+                    if day in wanted:
+                        out.setdefault(str(cid), {})[day] = availability.recgov_status(code)
+        return out
 
     def _json(self, cg):
         sites, start = [], 0
@@ -196,6 +218,42 @@ class _Mock:
         self.fixtures = fixtures
         self.state = state
 
+    def _month(self, fid, start):
+        """A real capture (availability/<id>_<YYYY-MM>.json) if there is one, else a deterministic month
+        built from the campground's site list: a third of sites booked solid, the rest mostly free with the
+        odd reserved night, every 7th site first-come,
+        and nights more than 180 days out not yet released."""
+        captured = self.fixtures / "availability" / f"{fid}_{start[:7]}.json"
+        if captured.exists():
+            return json.loads(captured.read_text())
+        sites = (self._load("json_api", fid) or {}).get("campsites", [])
+        try:
+            first = datetime.date.fromisoformat(start)
+        except ValueError:
+            return {"campsites": {}, "count": 0}
+        horizon = datetime.date.today() + datetime.timedelta(days=180)
+        days = []
+        d = first
+        while d.month == first.month:
+            days.append(d)
+            d += datetime.timedelta(days=1)
+        out = {}
+        for n, s in enumerate(sites):
+            cid = str(s["campsite_id"])
+            avail = {}
+            for day in days:
+                if day > horizon:
+                    code = "NYR"
+                elif n % 7 == 6:
+                    code = "Not Reservable"
+                else:
+                    # a third of sites booked solid, the rest with the odd reserved night
+                    taken = int(cid) % 3 == 0 or (int(cid) + day.toordinal()) % 11 == 0
+                    code = "Reserved" if taken else "Available"
+                avail[f"{day.isoformat()}T00:00:00Z"] = code
+            out[cid] = {"campsite_id": cid, "site": s.get("name"), "loop": s.get("loop"), "availabilities": avail}
+        return {"campsites": out, "count": len(out)}
+
     def _load(self, kind, fid):
         path = self.fixtures / kind / f"{fid}.json"
         return json.loads(path.read_text()) if fid.isdigit() and path.exists() else None
@@ -224,6 +282,8 @@ class _Mock:
                 return 200, {"METADATA": {"RESULTS": {"CURRENT_COUNT": len(page), "TOTAL_COUNT": len(sites)},
                                           "SEARCH_PARAMETERS": {"LIMIT": limit, "OFFSET": offset, "QUERY": ""}},
                              "RECDATA": page}
+        if parts[:4] == ["api", "camps", "availability", "campground"] and len(parts) == 6 and parts[5] == "month":
+            return 200, self._month(parts[4], query.get("start_date", "")[:10])
         if path == EXPORT_PATH:
             return 200, (self.fixtures / "ridb_export.zip").read_bytes(), "application/zip"
         return None

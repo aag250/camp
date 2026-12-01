@@ -10,11 +10,13 @@ from . import geo, output, templates
 from .http import Client, HttpError
 from .mock_server import MockServer
 from .model import read_campground_ids, read_list_file
+from .availability import CooldownError
 from .providers import ProviderError, registry
 
 ROOT = Path(__file__).resolve().parent.parent
 KEY_FILE = ROOT / ".ridb_api_key"
 MIN_REMOTE_DELAY = 1.0
+COOLDOWN_FILE = ROOT / ".cache" / "cooldown.json"
 ALL_PROVIDERS = ",".join(registry())
 
 
@@ -54,6 +56,11 @@ def _parser():
     f.add_argument("--include-management", action="store_true",
                    help="keep sites the public can't book (camp host / staff / admin; e.g. RIDB MANAGEMENT)")
     f.add_argument("--api-key", help="RIDB key (else $RIDB_API_KEY, else .ridb_api_key)")
+    f.add_argument("--arrive", metavar="YYYY-MM-DD", help="check availability for a stay (with --depart)")
+    f.add_argument("--depart", metavar="YYYY-MM-DD", help="departure day (not a night stayed)")
+    f.add_argument("--available-only", action="store_true", help="with a stay: only sites free every night")
+    f.add_argument("--ignore-cooldown", action="store_true",
+                   help="skip the growing wait between back-to-back real runs (see README)")
 
     t = sub.add_parser("templates", help="regenerate templates/ (campground and attribute lists)")
     t.add_argument("--providers", type=_provider_list, help=f"only refresh these (default: {ALL_PROVIDERS}); "
@@ -113,6 +120,13 @@ def _make_provider(prefix, client, base_url, args):
 
 
 def cmd_fetch(args, log):
+    from .availability import Cooldown, parse_stay, summarize
+
+    if bool(args.arrive) != bool(args.depart):
+        raise ValueError("--arrive and --depart go together")
+    if args.available_only and not args.arrive:
+        raise ValueError("--available-only needs --arrive and --depart")
+    stay = parse_stay(args.arrive, args.depart) if args.arrive else None
     attributes = read_list_file(args.attributes)
     refs = read_campground_ids(args.campgrounds)
     if not refs:
@@ -123,6 +137,8 @@ def cmd_fetch(args, log):
     if not args.local and args.delay < MIN_REMOTE_DELAY:
         log(f"note: --delay raised to {MIN_REMOTE_DELAY}s to stay polite")
 
+    if not args.local and not args.ignore_cooldown:
+        Cooldown(COOLDOWN_FILE).check_and_record()
     client = Client(delay=delay, log=log)
     with _base_url(args.local) as base:
         providers = {p: _make_provider(p, client, base, args) for p in dict.fromkeys(p for p, _ in refs)}
@@ -130,18 +146,24 @@ def cmd_fetch(args, log):
         for n, (prefix, cg) in enumerate(refs, 1):
             tag = f"[{n}/{len(refs)}] {prefix}:{cg}"
             try:
-                sites = providers[prefix].campsites(cg, attributes)
+                sites = providers[prefix].campsites(cg, attributes, stay)
             except (HttpError, OSError, ValueError, KeyError) as e:
                 failures += 1
                 log(f"{tag}: FAILED: {e}")
                 continue
             if not args.include_management:
                 sites = [s for s in sites if s.bookable]
-            results.append(((prefix, cg), sites))
             label = sites[0].campground_name if sites else "no campsites found (bad id?)"
-            log(f"{tag}: {label}: {len(sites)} sites")
+            note = ""
+            if stay:
+                free = sum(summarize(stay, s.availability or {})[0] == "Yes" for s in sites)
+                note = f", {free} free all {len(stay.nights)} night(s)"
+                if args.available_only:
+                    sites = [s for s in sites if summarize(stay, s.availability or {})[0] == "Yes"]
+            results.append(((prefix, cg), sites))
+            log(f"{tag}: {label}: {len(sites)} sites{note}")
 
-    for path in output.write_all(args.out, results, attributes):
+    for path in output.write_all(args.out, results, attributes, stay):
         log(f"wrote {path}")
     used = ", ".join(registry()[p].label for p in providers)
     log(f"{client.request_count} requests ({used}{'; local mock' if args.local else ''})")
@@ -241,6 +263,6 @@ def main(argv=None, log=None):
     args = _parser().parse_args(argv)
     try:
         return {"fetch": cmd_fetch, "templates": cmd_templates, "campgrounds": cmd_campgrounds}[args.command](args, log)
-    except (ProviderError, ValueError, FileNotFoundError) as e:
+    except (ProviderError, ValueError, FileNotFoundError, CooldownError) as e:
         log(f"error: {e}")
         return 2
