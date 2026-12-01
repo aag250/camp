@@ -6,7 +6,7 @@ REPO="${VERCEL_GIT_REPO_OWNER:-aag250}/${VERCEL_GIT_REPO_SLUG:-camp}"
 OUT=dist
 rm -rf "$OUT"
 mkdir -p "$OUT/data"
-cp web/index.html web/styles.css "$OUT/"
+cp web/index.html web/styles.css web/favicon.svg "$OUT/"
 cp -R web/js "$OUT/js"
 cp -R web/vendor "$OUT/vendor"
 curl -fsSL --retry 3 "https://codeload.github.com/$REPO/tar.gz/refs/heads/data" | tar -xz --strip-components=1 -C "$OUT/data"
