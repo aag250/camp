@@ -376,10 +376,28 @@ function restoreFromUrl() {
     const field = form.elements.namedItem(k);
     if (field && k !== "providers" && "value" in field) field.value = v;
   }
+  sortChosen = params.has("sort") && params.get("sort") !== "distance";
+  syncDistanceOption();
   form.requestSubmit();
 }
 
 $("#criteria").addEventListener("submit", onSubmit);
+
+// bug-8: "Distance" only makes sense with a starting point. Grey it out while Near is empty; when Near gets a
+// value, go back to sorting by distance unless the visitor picked another sort themselves.
+let sortChosen = false;
+function syncDistanceOption() {
+  const form = $("#criteria");
+  const option = form.elements.sort.querySelector('option[value="distance"]');
+  const hasNear = form.elements.near.value.trim() !== "";
+  option.disabled = !hasNear;
+  option.textContent = hasNear ? "Distance" : "Distance (enter Near first)";
+  if (!hasNear && form.elements.sort.value === "distance") form.elements.sort.value = "state";
+  else if (hasNear && !sortChosen) form.elements.sort.value = "distance";
+}
+$("#criteria").elements.near.addEventListener("input", syncDistanceOption);
+$("#criteria").elements.sort.addEventListener("change", () => { sortChosen = true; });
+syncDistanceOption();
 $("#select-all").addEventListener("change", (e) => {
   // only the campgrounds the search is showing
   for (const c of state.matching) {
