@@ -42,6 +42,8 @@ class TestExportWeb(TmpDirTest):
         self.assertEqual(a03["Driveway Entry"], "Pull-Through")
         self.assertEqual(a03["url"], "https://www.recreation.gov/camping/campsites/7125")
         self.assertEqual(len(rows), 170)                          # MANAGEMENT sites excluded
+        self.assertEqual(a03["Capacity/Size Rating"], "Single")
+        self.assertIn("Capacity/Size Rating", webexport.SITE_COLUMNS)
         ca = self.read("ca/sites/CA.json")["campgrounds"]
         self.assertEqual(len(ca["453"]), 24)                      # non-web-bookable units excluded
         bidwell = dict(zip(webexport.SITE_COLUMNS, ca["797"][0]))

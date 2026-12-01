@@ -7,13 +7,14 @@ import { CampMap } from "./map.js";
 
 const DATA = "/data";
 const SHOWN_COLUMNS = [
-  "campground", "site", "loop", "type", "fit", "Max Vehicle Length", "Driveway Length", "Site Length", "Driveway Entry",
+  "campground", "site", "loop", "type", "Capacity/Size Rating", "fit", "Max Vehicle Length", "Driveway Length", "Site Length", "Driveway Entry",
   "Driveway Surface", "Driveway Grade", "Site Height/Overhead Clearance", "Max Num of Vehicles",
   "Electricity Hookup", "Water Hookup", "Sewer Hookup",
 ];
 // Short headers keep the table narrow; the full name is the header's tooltip.
 const LABELS = {
   campground: "Campground", site: "Site", loop: "Loop", type: "Type", fit: "Fits (ft)",
+  "Capacity/Size Rating": "Single/Double",
   "Max Vehicle Length": "Max vehicle (ft)", "Driveway Length": "Driveway (ft)", "Site Length": "Site len (ft)",
   "Driveway Entry": "Entry", "Driveway Surface": "Surface", "Driveway Grade": "Grade",
   "Site Height/Overhead Clearance": "Clearance (ft)", "Max Num of Vehicles": "Vehicles",

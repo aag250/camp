@@ -24,8 +24,10 @@ SITE_LENGTH = "Site Length(Camp Space/Unit Max Length)"
 SITE_WIDTH = "Site Width (Camp Space/Unit Max Width)"
 # Shared name <- where ReserveCalifornia keeps it. Everything else is passed through under its own name.
 SHARED = {"Max Vehicle Length": "grid VehicleLength", "Driveway Entry": "details PullInTypeName",
+          "Capacity/Size Rating": "derived from the site type when it names it",
           "Site Length": SITE_LENGTH, "Site Width": SITE_WIDTH, "Max Num of Vehicles": "details MaxVehicles"}
-GRID_ATTRIBUTES = {norm("Max Vehicle Length")}  # available without a per-site details request
+# available without a per-site details request (capacity is derived from the grid's site type)
+GRID_ATTRIBUTES = {norm("Max Vehicle Length"), norm("Capacity/Size Rating")}
 # Amenity names seen in the captured campgrounds (Nov 2026). Others may exist and still work when requested.
 NATIVE_ATTRIBUTES = [
     "Bathroom Type", "BBQ", "Campfire Allowed", "Driveway Grade", "Driveway Surface", "Electricity Hookup",
@@ -34,6 +36,18 @@ NATIVE_ATTRIBUTES = [
     "Shower Type", "Site Height/Overhead Clearance", "Site Reserve Type", "Standard Campsite", "Tent Pad Length",
     "Tent Pad Width", "Toilet Type", "Water Hookup", SITE_LENGTH, SITE_WIDTH,
 ]
+
+
+def capacity_from_type(site_type):
+    """ReserveCalifornia has no capacity field; some site types name it ("Premium Double Hook Up ...",
+    "Group Campsite", "Mini-Group Campsite"). Returns Single/Double/Triple/Quad/Group, or "" when the type
+    doesn't say (we don't assume Single)."""
+    words = site_type.casefold().replace("-", " ").split()
+    for word, label in (("double", "Double"), ("triple", "Triple"), ("quad", "Quad"), ("group", "Group"),
+                        ("single", "Single")):
+        if word in words:
+            return label
+    return ""
 
 
 def grid_body(facility_id, start, last_night=None):
@@ -112,6 +126,7 @@ class ReserveCal(Provider):
                 attrs[norm("Site Length")] = amenities.get(SITE_LENGTH, "")
                 attrs[norm("Site Width")] = amenities.get(SITE_WIDTH, "")
                 type_ = type_ or amenities.get("Standard Campsite") or (d.get("UnitType") or {}).get("Name", "")
+            attrs.setdefault(norm("Capacity/Size Rating"), capacity_from_type(type_))
             attrs = {k: "" if v is None else str(v) for k, v in attrs.items()}
             sites.append(Campsite(
                 provider="ca", campground_id=str(campground_id), campground_name=name,

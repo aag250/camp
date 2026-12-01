@@ -71,6 +71,18 @@ class TestReserveCal(unittest.TestCase):
         sites = self.rc.campsites("453", ["Max Vehicle Length"])
         self.assertEqual(sum(not s.bookable for s in sites), 2)
 
+    def test_capacity_from_type(self):
+        cases = {"Premium Double Hook Up (E/W/S) Campsite": "Double", "Group Tent Campsite": "Group",
+                 "Mini-Group Campsite": "Group", "Equestrian Group Primitive Campsite": "Group",
+                 "Campsite": "", "Tent Campsite": "", "Hook Up (E/W/S) Campsite": "", "Doubletree Campsite": ""}
+        for site_type, want in cases.items():
+            self.assertEqual(reservecal.capacity_from_type(site_type), want, site_type)
+
+    def test_capacity_needs_no_detail_requests(self):
+        sites = self.rc.campsites("797", ["Capacity/Size Rating", "Max Vehicle Length"])
+        self.assertEqual(self.requests("search/details"), [])
+        self.assertEqual({s.get("Capacity/Size Rating") for s in sites}, {""})  # "Hook Up (E/W/S) Campsite"
+
     def test_query_date_is_next_mid_summer(self):
         self.assertEqual(reservecal.query_date(datetime.date(2026, 11, 29)), datetime.date(2027, 7, 15))
         self.assertEqual(reservecal.query_date(datetime.date(2027, 3, 1)), datetime.date(2027, 7, 15))

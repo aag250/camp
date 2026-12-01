@@ -102,7 +102,7 @@ class TestNormalize(unittest.TestCase):
         ("Sewer Hookup", "Y", "Yes"), ("Sewer Hookup", "Sewer Hookup", "Yes"), ("Water Hookup", "NO", "No"),
         ("Is Equipment Mandatory", "true", "Yes"), ("Driveway Surface", "GRAVEL", "Gravel"),
         ("Site Access", "Drive In", "Drive-In"), ("Site Access", "Hike-In,Boat-In", "Hike-In,Boat-In"),
-        ("Driveway Grade", "n/a", "N/A"),
+        ("Driveway Grade", "n/a", "N/A"), ("Capacity/Size Rating", "DOUBLE", "Double"),
         # spellings seen on ReserveCalifornia
         ("Driveway Entry", "Back In", "Back-In"), ("Driveway Entry", "Pull Through", "Pull-Through"),
         ("Driveway Entry", "Unknown", "N/A"), ("Driveway Entry", "Not Applicable", "N/A"),

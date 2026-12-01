@@ -60,7 +60,7 @@ def value(attr, raw):
         return "Yes"
     if low in NO:
         return "No"
-    if key in {norm("Driveway Grade"), norm("Driveway Surface"), norm("Shade")}:
+    if key in {norm("Driveway Grade"), norm("Driveway Surface"), norm("Shade"), norm("Capacity/Size Rating")}:
         return _title(v)
     return v
 

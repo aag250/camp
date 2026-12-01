@@ -20,7 +20,7 @@ from pathlib import Path
 SCHEMA = 1
 # Columns shown in the site table. Values are already standardized by the providers.
 SITE_ATTRIBUTES = [
-    "Max Vehicle Length", "Driveway Length", "Site Length", "Site Width", "Driveway Entry", "Driveway Surface",
+    "Capacity/Size Rating", "Max Vehicle Length", "Driveway Length", "Site Length", "Site Width", "Driveway Entry", "Driveway Surface",
     "Driveway Grade", "Site Height/Overhead Clearance", "Max Num of Vehicles", "Electricity Hookup",
     "Water Hookup", "Sewer Hookup", "Full Hookup", "Shade", "Site Access", "Pets Allowed",
     "Equipment: Trailer", "Equipment: RV", "Equipment: Fifth Wheel",
