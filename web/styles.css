@@ -164,4 +164,8 @@ tr.flash td { animation: flash 2s ease-out; }
 .band-25 { background: #fdae61; color: #111; }
 .band-20 { background: #f46d43; color: #111; }
 .band-0 { background: #d73027; color: #fff; }
-.band-unknown { background: #fff; color: #111; }
+.band-unknown { background: #c9c9c9; color: #111; }
+/* sites hidden by the filters: drawn, uncoloured, so neighbours are visible */
+.band-off { background: rgba(255, 255, 255, .55); color: #555; }
+.site-dot.site-off span { border: 1.5px dashed #666; box-shadow: none; font-weight: 600; }
+.site-legend i.band-off { border-style: dashed; }

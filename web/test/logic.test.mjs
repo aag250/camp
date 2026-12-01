@@ -246,15 +246,13 @@ test("rvCatalog: RV-only counts, drops campgrounds without RV sites, keeps unkno
 });
 
 test("lengthBand: fixed buckets from '19 and under' to '50+'; no length is 'unknown'", async () => {
-  const { lengthBand, LENGTH_BANDS, UNKNOWN_BAND, mapLengthKey } = await import("../js/logic.js");
+  const { lengthBand, LENGTH_BANDS, UNKNOWN_BAND } = await import("../js/logic.js");
   const label = (ft) => lengthBand(ft).label;
   assert.deepEqual([106, 50, 49, 45, 44, 40, 39, 35, 34, 30, 29, 25, 24, 20, 19, 1].map(label), [
     "50+ ft", "50+ ft", "45–49", "45–49", "40–44", "40–44", "35–39", "35–39", "30–34", "30–34", "25–29", "25–29",
     "20–24", "20–24", "19 and under", "19 and under"]);
   assert.equal(LENGTH_BANDS.length, 8);
   for (const v of [null, undefined, 0, "40", Number.NaN]) assert.equal(lengthBand(v), UNKNOWN_BAND, String(v));
-  assert.equal(mapLengthKey([{ "Driveway Length": null }, { "Driveway Length": 40 }]), "Driveway Length");
-  assert.equal(mapLengthKey([{ fit: 40 }]), "fit");  // ReserveCalifornia: no driveway lengths
 });
 
 test("no inline style attributes: the CSP (style-src 'self') would drop them on the deployed site", () => {

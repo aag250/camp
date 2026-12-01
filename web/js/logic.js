@@ -301,7 +301,8 @@ export function directionsUrl(origin, dest) {
   return `https://www.google.com/maps/dir/?${params}`;
 }
 
-// Step 3 site map: fixed length buckets, red = short to green = long. Colours live in styles.css (.band-*): the CSP
+// Step 3 site map: driveway length only (no fallback to other lengths), in fixed buckets, red = short to
+// green = long; 0 / missing is "no driveway length". Colours live in styles.css (.band-*): the CSP
 // (style-src 'self') blocks inline style attributes.
 export const LENGTH_BANDS = [
   { min: 50, cls: "band-50", label: "50+ ft" },
@@ -313,15 +314,10 @@ export const LENGTH_BANDS = [
   { min: 20, cls: "band-20", label: "20–24" },
   { min: 0, cls: "band-0", label: "19 and under" },
 ];
-export const UNKNOWN_BAND = { min: null, cls: "band-unknown", label: "unknown" };
+export const UNKNOWN_BAND = { min: null, cls: "band-unknown", label: "no driveway length" };
 
 /** The band for a length in feet; UNKNOWN_BAND when there's no positive number. */
 export function lengthBand(feet) {
   if (typeof feet !== "number" || !(feet > 0)) return UNKNOWN_BAND;
   return LENGTH_BANDS.find((b) => feet >= b.min);
-}
-
-/** Which length colours a campground's site map: driveway length when any site has one, else fit length. */
-export function mapLengthKey(rows) {
-  return rows.some((r) => typeof r["Driveway Length"] === "number" && r["Driveway Length"] > 0) ? "Driveway Length" : "fit";
 }

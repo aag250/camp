@@ -140,35 +140,47 @@ export class SiteMap {
     this.labels = labels;
   }
 
-  /** rows: the sites to draw (already filtered); lengthKey: "Driveway Length" or "fit". */
-  show(rows, lengthKey, { band, bands, unknown, label }) {
+  /**
+   * all: every site of the campground; shown: the rows the table lists (a Set). Listed sites are coloured by
+   * lengthKey; the rest are drawn as uncoloured outlines underneath, so neighbours stay visible. Returns
+   * {placed, listed}: sites drawn, and how many of them are listed.
+   */
+  show(all, shown, lengthKey, { band, bands, unknown, label }) {
     const L = this.L;
     this.layer.clearLayers();
-    const placed = rows.filter((r) => r.lat != null && r.lon != null);
-    // longest last, so they're drawn on top where dots overlap
-    placed.sort((a, b) => (a[lengthKey] ?? 0) - (b[lengthKey] ?? 0));
-    for (const r of placed) {
+    const placed = all.filter((r) => r.lat != null && r.lon != null);
+    const value = (r) => (r[lengthKey] > 0 ? r[lengthKey] : 0);
+    // draw order: filtered-out sites first (underneath), then listed ones shortest to longest (longest on top)
+    const rank = (r) => (shown.has(r) ? 1 + value(r) : 0);
+    placed.sort((a, b) => rank(a) - rank(b));
+    let listed = 0;
+    placed.forEach((r, i) => {
+      const on = shown.has(r);
+      if (on) listed++;
       const b = band(r[lengthKey]);
-      // the site number sits on the dot (a badge); zoomed out, badges shrink to plain dots (CSS .labels-off)
+      // the site number sits on the badge; zoomed out, badges shrink to plain dots (CSS .labels-off)
       const icon = L.divIcon({
-        className: "site-dot", iconSize: null,
-        html: `<span class="${b.cls}">${escapeHtml(r.site)}</span>`,
+        className: on ? "site-dot" : "site-dot site-off", iconSize: null,
+        html: `<span class="${on ? b.cls : "band-off"}">${escapeHtml(r.site)}</span>`,
       });
-      L.marker([r.lat, r.lon], { icon, title: `Site ${r.site}`, riseOnHover: true })
-        .bindPopup(`<b>Site ${escapeHtml(r.site)}</b><br>${escapeHtml(label)}: ${r[lengthKey] != null ? `${r[lengthKey]} ft` : "unknown"}`)
-        .on("click", () => this.onPick(r))
+      const length = `${escapeHtml(label)}: ${r[lengthKey] > 0 ? `${r[lengthKey]} ft` : "not listed"}`;
+      const marker = L.marker([r.lat, r.lon], { icon, title: `Site ${r.site}${on ? "" : " (hidden by filters)"}`,
+        riseOnHover: true, zIndexOffset: i })
+        .bindPopup(`<b>Site ${escapeHtml(r.site)}</b><br>${length}${on ? "" : "<br><i>Hidden by the filters</i>"}`)
         .addTo(this.layer);
-    }
-    const used = new Set(placed.map((r) => band(r[lengthKey])));
+      if (on) marker.on("click", () => this.onPick(r));
+    });
+    const used = new Set(placed.filter((r) => shown.has(r)).map((r) => band(r[lengthKey])));
+    const off = placed.length > listed ? [{ cls: "band-off", label: "hidden by filters" }] : [];
     this.legend.getContainer().innerHTML = `<b>${escapeHtml(label)}</b>`
-      + [...bands, ...(used.has(unknown) ? [unknown] : [])]  // fixed buckets: the full scale on every campground
+      + [...bands, ...(used.has(unknown) ? [unknown] : []), ...off]  // fixed buckets: the full scale everywhere
         .map((b) => `<div><i class="${b.cls}"></i>${escapeHtml(b.label)}</div>`).join("");
     if (!this.fitted && placed.length) {
       this.map.fitBounds(placed.map((r) => [r.lat, r.lon]), { padding: [16, 16], maxZoom: 18 });
       this.fitted = true;
     }
     this.labels();
-    return placed.length;
+    return { placed: placed.length, listed };
   }
 
   /** Leaflet measures its container when created; call after the container becomes visible. */

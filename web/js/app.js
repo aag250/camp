@@ -1,6 +1,6 @@
 // UI. Reads only this site's own /data/ files (the data branch); never contacts the booking sites.
 import {
-  arrange, decodeCatalog, decodeSites, directionsUrl, filterRows, LENGTH_BANDS, lengthBand, mapLengthKey, matchesSearch,
+  arrange, decodeCatalog, decodeSites, directionsUrl, filterRows, LENGTH_BANDS, lengthBand, matchesSearch,
   naturalCompare, parseOrigin, photoUrl, UNKNOWN_BAND, rvAllowed, rvCatalog, select, sortRows, toCsv,
 } from "./logic.js";
 import { geocode } from "./geocode.js";
@@ -298,7 +298,7 @@ function renderSites(picks, loaded) {
     const sortKey = DEFAULT_SORT.find((k) => columns.includes(k)) || null;
     const located = rows.some((r) => r.lat != null && r.lon != null);
     return { cg, rows, columns, numeric, sort: { key: sortKey, dir: "desc" }, filters: {}, showFilters: false, el: null,
-      located, lengthKey: mapLengthKey(rows), siteMap: null };
+      located, siteMap: null };
   });
   const box = $("#sites");
   box.replaceChildren(...state.tables.map(buildTable));
@@ -373,13 +373,17 @@ const MAP_BANDS = { band: lengthBand, bands: LENGTH_BANDS, unknown: UNKNOWN_BAND
 
 function renderSiteMap(t, rows) {
   if (!t.siteMap) return;
-  const label = t.lengthKey === "fit" ? "Fits (ft)" : "Driveway (ft)";
-  const placed = t.siteMap.show(rows, t.lengthKey, { ...MAP_BANDS, label });
-  const missing = rows.length - placed;
+  const shown = new Set(rows);
+  const { placed, listed } = t.siteMap.show(t.rows, shown, "Driveway Length", { ...MAP_BANDS, label: "Driveway (ft)" });
+  const noDriveway = rows.filter((r) => r.lat != null && !(r["Driveway Length"] > 0)).length;
+  const unplaced = rows.length - listed;
   t.el.querySelector(".site-map-note").textContent = [
-    `Showing the ${placed} site(s) listed below, coloured by ${t.lengthKey === "fit" ? "the longest length each site lists" : "driveway length"}.`,
-    missing ? `${missing} have no map position.` : "",
-    "Click a dot to find its row.",
+    `All ${placed} mapped sites are shown; the ${listed} listed below are coloured by driveway length`
+      + (placed > listed ? ", the others are outlined." : "."),
+    noDriveway === listed && listed ? "This campground lists no driveway lengths, so they're grey."
+      : noDriveway ? `${noDriveway} listed site(s) have no driveway length (grey).` : "",
+    unplaced ? `${unplaced} listed site(s) have no map position.` : "",
+    "Click a coloured badge to find its row.",
   ].filter(Boolean).join(" ");
 }
 
