@@ -1,4 +1,4 @@
-// Run: node --test web/test   (CI sets DATA_DIR and GOLDEN for the parity tests; see .github/workflows/ci.yml)
+// Run: node --test 'web/test/*.test.mjs'   (CI sets DATA_DIR and GOLDEN for the parity tests; see .github/workflows/ci.yml)
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";

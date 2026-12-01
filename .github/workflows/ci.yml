@@ -66,7 +66,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          { for f in web/js/*.js; do node --check "$f" || exit 1; done && node --test web/test/; } 2>&1 | tee web-test.log
+          { for f in web/js/*.js; do node --check "$f" || exit 1; done && node --test 'web/test/*.test.mjs'; } 2>&1 | tee web-test.log
       - name: Report failures as annotations (readable without logging in)
         if: failure()
         shell: bash

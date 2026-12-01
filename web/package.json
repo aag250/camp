@@ -2,5 +2,5 @@
   "private": true,
   "description": "campinfo web app: plain ES modules, no dependencies, no build step",
   "type": "module",
-  "scripts": { "test": "node --test test/" }
+  "scripts": { "test": "node --test test/*.test.mjs" }
 }

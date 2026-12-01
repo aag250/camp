@@ -242,7 +242,7 @@ python3 -m unittest discover -s tests -t .
 ```
 
 All tests run against the local mock. CI (`.github/workflows/ci.yml`) also runs the web app's logic tests
-under Node (`node --test web/test/`), including a parity check against the CLI's own filtering on the same data. `tests/__init__.py` blocks any non-localhost connection, so a test
+under Node (`node --test 'web/test/*.test.mjs'`), including a parity check against the CLI's own filtering on the same data. `tests/__init__.py` blocks any non-localhost connection, so a test
 can't accidentally hit the real servers. To try the mock interactively: `python3 -m campinfo.mock_server 8765`.
 
 ### Observed API behaviour (Nov 2026), mirrored by the mock
