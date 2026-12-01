@@ -26,8 +26,8 @@
           <label><span class="label-row">Rig length (ft) <span class="tip" tabindex="0" role="note" aria-label="At least one site this long. Permissive: any of max vehicle, driveway, site or permitted-equipment length counts." data-tip="At least one site this long. Permissive: any of max vehicle, driveway, site or permitted-equipment length counts.">ⓘ</span></span>
             <input name="minLength" aria-description="At least one site this long. Permissive: any of max vehicle, driveway, site or permitted-equipment length counts." type="number" min="0" max="100" step="1" placeholder="e.g. 28">
           </label>
-          <label><span class="label-row">Minimum bookable sites <span class="tip" tabindex="0" role="note" aria-label="Total bookable sites, long or not. 2 hides single-site and first-come-only listings." data-tip="Total bookable sites, long or not. 2 hides single-site and first-come-only listings.">ⓘ</span></span>
-            <input name="minSites" aria-description="Total bookable sites, long or not. 2 hides single-site and first-come-only listings." type="number" min="0" max="500" step="1" value="2">
+          <label><span class="label-row">Minimum bookable sites <span class="tip" tabindex="0" role="note" aria-label="Bookable sites, long or not (only RV / trailer sites when that box is checked). 2 hides single-site and first-come-only listings." data-tip="Bookable sites, long or not (only RV / trailer sites when that box is checked). 2 hides single-site and first-come-only listings.">ⓘ</span></span>
+            <input name="minSites" aria-description="Bookable sites, long or not (only RV / trailer sites when that box is checked). 2 hides single-site and first-come-only listings." type="number" min="0" max="500" step="1" value="2">
           </label>
           <label><span class="label-row">Near (address, ZIP or lat,lon) <span class="tip" tabindex="0" role="note" aria-label="Straight-line distance, no driving distances. Addresses are looked up with OpenStreetMap's Nominatim; ZIPs and lat,lon stay on this site." data-tip="Straight-line distance, no driving distances. Addresses are looked up with OpenStreetMap's Nominatim; ZIPs and lat,lon stay on this site.">ⓘ</span></span>
             <input name="near" aria-description="Straight-line distance, no driving distances. Addresses are looked up with OpenStreetMap's Nominatim; ZIPs and lat,lon stay on this site." type="text" placeholder="e.g. 93720, or 123 Main St, Auburn, CA" autocomplete="street-address">
@@ -39,6 +39,8 @@
           <label>States
             <input name="states" type="text" placeholder="e.g. CA, OR (blank = all)">
           </label>
+          <label class="inline"><input type="checkbox" name="rvOnly" checked aria-description="Counts, lengths and site lists leave out tent-only, walk-in, hike-in, boat-in, cabin, yurt and similar sites, and campgrounds with none are hidden. Sites whose type doesn't say are kept."> RV / trailer sites only
+            <span class="tip" tabindex="0" role="note" aria-label="Counts, lengths and site lists leave out tent-only, walk-in, hike-in, boat-in, cabin, yurt and similar sites, and campgrounds with none are hidden. Sites whose type doesn't say are kept." data-tip="Counts, lengths and site lists leave out tent-only, walk-in, hike-in, boat-in, cabin, yurt and similar sites, and campgrounds with none are hidden. Sites whose type doesn't say are kept.">ⓘ</span></label>
           <fieldset>
             <legend>Booking sites</legend>
             <label class="inline"><input type="checkbox" name="providers" value="us" checked> recreation.gov</label>
@@ -92,7 +94,6 @@
       <h2 id="h-sites"><span class="num">3</span> Sites</h2>
       <div class="toolbar">
         <label class="inline"><input type="checkbox" id="only-fit" checked> Only sites that fit</label>
-        <label class="inline" title="Hides tent-only, walk-in, hike-in, boat-in, cabin, yurt and similar sites. Sites whose type doesn't say stay visible."><input type="checkbox" id="rv-only" checked> Hide sites that don't take RVs</label>
         <button type="button" id="download-csv">Download CSV</button>
       </div>
       <div id="sites"></div>

@@ -19,8 +19,23 @@ export function decodeCatalog(provider, json) {
       sites: r[ix.sites] ?? null,
       // null = never measured; otherwise [[feet, count], ...] longest first
       lengths: lengths == null ? null : lengths.map(([ft, n]) => [Number(ft), Number(n)]),
+      // same, counting only sites that may take RVs; null = no site details (or data from before feat-6)
+      rvSites: ix.rvSites == null ? null : r[ix.rvSites] ?? null,
+      rvLengths: ix.rvLengths == null || r[ix.rvLengths] == null ? null
+        : r[ix.rvLengths].map(([ft, n]) => [Number(ft), Number(n)]),
     };
   });
+}
+
+/**
+ * The catalog as seen by someone with an RV or trailer: counts and lengths cover only sites that may take one
+ * (tent-only, walk-in, cabin... left out), and campgrounds with none are dropped. Campgrounds without RV counts
+ * keep their totals (unknown is kept, not guessed).
+ */
+export function rvCatalog(catalog) {
+  return catalog
+    .filter((c) => c.rvSites !== 0)
+    .map((c) => (c.rvSites == null ? c : { ...c, sites: c.rvSites, lengths: c.rvLengths ?? [] }));
 }
 
 /** Bookable sites that fit `minLength` feet; null if the campground was never measured. */

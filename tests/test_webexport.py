@@ -68,6 +68,26 @@ class TestExportWeb(TmpDirTest):
         us = {r[0]: r for r in self.read("us/catalog.json")["rows"]}
         self.assertEqual(us["232805"][ix["lengths"]], [[40, 7], [30, 10], [20, 4], [15, 2]])
 
+    def test_catalog_rv_counts(self):
+        """feat-6: rvSites / rvLengths count only sites that may take RVs (same rule as the sites' rv column)."""
+        self.export()
+        ix = {c: i for i, c in enumerate(webexport.CATALOG_COLUMNS)}
+        for p in ("us", "ca"):
+            sites = self.read(f"{p}/sites/CA.json")
+            rv = webexport.SITE_COLUMNS.index("rv")
+            for r in self.read(f"{p}/catalog.json")["rows"]:
+                table = sites["campgrounds"].get(str(r[0]))
+                if table is None:
+                    self.assertIsNone(r[ix["rvSites"]], r[0])
+                    continue
+                self.assertEqual(r[ix["rvSites"]], sum(1 for s in table if s[rv] != "No"), r[0])
+                self.assertLessEqual(sum(n for _, n in r[ix["rvLengths"]]), r[ix["rvSites"]])
+        us = {r[0]: r for r in self.read("us/catalog.json")["rows"]}
+        self.assertEqual((us["234039"][ix["sites"]], us["234039"][ix["rvSites"]]), (170, 134))  # tent sites left out
+        self.assertEqual(us["232805"][ix["rvLengths"]], us["232805"][ix["lengths"]])           # all RV-capable
+        ca = {r[0]: r for r in self.read("ca/catalog.json")["rows"]}
+        self.assertEqual((ca["453"][ix["rvSites"]], ca["453"][ix["rvLengths"]]), (13, [[18, 12]]))
+
     def test_refreshing_one_provider_keeps_the_other(self):
         self.export()
         before = self.read("meta.json")["providers"]["us"]

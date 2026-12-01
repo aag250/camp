@@ -1,20 +1,20 @@
 // UI. Reads only this site's own /data/ files (the data branch); never contacts the booking sites.
 import {
   arrange, decodeCatalog, decodeSites, directionsUrl, filterRows, matchesSearch, naturalCompare, parseOrigin,
-  photoUrl, rvAllowed, select, sortRows, toCsv,
+  photoUrl, rvAllowed, rvCatalog, select, sortRows, toCsv,
 } from "./logic.js";
 import { geocode } from "./geocode.js";
 import { CampMap } from "./map.js";
 
 const DATA = "/data";
 const SHOWN_COLUMNS = [
-  "campground", "site", "loop", "type", "rv", "Capacity/Size Rating", "fit", "Max Vehicle Length", "Driveway Length", "Site Length", "Driveway Entry",
+  "campground", "site", "loop", "type", "Capacity/Size Rating", "fit", "Max Vehicle Length", "Driveway Length", "Site Length", "Driveway Entry",
   "Driveway Surface", "Driveway Grade", "Site Height/Overhead Clearance", "Max Num of Vehicles",
   "Electricity Hookup", "Water Hookup", "Sewer Hookup",
 ];
 // Short headers keep the table narrow; the full name is the header's tooltip.
 const LABELS = {
-  campground: "Campground", site: "Site", loop: "Loop", type: "Type", fit: "Fits (ft)", rv: "RVs",
+  campground: "Campground", site: "Site", loop: "Loop", type: "Type", fit: "Fits (ft)",
   "Capacity/Size Rating": "Single/Double",
   "Max Vehicle Length": "Max vehicle (ft)", "Driveway Length": "Driveway (ft)", "Site Length": "Site len (ft)",
   "Driveway Entry": "Entry", "Driveway Surface": "Surface", "Driveway Grade": "Grade",
@@ -33,6 +33,7 @@ const state = {
   shown: [],            // after filters + arrange
   selected: new Set(),  // refs
   minLength: 0,
+  rvOnly: true,         // step 1's "RV sites only": step 2 counts and step 3 rows
   siteFiles: new Map(), // "us/CA" -> Promise<json>
   zipFiles: new Map(),
   matching: [],         // state.shown narrowed by the campground search box
@@ -96,6 +97,7 @@ function readCriteria(form) {
     states: String(f.get("states") || "").split(/[\s,]+/).map((s) => s.trim().toUpperCase()).filter(Boolean),
     providers: f.getAll("providers"),
     sort: f.get("sort") || "state",
+    rvOnly: form.elements.rvOnly.checked,
   };
 }
 
@@ -128,9 +130,13 @@ async function onSubmit(ev) {
     $("#criteria-error").textContent = e.message;
     return;
   }
-  history.replaceState(null, "", `?${new URLSearchParams(new FormData(form)).toString()}`);
+  const query = new URLSearchParams(new FormData(form));
+  query.delete("rvOnly");
+  if (!c.rvOnly) query.set("rv", "0");  // on by default, so old links without it keep RV-only
+  history.replaceState(null, "", `?${query.toString()}`);
   state.minLength = c.minLength;
-  const picked = select(state.catalog, c);
+  state.rvOnly = c.rvOnly;
+  const picked = select(c.rvOnly ? rvCatalog(state.catalog) : state.catalog, c);
   // Distance is the default sort; without a starting point there's no distance, so fall back to state.
   state.sortNote = c.sort === "distance" && !origin ? "Sorted by state, then name: enter a Near location to sort by distance." : "";
   const sort = state.sortNote ? "state" : c.sort;
@@ -337,7 +343,7 @@ function setSort(t, key) {
 function visibleRows(t) {
   const onlyFit = $("#only-fit").checked && state.minLength > 0;
   let rows = onlyFit ? t.rows.filter((r) => (r.fit ?? 0) >= state.minLength) : t.rows;
-  if ($("#rv-only").checked) rows = rows.filter((r) => r.rv !== "No");  // unknown stays visible
+  if (state.rvOnly) rows = rows.filter((r) => r.rv !== "No");  // unknown stays visible
   rows = filterRows(rows, t.filters);
   return t.sort.key ? sortRows(rows, t.sort.key, t.sort.dir) : rows;
 }
@@ -352,7 +358,7 @@ function renderTableRows(t) {
   if (!body) return;
   const rows = visibleRows(t);
   t.el.querySelector(".count").textContent = ` · ${t.cg.state || "?"} · ${rows.length} of ${t.rows.length} sites`
-    + (onlyFit ? ` (fit ${state.minLength} ft)` : "") + ($("#rv-only").checked ? " · RV sites" : "")
+    + (onlyFit ? ` (fit ${state.minLength} ft)` : "") + (state.rvOnly ? " · RV sites" : "")
     + (filtering ? " · filtered" : "");
   for (const btn of t.el.querySelectorAll("button.sort")) {
     const active = btn.dataset.col === t.sort.key;
@@ -434,6 +440,7 @@ function restoreFromUrl() {
   if (![...params.keys()].length) return;
   const form = $("#criteria");
   for (const box of form.querySelectorAll("input[name=providers]")) box.checked = params.getAll("providers").includes(box.value);
+  form.elements.rvOnly.checked = params.get("rv") !== "0";
   for (const [k, v] of params) {
     const field = form.elements.namedItem(k);
     if (field && k !== "providers" && "value" in field) field.value = v;
@@ -495,6 +502,5 @@ for (const btn of document.querySelectorAll(".unselect-all")) {
 }
 for (const btn of document.querySelectorAll(".view-sites")) btn.addEventListener("click", viewSites);
 $("#only-fit").addEventListener("change", () => renderSiteRows());
-$("#rv-only").addEventListener("change", () => renderSiteRows());
 $("#download-csv").addEventListener("click", downloadCsv);
 init();

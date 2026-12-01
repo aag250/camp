@@ -5,7 +5,8 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import {
-  arrange, decodeCatalog, decodeSites, fitting, maxLength, miles, naturalCompare, parseOrigin, select, toCsv,
+  arrange, decodeCatalog, decodeSites, fitting, maxLength, miles, naturalCompare, parseOrigin, rvAllowed, rvCatalog,
+  select, toCsv,
 } from "../js/logic.js";
 
 const cg = (id, sites, lengths, extra = {}) => ({
@@ -89,6 +90,11 @@ test("parity with the Python CLI on exported data", { skip: !(DATA_DIR && GOLDEN
   // the browser's RV type rules agree with campinfo/rv.py for every exported site type
   const { rvFromType } = await import("../js/logic.js");
   for (const [type, verdict] of Object.entries(golden.rvTypes)) assert.equal(rvFromType(type), verdict, type);
+  // feat-6: the catalog's RV counts are what step 3 shows with "RV sites only"
+  for (const c of catalog.filter((x) => x.rvSites != null).slice(0, 50)) {
+    const rows = decodeSites(read(`${c.provider}/sites/${c.state || "XX"}.json`), c.id);
+    assert.equal(rows.filter((r) => rvAllowed(r) !== "No").length, c.rvSites, c.ref);
+  }
   // every catalog row with sites has a site table in its state's file
   for (const c of catalog.filter((x) => x.sites > 0).slice(0, 50)) {
     const file = read(`${c.provider}/sites/${c.state || "XX"}.json`);
@@ -209,4 +215,32 @@ test("directionsUrl builds a Google Maps driving link from what the visitor type
   assert.equal(directionsUrl("", [37, -119]), null);
   assert.equal(directionsUrl("95713", null), null);
   assert.equal(directionsUrl("95713", [null, null]), null);
+});
+
+test("decodeCatalog reads RV counts, and data from before them still loads", () => {
+  const columns = ["id", "name", "state", "lat", "lon", "sites", "lengths"];
+  const old = decodeCatalog("us", { columns, rows: [[1, "A", "CA", 37, -119, 5, [[30, 5]]]] })[0];
+  assert.equal(old.rvSites, null);
+  assert.equal(old.rvLengths, null);
+  const now = decodeCatalog("us", { columns: [...columns, "rvSites", "rvLengths"],
+    rows: [[1, "A", "CA", 37, -119, 5, [[30, 5]], 2, [[30, 2]]], [2, "B", "CA", 37, -119, 3, null, null, null]] });
+  assert.equal(now[0].rvSites, 2);
+  assert.deepEqual(now[0].rvLengths, [[30, 2]]);
+  assert.equal(now[1].rvSites, null);
+});
+
+test("rvCatalog: RV-only counts, drops campgrounds without RV sites, keeps unknown ones", () => {
+  const catalog = [
+    cg(1, 10, [[40, 4], [20, 6]], { rvSites: 4, rvLengths: [[40, 4]] }),
+    cg(2, 8, [[15, 8]], { rvSites: 0, rvLengths: [] }),           // tent-only campground
+    cg(3, 5, [[30, 5]], { rvSites: null, rvLengths: null }),      // no site details: keep totals
+    cg(4, 6, [], { rvSites: 6, rvLengths: [] }),                  // RV sites without lengths
+  ];
+  const rv = rvCatalog(catalog);
+  assert.deepEqual(rv.map((c) => c.id), ["1", "3", "4"]);
+  assert.deepEqual([rv[0].sites, rv[0].lengths], [4, [[40, 4]]]);
+  assert.deepEqual([rv[1].sites, rv[1].lengths], [5, [[30, 5]]]);
+  assert.deepEqual(select(rv, { minSites: 5 }).map((c) => c.id), ["3", "4"]);
+  assert.deepEqual(select(rv, { minLength: 30 }).map((c) => c.id), ["1", "3"]);
+  assert.equal(catalog[0].sites, 10, "the full catalog is left as it was");
 });

@@ -28,7 +28,9 @@ SITE_ATTRIBUTES = [
     "Water Hookup", "Sewer Hookup", "Full Hookup", "Shade", "Site Access", "Pets Allowed",
     "Equipment: Trailer", "Equipment: RV", "Equipment: Fifth Wheel",
 ]
-CATALOG_COLUMNS = ["id", "name", "state", "lat", "lon", "sites", "lengths"]
+# rvSites / rvLengths: the same counts over sites that may take RVs (rv_allowed != "No"); None if the campground
+# has no site details in this export (the web app then falls back to sites / lengths).
+CATALOG_COLUMNS = ["id", "name", "state", "lat", "lon", "sites", "lengths", "rvSites", "rvLengths"]
 SITE_COLUMNS = ["site", "loop", "type", "fit", "rv"] + SITE_ATTRIBUTES + ["campsite_id", "url", "photo"]
 NO_STATE = "XX"
 
@@ -58,11 +60,12 @@ def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, sour
     if pdir.exists():
         shutil.rmtree(pdir)
     states = {c["id"]: (c["state"] or NO_STATE) for c in campgrounds}
+    rv = _rv_counts(sites, fit_length)
     rows = []
     for c in sorted(campgrounds, key=lambda c: int(c["id"])):
-        hist = c.get("lengths")
-        rows.append([c["id"], c["name"], c["state"], c["lat"], c["lon"], c["sites"],
-                     None if hist is None else sorted(([ft, n] for ft, n in hist.items()), reverse=True)])
+        rv_sites, rv_hist = rv.get(str(c["id"]), (None, None))
+        rows.append([c["id"], c["name"], c["state"], c["lat"], c["lon"], c["sites"], _hist(c.get("lengths")),
+                     rv_sites, _hist(rv_hist)])
     _write(pdir / "catalog.json", {"columns": CATALOG_COLUMNS, "rows": rows})
 
     by_state = collections.defaultdict(dict)
@@ -91,6 +94,24 @@ def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, sour
     }
     _write(meta_path, meta)
     return {"campgrounds": len(rows), "sites": n_sites, "files": len(by_state) + 1}
+
+
+def _hist(hist):
+    """{feet: sites} -> [[feet, sites], ...] longest first; None stays None (never measured)."""
+    return None if hist is None else sorted(([ft, n] for ft, n in hist.items()), reverse=True)
+
+
+def _rv_counts(sites, fit_length):
+    """{campground id: (bookable sites that may take RVs, {fit feet: those sites})} for campgrounds with site details.
+    "May take RVs" = rv_allowed isn't "No": unknown types count, as in the web app's site filter."""
+    out = {}
+    for cid, lst in sites.items():
+        ok = [s for s in lst if s.bookable and rv_allowed(s.type, s.equipment) != "No"]
+        if not any(s.bookable for s in lst):
+            continue
+        hist = collections.Counter(int(f) for s in ok if (f := fit_length(s)))
+        out[str(cid)] = (len(ok), dict(hist))
+    return out
 
 
 def _photo_path(url, base):
