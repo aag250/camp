@@ -72,14 +72,24 @@ code { font-size: .9em; }
 .map-popup label { flex-direction: row; align-items: center; gap: .35rem; font-weight: 400; font-size: .85rem; color: #1f2421; }
 
 /* step 3: sortable, filterable site table */
-#site-table button.sort { background: none; color: inherit; padding: 0; font: inherit; font-weight: 600; cursor: pointer; }
-#site-table button.sort::after { content: " ↕"; color: var(--muted); font-weight: 400; }
-#site-table button.sort[data-dir="asc"]::after { content: " ▲"; color: var(--accent); }
-#site-table button.sort[data-dir="desc"]::after { content: " ▼"; color: var(--accent); }
-#site-table { font-size: .85rem; }
-#site-table th, #site-table td { padding: .3rem .4rem; }
-#site-table thead tr:first-child th { white-space: normal; vertical-align: bottom; line-height: 1.2; }
-#site-table tr.filters th { position: static; padding-top: 0; }
-#site-table tr.filters input { width: 100%; min-width: 3.5rem; font-size: .78rem; padding: .2rem .3rem; }
+table button.sort { background: none; color: inherit; padding: 0; font: inherit; font-weight: 600; cursor: pointer; }
+table button.sort::after { content: " ↕"; color: var(--muted); font-weight: 400; }
+table button.sort[data-dir="asc"]::after { content: " ▲"; color: var(--accent); }
+table button.sort[data-dir="desc"]::after { content: " ▼"; color: var(--accent); }
+article.site-table table { font-size: .85rem; }
+article.site-table th, article.site-table td { padding: .3rem .4rem; }
+article.site-table thead tr:first-child th { white-space: normal; vertical-align: bottom; line-height: 1.2; }
+tr.filters th { position: static; padding-top: 0; }
+tr.filters input { width: 100%; min-width: 3.5rem; font-size: .78rem; padding: .2rem .3rem; }
 td.wrap-sm { white-space: normal; min-width: 7rem; max-width: 16rem; }
 button.link { background: none; color: var(--accent); padding: 0; font-weight: 400; text-decoration: underline; }
+
+/* step 3: one table per campground, filter row behind a funnel button */
+article.site-table h3 { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+article.site-table h3 .count { font-weight: 400; }
+.icon-btn { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; padding: 0; border: 1px solid var(--line);
+            background: var(--card); color: var(--muted); border-radius: 6px; }
+.icon-btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.icon-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.icon-btn.active svg { fill: currentColor; color: var(--accent); }
+tr.filters[hidden] { display: none; }

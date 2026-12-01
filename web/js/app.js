@@ -32,10 +32,7 @@ const state = {
   minLength: 0,
   siteFiles: new Map(), // "us/CA" -> Promise<json>
   zipFiles: new Map(),
-  siteRows: [],         // all rows of the selected campgrounds (before table filters)
-  shownRows: [],        // rows currently in the table (for CSV)
-  sort: { key: null, dir: "asc" },
-  filters: {},          // column -> filter text
+  tables: [],           // one per selected campground: {cg, rows, columns, numeric, sort, filters, showFilters, el}
   map: null,
 };
 
@@ -226,85 +223,108 @@ async function viewSites() {
   $("#step-sites").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+const FUNNEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg>';
+const DEFAULT_SORT = ["Driveway Length", "fit"];  // first column the campground has wins; longest first
+
 function renderSites(picks, loaded) {
-  // One table across all selected campgrounds, so sorting and filtering work across them.
-  state.siteRows = [];
-  for (const c of picks) {
-    const json = loaded.get(`${c.provider}/${c.state || "XX"}`);
-    const rows = decodeSites(json, c.id)
-      .sort((a, b) => naturalCompare(a.loop, b.loop) || naturalCompare(a.site, b.site));
-    for (const r of rows) state.siteRows.push({ campground: c.name, ref: c.ref, state: c.state, ...r });
-  }
-  state.columns = SHOWN_COLUMNS.filter((k) => state.siteRows.some((r) => r[k] != null && r[k] !== ""));
-  state.numeric = new Set(state.columns.filter((k) => state.siteRows.some((r) => typeof r[k] === "number")));
+  // One table per campground; each keeps its own sort and filters.
+  state.tables = picks.map((cg) => {
+    const json = loaded.get(`${cg.provider}/${cg.state || "XX"}`);
+    const rows = decodeSites(json, cg.id)
+      .sort((a, b) => naturalCompare(a.loop, b.loop) || naturalCompare(a.site, b.site))
+      .map((r) => ({ campground: cg.name, ref: cg.ref, state: cg.state, ...r }));
+    const columns = SHOWN_COLUMNS.filter((k) => k !== "campground" && rows.some((r) => r[k] != null && r[k] !== ""));
+    const numeric = new Set(columns.filter((k) => rows.some((r) => typeof r[k] === "number")));
+    const sortKey = DEFAULT_SORT.find((k) => columns.includes(k)) || null;
+    return { cg, rows, columns, numeric, sort: { key: sortKey, dir: "desc" }, filters: {}, showFilters: false, el: null };
+  });
   const box = $("#sites");
-  box.replaceChildren();
-  if (!state.siteRows.length) {
-    box.append(el("p", { class: "muted" }, "No site details in this data for the selected campgrounds."));
-    state.shownRows = [];
-    return;
+  box.replaceChildren(...state.tables.map(buildTable));
+  for (const t of state.tables) renderTableRows(t);
+}
+
+function buildTable(t) {
+  const filterBtn = el("button", {
+    type: "button", class: "icon-btn filter-toggle", title: "Show filters", "aria-pressed": "false",
+    "aria-label": `Filter sites of ${t.cg.name}`,
+    onclick: () => {
+      t.showFilters = !t.showFilters;
+      t.el.querySelector("tr.filters").hidden = !t.showFilters;
+      filterBtn.setAttribute("aria-pressed", String(t.showFilters));
+      filterBtn.title = t.showFilters ? "Hide filters" : "Show filters";
+      if (t.showFilters) t.el.querySelector("tr.filters input")?.focus();
+    },
+  });
+  filterBtn.innerHTML = FUNNEL;
+  const clearBtn = el("button", { type: "button", class: "link clear-filters", hidden: true,
+    onclick: () => { t.filters = {}; for (const i of t.el.querySelectorAll("tr.filters input")) i.value = ""; renderTableRows(t); } },
+  "Clear filters");
+  const head = el("h3", {}, t.cg.name, el("span", { class: "muted count" }), filterBtn, clearBtn);
+  if (!t.rows.length) {
+    t.el = el("article", { class: "site-table" }, head, el("p", { class: "muted" }, "No site details in this data."));
+    return t.el;
   }
-  const filterRow = el("tr", { class: "filters" }, state.columns.map((k) => el("th", {},
-    el("input", {
-      type: "search", value: state.filters[k] || "", "aria-label": `Filter ${LABELS[k] || k}`,
-      placeholder: state.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT, title: state.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT,
-      "data-col": k,
-      oninput: (e) => { state.filters[k] = e.target.value; renderSiteRows(); },
-    }))), el("th", {}));
-  const headRow = el("tr", {}, state.columns.map((k) => el("th", { class: state.numeric.has(k) ? "n" : "", title: k },
-    el("button", { type: "button", class: "sort", "data-col": k, onclick: () => setSort(k) }, LABELS[k] || k))),
+  const headRow = el("tr", {}, t.columns.map((k) => el("th", { class: t.numeric.has(k) ? "n" : "", title: k },
+    el("button", { type: "button", class: "sort", "data-col": k, onclick: () => setSort(t, k) }, LABELS[k] || k))),
   el("th", {}, ""));
-  box.append(
-    el("p", { class: "toolbar" }, el("span", { id: "site-count" }),
-      el("button", { type: "button", class: "link", onclick: clearFilters }, "Clear filters")),
-    el("div", { class: "scroll" }, el("table", { id: "site-table" }, el("thead", {}, headRow, filterRow), el("tbody"))));
-  renderSiteRows();
+  const filterRow = el("tr", { class: "filters", hidden: true }, t.columns.map((k) => el("th", {},
+    el("input", {
+      type: "search", "aria-label": `Filter ${LABELS[k] || k}`, "data-col": k,
+      placeholder: t.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT, title: t.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT,
+      oninput: (e) => { t.filters[k] = e.target.value; renderTableRows(t); },
+    }))), el("th", {}));
+  t.el = el("article", { class: "site-table" }, head,
+    el("div", { class: "scroll" }, el("table", {}, el("thead", {}, headRow, filterRow), el("tbody"))));
+  return t.el;
 }
 
-function setSort(key) {
-  state.sort = state.sort.key === key
-    ? { key, dir: state.sort.dir === "asc" ? "desc" : "asc" }
-    : { key, dir: state.numeric.has(key) ? "desc" : "asc" };  // numbers: biggest first is usually wanted
-  renderSiteRows();
+function setSort(t, key) {
+  t.sort = t.sort.key === key
+    ? { key, dir: t.sort.dir === "asc" ? "desc" : "asc" }
+    : { key, dir: t.numeric.has(key) ? "desc" : "asc" };  // numbers: biggest first is usually wanted
+  renderTableRows(t);
 }
 
-function clearFilters() {
-  state.filters = {};
-  for (const input of document.querySelectorAll("#site-table .filters input")) input.value = "";
-  renderSiteRows();
-}
-
-function renderSiteRows() {
-  if (!document.querySelector("#site-table")) return;  // nothing shown yet
+function visibleRows(t) {
   const onlyFit = $("#only-fit").checked && state.minLength > 0;
-  let rows = onlyFit ? state.siteRows.filter((r) => (r.fit ?? 0) >= state.minLength) : state.siteRows;
-  rows = filterRows(rows, state.filters);
-  if (state.sort.key) rows = sortRows(rows, state.sort.key, state.sort.dir);
-  state.shownRows = rows;
-  const total = state.siteRows.length;
-  const campgrounds = new Set(rows.map((r) => r.ref)).size;
-  $("#site-count").textContent = `${rows.length.toLocaleString()} of ${total.toLocaleString()} sites`
-    + ` in ${campgrounds} campground${campgrounds === 1 ? "" : "s"}`
-    + (onlyFit ? ` (only sites that fit ${state.minLength} ft)` : "");
-  for (const btn of document.querySelectorAll("#site-table button.sort")) {
-    const active = btn.dataset.col === state.sort.key;
-    btn.closest("th").setAttribute("aria-sort", active ? (state.sort.dir === "asc" ? "ascending" : "descending") : "none");
-    btn.dataset.dir = active ? state.sort.dir : "";
+  let rows = onlyFit ? t.rows.filter((r) => (r.fit ?? 0) >= state.minLength) : t.rows;
+  rows = filterRows(rows, t.filters);
+  return t.sort.key ? sortRows(rows, t.sort.key, t.sort.dir) : rows;
+}
+
+function renderTableRows(t) {
+  if (!t.el) return;
+  const onlyFit = $("#only-fit").checked && state.minLength > 0;
+  const filtering = Object.values(t.filters).some((v) => String(v ?? "").trim());
+  t.el.querySelector(".clear-filters").hidden = !filtering;
+  t.el.querySelector(".filter-toggle").classList.toggle("active", filtering);
+  const body = t.el.querySelector("tbody");
+  if (!body) return;
+  const rows = visibleRows(t);
+  t.el.querySelector(".count").textContent = ` · ${t.cg.state || "?"} · ${rows.length} of ${t.rows.length} sites`
+    + (onlyFit ? ` (fit ${state.minLength} ft)` : "") + (filtering ? " · filtered" : "");
+  for (const btn of t.el.querySelectorAll("button.sort")) {
+    const active = btn.dataset.col === t.sort.key;
+    btn.closest("th").setAttribute("aria-sort", active ? (t.sort.dir === "asc" ? "ascending" : "descending") : "none");
+    btn.dataset.dir = active ? t.sort.dir : "";
   }
-  const body = document.querySelector("#site-table tbody");
   const frag = document.createDocumentFragment();
   for (const r of rows) {
     frag.append(el("tr", {},
-      state.columns.map((k) => el("td", { class: WRAP.has(k) ? "wrap-sm" : typeof r[k] === "number" ? "n" : "" }, r[k] ?? "")),
+      t.columns.map((k) => el("td", { class: WRAP.has(k) ? "wrap-sm" : typeof r[k] === "number" ? "n" : "" }, r[k] ?? "")),
       el("td", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Book ↗"))));
   }
   body.replaceChildren(frag);
-  if (!rows.length) body.append(el("tr", {}, el("td", { colspan: state.columns.length + 1, class: "muted" }, "No sites match.")));
+  if (!rows.length) body.append(el("tr", {}, el("td", { colspan: t.columns.length + 1, class: "muted" }, "No sites match.")));
+}
+
+function renderSiteRows() {
+  for (const t of state.tables) renderTableRows(t);
 }
 
 function downloadCsv() {
   const cols = ["ref", "campground", "state", ...SHOWN_COLUMNS.filter((k) => k !== "campground"), "campsite_id", "url"];
-  const csv = toCsv(cols, state.shownRows.map((r) => cols.map((k) => r[k])));
+  const csv = toCsv(cols, state.tables.flatMap(visibleRows).map((r) => cols.map((k) => r[k])));
   const a = el("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "campsites.csv" });
   document.body.append(a);
   a.click();
