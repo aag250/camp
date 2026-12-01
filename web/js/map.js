@@ -65,7 +65,17 @@ export class CampMap {
 
   /** Re-style markers after the selection changed (from the table or the map). */
   refresh() {
-    for (const { marker, group } of this.markers) marker.setStyle(this.styleFor(group));
+    // Leaflet applies `className` only when a path is created, so toggle the classes on the element itself.
+    for (const { marker, group } of this.markers) {
+      const style = this.styleFor(group);
+      marker.setRadius(style.radius);
+      const path = marker.getElement();
+      if (path) {
+        path.classList.toggle("pin-selected", style.className.includes("pin-selected"));
+        if (style.className.includes("pin-selected")) marker.bringToFront();
+      }
+      marker.setTooltipContent(this.tooltip(group));
+    }
   }
 
   styleFor(group) {
