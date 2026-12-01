@@ -273,7 +273,8 @@ function updateSelection() {
     span.textContent = `${n} of ${state.shown.length.toLocaleString()} selected`
       + (hiddenSelected ? ` (${hiddenSelected} hidden by the search)` : "");
   }
-  $("#select-all").checked = state.matching.length > 0 && state.matching.every((c) => state.selected.has(c.ref));
+  const allPicked = state.matching.every((c) => state.selected.has(c.ref));  // true when nothing matches too
+  for (const btn of document.querySelectorAll(".select-all")) btn.disabled = allPicked;
 }
 
 async function viewSites() {
@@ -553,15 +554,17 @@ for (const tip of document.querySelectorAll(".tip")) {
 }
 $("#criteria").elements.sort.addEventListener("change", () => { sortChosen = true; });
 syncDistanceOption();
-$("#select-all").addEventListener("change", (e) => {
-  // only the campgrounds the search is showing
-  for (const c of state.matching) {
-    e.target.checked ? state.selected.add(c.ref) : state.selected.delete(c.ref);
-    const box = state.rowsByRef.get(c.ref)?.querySelector("input");
-    if (box) box.checked = e.target.checked;
-  }
-  updateSelection();
-});
+// Select all: only the campgrounds the search is showing (Unselect all clears everything)
+for (const btn of document.querySelectorAll(".select-all")) {
+  btn.addEventListener("click", () => {
+    for (const c of state.matching) {
+      state.selected.add(c.ref);
+      const box = state.rowsByRef.get(c.ref)?.querySelector("input");
+      if (box) box.checked = true;
+    }
+    updateSelection();
+  });
+}
 $("#cg-search").addEventListener("input", onSearchInput);
 // Step 2's list scrolls inside a box; the grip under it resizes the box (pointer drag or arrow keys), remembered
 // per browser. CSSOM style changes are allowed by the CSP (it blocks only inline style attributes in markup).
