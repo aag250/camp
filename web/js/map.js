@@ -26,7 +26,8 @@ export class CampMap {
   }
 
   /** Replace markers with the shown campgrounds; origin [lat, lon] or null; radius in miles or null. */
-  show(campgrounds, origin = null, radiusMiles = null, originLabel = "") {
+  /** fit: zoom to the markers (false keeps the current view, e.g. while the visitor types a search). */
+  show(campgrounds, origin = null, radiusMiles = null, originLabel = "", { fit = true } = {}) {
     const L = this.L;
     this.layer.clearLayers();
     this.originLayer.clearLayers();
@@ -57,7 +58,7 @@ export class CampMap {
       }
     }
     const b = bounds(groups.map((g) => [g.lat, g.lon]), origin);
-    if (b) this.map.fitBounds(b, { padding: [30, 30], maxZoom: 11 });
+    if (b && fit) this.map.fitBounds(b, { padding: [30, 30], maxZoom: 11 });
     // Leaflet measures the container on creation; it may have been hidden then.
     setTimeout(() => this.map.invalidateSize(), 0);
     return { markers: groups.length, unlocated: campgrounds.filter((c) => c.lat == null).length };

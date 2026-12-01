@@ -151,3 +151,19 @@ test("arrange by state puts campgrounds without a state last (like the CLI)", ()
     cg(3, 5, null, { state: "CA", name: "Z" }), cg(4, 5, null, { state: "CA", name: "A" })];
   assert.deepEqual(arrange(list, { sort: "state" }).map((x) => x.id), ["4", "3", "2", "1"]);
 });
+
+test("matchesSearch is permissive: case, accents, punctuation, spacing, word order, partial words", async () => {
+  const { matchesSearch, searchKey } = await import("../js/logic.js");
+  const name = "D.L. Bliss SP - Lower Pine (sites 1-32)";
+  for (const q of ["bliss", "BLISS", "dl bliss", "d.l.", "bliss lower", "lower bliss", "low pin", "lowerpine",
+    "  pine  ", "sites 1-32", "132", "", "   "]) {
+    assert.ok(matchesSearch(name, q), q);
+  }
+  for (const q of ["bliss upper", "oroville", "pines lake"]) assert.ok(!matchesSearch(name, q), q);
+  assert.ok(matchesSearch("GIANT GAP", "giantgap"));
+  assert.ok(matchesSearch("Año Nuevo SP", "ano nuevo"));
+  assert.ok(matchesSearch("Hook-Up Campsite", "hook up"));
+  assert.ok(matchesSearch("Fish & Game", "fish and game"));
+  assert.ok(matchesSearch("Big Basin Redwoods  SP Tent Cabins", "redwoods tent"));
+  assert.equal(searchKey("  Año—Nuevo!! "), "ano nuevo");
+});

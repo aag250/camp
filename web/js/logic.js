@@ -223,3 +223,24 @@ export function filterRows(rows, filters) {
     .map(([k, t]) => [k, parseFilter(t)]);
   return preds.length ? rows.filter((r) => preds.every(([k, p]) => p(r[k]))) : rows;
 }
+
+/** Lowercase letters and digits only: accents stripped ("Año" -> "ano"), "&" -> "and", punctuation dropped. */
+export function searchKey(text) {
+  return String(text ?? "")
+    .normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+/**
+ * Permissive campground-name search: case, accents, punctuation and spacing don't matter, and every word of
+ * the query just has to appear somewhere in the name (any order, partial words fine). Empty query matches all.
+ */
+export function matchesSearch(name, query) {
+  const words = searchKey(query).split(" ").filter(Boolean);
+  if (!words.length) return true;
+  const compact = searchKey(name).replace(/ /g, "");
+  return words.every((w) => compact.includes(w));
+}

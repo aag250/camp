@@ -1,6 +1,7 @@
 // UI. Reads only this site's own /data/ files (the data branch); never contacts the booking sites.
 import {
-  arrange, decodeCatalog, decodeSites, filterRows, naturalCompare, parseOrigin, select, sortRows, toCsv,
+  arrange, decodeCatalog, decodeSites, filterRows, matchesSearch, naturalCompare, parseOrigin, select, sortRows,
+  toCsv,
 } from "./logic.js";
 import { geocode } from "./geocode.js";
 import { CampMap } from "./map.js";
@@ -34,6 +35,9 @@ const state = {
   minLength: 0,
   siteFiles: new Map(), // "us/CA" -> Promise<json>
   zipFiles: new Map(),
+  matching: [],         // state.shown narrowed by the campground search box
+  rowsByRef: new Map(), // ref -> <tr> in the step-2 list
+  listView: null,       // {origin, radius} of the current list, for redrawing the map
   tables: [],           // one per selected campground: {cg, rows, columns, numeric, sort, filters, showFilters, el}
   map: null,
 };
@@ -140,13 +144,15 @@ function fmtMiles(m) { return m == null ? "" : `${Math.round(m)} mi`; }
 function renderList(c, origin) {
   const body = $("#list tbody");
   body.replaceChildren();
+  state.rowsByRef = new Map();
+  state.listView = { origin, radius: origin ? c.maxMiles : null };
   const frag = document.createDocumentFragment();
   for (const cg of state.shown) {
     const box = el("input", {
       type: "checkbox", "aria-label": `Select ${cg.name}`, checked: state.selected.has(cg.ref), "data-ref": cg.ref,
       onchange: (e) => { e.target.checked ? state.selected.add(cg.ref) : state.selected.delete(cg.ref); updateSelection(); },
     });
-    frag.append(el("tr", {},
+    const tr = el("tr", {},
       el("td", {}, box),
       el("td", { class: "wrap" }, cg.name),
       el("td", {}, cg.state || "?"),
@@ -155,7 +161,9 @@ function renderList(c, origin) {
       el("td", { class: "n" }, c.minLength ? (cg.fit ?? "?") : ""),
       el("td", { class: "n" }, cg.max ? `${cg.max} ft` : ""),
       el("td", {}, cg.provider === "us" ? "recreation.gov" : "ReserveCalifornia"),
-    ));
+    );
+    state.rowsByRef.set(cg.ref, tr);
+    frag.append(tr);
   }
   body.append(frag);
   $("#step-list").hidden = false;
@@ -170,13 +178,12 @@ function renderList(c, origin) {
         updateSelection();
       },
     });
-    const m = state.map.show(state.shown, origin, origin ? c.maxMiles : null, state.originLabel);
-    if (m.unlocated) mapNote = `${m.unlocated} campground(s) have no coordinates and aren't on the map.`;
+    const unlocated = state.shown.filter((x) => x.lat == null).length;
+    if (unlocated) mapNote = `${unlocated} campground(s) have no coordinates and aren't on the map.`;
   } else {
     mapNote = "Map unavailable (the map library didn't load).";
   }
   const unknown = state.shown.filter((x) => x.sites == null).length;
-  $("#list-count").textContent = `${state.shown.length.toLocaleString()} campgrounds`;
   $("#list-note").textContent = [
     origin ? "Distances are straight-line; roads are often much longer in the mountains." : "",
     state.sortNote,
@@ -185,8 +192,29 @@ function renderList(c, origin) {
   ].filter(Boolean).join(" ");
   $("#step-list").hidden = false;
   $("#step-sites").hidden = true;
-  updateSelection();
+  applySearch({ fit: true });
   $("#step-list").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/** Show only campgrounds whose name matches the search box (rows and map pins); selection is kept. */
+function applySearch({ fit = false } = {}) {
+  const query = $("#cg-search").value;
+  state.matching = state.shown.filter((c) => matchesSearch(c.name, query));
+  const visible = new Set(state.matching.map((c) => c.ref));
+  for (const [ref, tr] of state.rowsByRef) tr.hidden = !visible.has(ref);
+  const { origin, radius } = state.listView || {};
+  state.map?.show(state.matching, origin, radius, state.originLabel, { fit });
+  const total = state.shown.length.toLocaleString();
+  $("#list-count").textContent = query.trim()
+    ? `${state.matching.length.toLocaleString()} of ${total} campgrounds match`
+    : `${total} campgrounds`;
+  updateSelection();
+}
+
+let searchTimer = null;
+function onSearchInput() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => applySearch(), 150);  // rebuilding thousands of map pins per keystroke would lag
 }
 
 function updateSelection() {
@@ -197,10 +225,13 @@ function updateSelection() {
     btn.disabled = n === 0;
     btn.textContent = n ? `View sites of ${n} selected` : "View sites of selected";
   }
+  const matchingRefs = new Set(state.matching.map((c) => c.ref));
+  const hiddenSelected = [...state.selected].filter((r) => !matchingRefs.has(r)).length;
   for (const span of document.querySelectorAll(".selected-count")) {
-    span.textContent = `${n} of ${state.shown.length.toLocaleString()} selected`;
+    span.textContent = `${n} of ${state.shown.length.toLocaleString()} selected`
+      + (hiddenSelected ? ` (${hiddenSelected} hidden by the search)` : "");
   }
-  $("#select-all").checked = n > 0 && n === state.shown.length;
+  $("#select-all").checked = state.matching.length > 0 && state.matching.every((c) => state.selected.has(c.ref));
 }
 
 async function viewSites() {
@@ -350,10 +381,15 @@ function restoreFromUrl() {
 
 $("#criteria").addEventListener("submit", onSubmit);
 $("#select-all").addEventListener("change", (e) => {
-  for (const c of state.shown) e.target.checked ? state.selected.add(c.ref) : state.selected.delete(c.ref);
-  for (const box of document.querySelectorAll("#list tbody input")) box.checked = e.target.checked;
+  // only the campgrounds the search is showing
+  for (const c of state.matching) {
+    e.target.checked ? state.selected.add(c.ref) : state.selected.delete(c.ref);
+    const box = state.rowsByRef.get(c.ref)?.querySelector("input");
+    if (box) box.checked = e.target.checked;
+  }
   updateSelection();
 });
+$("#cg-search").addEventListener("input", onSearchInput);
 for (const btn of document.querySelectorAll(".view-sites")) btn.addEventListener("click", viewSites);
 $("#only-fit").addEventListener("change", () => renderSiteRows());
 $("#download-csv").addEventListener("click", downloadCsv);
