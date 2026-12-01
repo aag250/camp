@@ -8,10 +8,13 @@ Usage:
   python3 tools/publish_data.py --providers us --zip research/ridb_export/export.zip
   python3 tools/publish_data.py --providers ca
   python3 tools/publish_data.py --local --no-push     # dry run against the mock, nothing leaves the machine
+  python3 tools/publish_data.py --redeploy-only       # just trigger the Vercel deploy hook
 Extra options (--delay, --ignore-cooldown) are passed to `campinfo export-web`.
 """
 import argparse
+import json
 import subprocess
+import urllib.error
 import sys
 import tempfile
 from pathlib import Path
@@ -35,15 +38,29 @@ def redeploy():
         return
     import urllib.request
     url = HOOK_FILE.read_text().strip()
-    with urllib.request.urlopen(urllib.request.Request(url, method="POST"), timeout=30) as r:
-        print(f"Vercel redeploy triggered (HTTP {r.status})")
+    if not url.startswith("https://api.vercel.com/v1/integrations/deploy/"):
+        print(f"{HOOK_FILE.name} doesn't look like a Vercel deploy hook URL; not calling it")
+        return
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, method="POST"), timeout=30) as r:
+            job = json.loads(r.read() or b"{}").get("job", {})
+            print(f"Vercel redeploy triggered (HTTP {r.status}, job {job.get('id', '?')}); live in about a minute")
+    except urllib.error.URLError as e:
+        print(f"Vercel deploy hook failed ({e}); the data is pushed, redeploy from the dashboard")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-push", action="store_true", help="build and commit in a temp dir, then stop")
     ap.add_argument("--keep", action="store_true", help="print and keep the temp checkout")
+    ap.add_argument("--redeploy-only", action="store_true",
+                    help="just trigger the Vercel deploy hook (to test it, or to pick up data pushed earlier)")
     args, export_args = ap.parse_known_args()
+    if args.redeploy_only:
+        if not HOOK_FILE.exists():
+            sys.exit(f"no {HOOK_FILE.name}: create a Deploy Hook in Vercel and save its URL there")
+        redeploy()
+        return
 
     remote = git("remote", "get-url", "origin", cwd=ROOT, capture=True)
     tmp = Path(tempfile.mkdtemp(prefix="campinfo-data-"))
