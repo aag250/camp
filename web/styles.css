@@ -97,3 +97,14 @@ tr.filters[hidden] { display: none; }
 #cg-search { min-width: 16rem; flex: 0 1 22rem; }
 #list tbody tr[hidden] { display: none; }
 .search-row { margin: .25rem 0 .5rem; }
+
+/* step 1: explanations live in tooltips (hover, keyboard focus, or tap on the i) */
+.label-row { display: inline-flex; align-items: center; gap: .35rem; }
+.tip { position: relative; display: inline-grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%;
+       font-size: .8rem; font-weight: 400; color: var(--muted); cursor: help; }
+.tip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tip::after { content: attr(data-tip); position: absolute; left: 50%; top: calc(100% + .4rem); transform: translateX(-50%);
+              width: max-content; max-width: 18rem; padding: .45rem .6rem; border-radius: 6px; background: var(--fg); color: var(--bg);
+              font-size: .8rem; font-weight: 400; line-height: 1.35; white-space: normal; z-index: 1000;
+              opacity: 0; pointer-events: none; transition: opacity .12s; }
+.tip:hover::after, .tip:focus::after { opacity: 1; }

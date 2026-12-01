@@ -396,6 +396,10 @@ function syncDistanceOption() {
   else if (hasNear && !sortChosen) form.elements.sort.value = "distance";
 }
 $("#criteria").elements.near.addEventListener("input", syncDistanceOption);
+// bug-9: the (i) tooltips sit inside <label>s; keep a tap on them from jumping focus to the input
+for (const tip of document.querySelectorAll(".tip")) {
+  tip.addEventListener("click", (e) => { e.preventDefault(); tip.focus(); });
+}
 $("#criteria").elements.sort.addEventListener("change", () => { sortChosen = true; });
 syncDistanceOption();
 $("#select-all").addEventListener("change", (e) => {
