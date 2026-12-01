@@ -23,6 +23,8 @@ const LABELS = {
 const WRAP = new Set(["campground", "loop", "type"]);
 const NUMERIC_HINT = ">=30";
 const TEXT_HINT = "contains";
+const NUMERIC_HELP = "Numbers: >=30, >30, <=40, <40, 30-40, or =35";
+const TEXT_HELP = "Text: matches what it contains; !text excludes; =text exact";
 
 const state = {
   meta: null,
@@ -259,7 +261,10 @@ function buildTable(t) {
   const clearBtn = el("button", { type: "button", class: "link clear-filters", hidden: true,
     onclick: () => { t.filters = {}; for (const i of t.el.querySelectorAll("tr.filters input")) i.value = ""; renderTableRows(t); } },
   "Clear filters");
-  const head = el("h3", {}, t.cg.name, el("span", { class: "muted count" }), filterBtn, clearBtn);
+  const count = el("span", { class: "muted count" });
+  if (t.cg.provider === "ca") count.title = "ReserveCalifornia lists only each site's max vehicle length here; "
+    + "the CLI's fetch has driveway grade, surface and hookups.";
+  const head = el("h3", {}, t.cg.name, count, filterBtn, clearBtn);
   if (!t.rows.length) {
     t.el = el("article", { class: "site-table" }, head, el("p", { class: "muted" }, "No site details in this data."));
     return t.el;
@@ -270,7 +275,7 @@ function buildTable(t) {
   const filterRow = el("tr", { class: "filters", hidden: true }, t.columns.map((k) => el("th", {},
     el("input", {
       type: "search", "aria-label": `Filter ${LABELS[k] || k}`, "data-col": k,
-      placeholder: t.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT, title: t.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT,
+      placeholder: t.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT, title: t.numeric.has(k) ? NUMERIC_HELP : TEXT_HELP,
       oninput: (e) => { t.filters[k] = e.target.value; renderTableRows(t); },
     }))), el("th", {}));
   t.el = el("article", { class: "site-table" }, head,
