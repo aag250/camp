@@ -1,0 +1,31 @@
+name: probe booking sites from Actions
+# De-risking: do recreation.gov and ReserveCalifornia answer GitHub-hosted runners?
+# Six polite requests. Results are force-pushed to the `probe-results` branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [probe]
+permissions:
+  contents: write
+concurrency:
+  group: probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/actions_probe.py | tee probe.json
+      - name: Publish results to probe-results branch
+        run: |
+          mkdir /tmp/out && cp probe.json /tmp/out/
+          cd /tmp/out
+          git init -q -b probe-results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe.json && git commit -q -m "probe results ${GITHUB_RUN_ID}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" probe-results
