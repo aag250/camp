@@ -301,6 +301,7 @@ function buildTable(t) {
     "aria-label": `Filter sites of ${t.cg.name}`,
     onclick: () => {
       t.showFilters = !t.showFilters;
+      if (t.showFilters) setOpen(t, true);
       t.el.querySelector("tr.filters").hidden = !t.showFilters;
       filterBtn.setAttribute("aria-pressed", String(t.showFilters));
       filterBtn.title = t.showFilters ? "Hide filters" : "Show filters";
@@ -314,9 +315,14 @@ function buildTable(t) {
   const count = el("span", { class: "muted count" });
   if (t.cg.provider === "ca") count.title = "ReserveCalifornia lists only each site's max vehicle length here; "
     + "the CLI's fetch has driveway grade, surface and hookups.";
-  const head = el("h3", {}, t.cg.name, count, filterBtn, clearBtn);
+  // Collapsed by default: the heading (name + site count) is a toggle; the table shows every row when open.
+  const bodyId = `sites-${t.cg.ref.replace(/\W/g, "-")}`;
+  const toggle = el("button", { type: "button", class: "collapse-toggle", "aria-expanded": "false", "aria-controls": bodyId,
+    onclick: () => setOpen(t, toggle.getAttribute("aria-expanded") !== "true") }, t.cg.name, count);
+  const head = el("h3", {}, toggle, filterBtn, clearBtn);
   if (!t.rows.length) {
-    t.el = el("article", { class: "site-table" }, head, el("p", { class: "muted" }, "No site details in this data."));
+    t.el = el("article", { class: "site-table" }, head,
+      el("div", { class: "table-body", id: bodyId, hidden: true }, el("p", { class: "muted" }, "No site details in this data.")));
     return t.el;
   }
   const headRow = el("tr", {}, t.columns.map((k) => el("th", { class: t.numeric.has(k) ? "n" : "", title: k },
@@ -328,9 +334,14 @@ function buildTable(t) {
       placeholder: t.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT, title: t.numeric.has(k) ? NUMERIC_HELP : TEXT_HELP,
       oninput: (e) => { t.filters[k] = e.target.value; renderTableRows(t); },
     }))), el("th", {}));
-  t.el = el("article", { class: "site-table" }, head,
-    el("div", { class: "scroll" }, el("table", {}, el("thead", {}, headRow, filterRow), el("tbody"))));
+  t.el = el("article", { class: "site-table" }, head, el("div", { class: "table-body", id: bodyId, hidden: true },
+    el("div", { class: "scroll-x" }, el("table", {}, el("thead", {}, headRow, filterRow), el("tbody")))));
   return t.el;
+}
+
+function setOpen(t, open) {
+  t.el.querySelector(".collapse-toggle").setAttribute("aria-expanded", String(open));
+  t.el.querySelector(".table-body").hidden = !open;
 }
 
 function setSort(t, key) {
@@ -481,7 +492,8 @@ $("#select-all").addEventListener("change", (e) => {
   updateSelection();
 });
 $("#cg-search").addEventListener("input", onSearchInput);
-// bug-11: let lists and tables grow to full height so only the page scrolls; remembered per browser
+// bug-11: let step 2's list grow to full height so only the page scrolls; remembered per browser.
+// (Step 3's tables always show every row; they collapse instead.)
 const FULL_HEIGHT_KEY = "campinfo.fullHeight";
 function setFullHeight(on) {
   document.body.classList.toggle("full-height", on);
@@ -503,4 +515,6 @@ for (const btn of document.querySelectorAll(".unselect-all")) {
 for (const btn of document.querySelectorAll(".view-sites")) btn.addEventListener("click", viewSites);
 $("#only-fit").addEventListener("change", () => renderSiteRows());
 $("#download-csv").addEventListener("click", downloadCsv);
+$("#expand-all").addEventListener("click", () => { for (const t of state.tables) setOpen(t, true); });
+$("#collapse-all").addEventListener("click", () => { for (const t of state.tables) setOpen(t, false); });
 init();

@@ -14,7 +14,7 @@
   <header>
     <h1>Campsite finder</h1>
     <p class="sub">Campgrounds and sites from recreation.gov and California State Parks that fit your rig.</p>
-    <label class="inline view-toggle"><input type="checkbox" id="full-height"> Full-height lists (no scrolling inside panels)</label>
+    <label class="inline view-toggle"><input type="checkbox" id="full-height"> Full-height campground list (no scrolling inside it)</label>
     <p class="asof" id="asof">Loading data… If this message doesn't go away, reload with Ctrl+Shift+R (Cmd+Shift+R on a Mac).</p>
   </header>
 
@@ -94,6 +94,8 @@
       <h2 id="h-sites"><span class="num">3</span> Sites</h2>
       <div class="toolbar">
         <label class="inline"><input type="checkbox" id="only-fit" checked> Only sites that fit</label>
+        <button type="button" class="secondary" id="expand-all">Expand all</button>
+        <button type="button" class="secondary" id="collapse-all">Collapse all</button>
         <button type="button" id="download-csv">Download CSV</button>
       </div>
       <div id="sites"></div>
