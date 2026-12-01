@@ -90,7 +90,8 @@ export function arrange(list, { origin = null, maxMiles = null, sort = "state", 
   if (origin && maxMiles != null) out = out.filter((c) => c.miles != null && c.miles <= maxMiles);
   const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
     || a.provider.localeCompare(b.provider) || Number(a.id) - Number(b.id);
-  const byState = (a, b) => (a.state || "~").localeCompare(b.state || "~") || byName(a, b);
+  // campgrounds without a state go last (localeCompare would sort a "~" placeholder before letters)
+  const byState = (a, b) => (!a.state - !b.state) || a.state.localeCompare(b.state) || byName(a, b);
   const nullsLast = (key, desc) => (a, b) => {
     const x = a[key];
     const y = b[key];

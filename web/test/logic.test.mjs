@@ -145,3 +145,9 @@ test("filterRows combines column filters with AND", async () => {
   assert.deepEqual(filterRows(rows, { fit: "", entry: "  " }), rows);
   assert.deepEqual(filterRows(rows, {}), rows);
 });
+
+test("arrange by state puts campgrounds without a state last (like the CLI)", () => {
+  const list = [cg(1, 5, null, { state: "", name: "Nowhere" }), cg(2, 5, null, { state: "OR", name: "B" }),
+    cg(3, 5, null, { state: "CA", name: "Z" }), cg(4, 5, null, { state: "CA", name: "A" })];
+  assert.deepEqual(arrange(list, { sort: "state" }).map((x) => x.id), ["4", "3", "2", "1"]);
+});
