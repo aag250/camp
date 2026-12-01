@@ -31,6 +31,35 @@ def git(*args, cwd, capture=False):
     return result.stdout.strip() if capture else None
 
 
+def tarball_url(remote):
+    """GitHub's download of the data branch, which web/build.sh fetches. None if the remote isn't GitHub."""
+    import re
+    m = re.search(r"github\.com[:/]([^/]+)/([^/]+?)(?:\.git)?$", remote)
+    return f"https://codeload.github.com/{m.group(1)}/{m.group(2)}/tar.gz/refs/heads/{BRANCH}" if m else None
+
+
+def tarball_etag(url):
+    import urllib.request
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30) as r:
+            return r.headers.get("ETag")
+    except OSError:
+        return None
+
+
+def wait_for_tarball(url, old_etag, timeout=180):
+    """GitHub serves the branch tarball from a cache that lags a push; a deploy started too early builds the
+    old data. Wait until the tarball's ETag changes (or give up after `timeout` seconds)."""
+    import time
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        etag = tarball_etag(url)
+        if etag and etag != old_etag:
+            return True
+        time.sleep(10)
+    return False
+
+
 def redeploy():
     """Vercel only rebuilds on pushes to master; a deploy hook makes it pick up the new data."""
     if not HOOK_FILE.exists():
@@ -88,8 +117,14 @@ def main():
     if args.no_push:
         print("--no-push: not pushed")
     else:
+        url = tarball_url(remote)
+        before = tarball_etag(url) if url else None
         git("push", "-q", "-f", "origin", f"{BRANCH}:{BRANCH}", cwd=work)
         print(f"force-pushed {BRANCH} (single commit, previous data replaced)")
+        if url and HOOK_FILE.exists():
+            print("waiting for GitHub's download of the branch to update before redeploying...")
+            if not wait_for_tarball(url, before):
+                print("still the old download after 3 minutes; redeploying anyway (rerun --redeploy-only if stale)")
         redeploy()
     if args.keep or args.no_push:
         print(f"checkout kept at {work}")
