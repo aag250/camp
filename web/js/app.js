@@ -395,21 +395,11 @@ function renderSiteMap(t, rows) {
   const kind = (r) => (listed.has(r) ? "on" : valid.has(r) ? "short" : "off");
   const items = [...t.rows.map((r) => ({ r, kind: kind(r) })), ...t.unbookable.map((r) => ({ r, kind: "unbookable" }))];
   t.siteMap.show(items, "Driveway Length", { ...MAP_BANDS, label: "Driveway (ft)", rig: state.minLength });
-  const onMap = (r) => r.lat != null && r.lon != null;
-  const count = (k) => items.filter((x) => x.kind === k && onMap(x.r)).length;
-  const noDriveway = rows.filter((r) => onMap(r) && !(r["Driveway Length"] > 0)).length;
-  const unplaced = rows.filter((r) => !onMap(r)).map((r) => r.site).sort(naturalCompare);
-  const others = [
-    count("short") ? `${count("short")} white: valid but shorter than ${state.minLength} ft` : "",
-    count("off") ? `${count("off")} grey dashed: filtered out` : "",
-    count("unbookable") ? `${count("unbookable")} grey dashed: not bookable (staff / host)` : "",
-  ].filter(Boolean);
-  t.el.querySelector(".site-map-note").textContent = [
-    `${count("on")} listed site(s) coloured by driveway length${others.length ? `; ${others.join("; ")}` : ""}.`,
-    noDriveway ? `${noDriveway} listed site(s) have no driveway length (blue).` : "",
-    unplaced.length ? `Not on the map (no position in recreation.gov's data): ${unplaced.join(", ")}.` : "",
-    "Click a coloured badge to find its row.",
-  ].filter(Boolean).join(" ");
+  // The legend explains the colours; the note only names listed sites the map can't show.
+  const unplaced = rows.filter((r) => r.lat == null || r.lon == null).map((r) => r.site).sort(naturalCompare);
+  const note = t.el.querySelector(".site-map-note");
+  note.textContent = unplaced.length ? `Not on the map (no position in recreation.gov's data): ${unplaced.join(", ")}.` : "";
+  note.hidden = !unplaced.length;
 }
 
 function highlightRow(t, r) {
