@@ -156,7 +156,7 @@ button.site-photo .cam { font-size: .8em; }
 tr.flash td { animation: flash 2s ease-out; }
 /* length bands (logic.js LENGTH_BANDS): red = short, green = long (ColorBrewer RdYlGn, 8 classes);
    text colour chosen to read on each fill */
-.band-50 { background: #1a9850; color: #fff; }
+.band-50 { background: #00562e; color: #fff; }
 .band-45 { background: #66bd63; color: #111; }
 .band-40 { background: #a6d96a; color: #111; }
 .band-35 { background: #d9ef8b; color: #111; }
