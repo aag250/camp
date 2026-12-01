@@ -10,11 +10,35 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python: ["3.10", "3.12"]
+        python: ["3.10", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -W error::ResourceWarning -m unittest discover -s tests -t . -v
+      - name: Unit tests
+        shell: bash
+        run: |
+          set -o pipefail
+          python -W error::ResourceWarning -m unittest discover -s tests -t . 2>&1 | tee test.log
+      - name: Report failures as annotations (readable without logging in)
+        if: failure()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import re
+          log = open("test.log", encoding="utf-8", errors="replace").read()
+          blocks = re.split(r"\n=+\n", log)
+          shown = 0
+          for b in blocks:
+              if b.startswith(("FAIL:", "ERROR:")) and shown < 10:
+                  title, _, body = b.partition("\n")
+                  body = body.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+                  print(f"::error title={title[:200]}::{body[-3000:]}")
+                  shown += 1
+          if not shown:
+              tail = log[-3000:].replace("%", "%25").replace("\n", "%0A")
+              print(f"::error title=test run failed::{tail}")
+          PY
