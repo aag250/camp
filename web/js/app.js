@@ -402,12 +402,26 @@ function renderSiteMap(t, rows) {
   // The legend explains the colours; the note only names listed sites the map can't show.
   const unplaced = rows.filter((r) => r.lat == null || r.lon == null).sort((a, b) => naturalCompare(a.site, b.site));
   const note = t.el.querySelector(".site-map-note");
+  const lines = [];
+  // Only when the map shows estimated positions (sitepos.py "est"): a short line, the details in its tooltip.
+  const est = t.rows.filter((r) => r.pos === "est" && r.lat != null).map((r) => shortSite(r.site)).sort(naturalCompare);
+  if (est.length) {
+    const one = est.length === 1;
+    const tip = `${one ? "Site" : "Sites"} ${est.join(", ")} (marked ~ with a dotted border) ${one ? "has" : "have"} no position `
+      + `in recreation.gov's data, so ${one ? "it is" : "each is"} placed halfway between its neighbouring site numbers (14 between 13 `
+      + "and 15). That's typically about 19 m off, roughly one site-width: right area, maybe not the exact spot.";
+    lines.push(el("span", { class: "note-line" }, "Contains some estimated locations ",
+      el("span", { class: "tip", tabindex: "0", role: "note", "aria-label": tip, "data-tip": tip }, "ⓘ")));
+  }
   // drawn like the map's badges (same colours); a click finds the row, as on the map
-  note.replaceChildren(...(unplaced.length ? ["Not on the map (no position in recreation.gov's data): ",
-    ...unplaced.map((r) => el("button", { type: "button", class: `site-badge ${lengthBand(r["Driveway Length"]).cls}`,
-      title: `Site ${r.site}: driveway ${lengthBand(r["Driveway Length"]).label}. Click to find its row.`,
-      onclick: () => highlightRow(t, r) }, shortSite(r.site)))] : []));
-  note.hidden = !unplaced.length;
+  if (unplaced.length) {
+    lines.push(el("span", { class: "note-line" }, "Not on the map (no position in recreation.gov's data): ",
+      ...unplaced.map((r) => el("button", { type: "button", class: `site-badge ${lengthBand(r["Driveway Length"]).cls}`,
+        title: `Site ${r.site}: driveway ${lengthBand(r["Driveway Length"]).label}. Click to find its row.`,
+        onclick: () => highlightRow(t, r) }, shortSite(r.site)))));
+  }
+  note.replaceChildren(...lines);
+  note.hidden = !lines.length;
 }
 
 function highlightRow(t, r) {

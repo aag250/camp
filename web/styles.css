@@ -157,6 +157,7 @@ button.site-photo .cam { font-size: .8em; }
 /* step 3 site map: each campground's sites at their own positions, coloured by length band */
 .site-map { height: min(480px, 70vh); margin: .4rem 0 .2rem; border: 1px solid var(--line); border-radius: 8px; }
 .site-map-note { font-size: .8rem; margin: 0 0 .5rem; }
+.site-map-note .note-line { display: block; }
 /* each site is a badge with its number, filled with its length band's colour */
 .site-dot { width: 0; height: 0; }  /* the badge is centred on the point by the span's transform */
 .site-dot span { position: absolute; transform: translate(-50%, -50%); display: block; min-width: 1.35rem; padding: 0 .2rem;
