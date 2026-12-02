@@ -7,10 +7,12 @@ import { geocode } from "./geocode.js";
 import { CampMap, shortSite, SiteMap } from "./map.js";
 
 const DATA = "/data";
+// Step 3's column order (the Book link goes right after the site number): lengths, then the site's layout,
+// then the rest. Also the CSV's order.
 const SHOWN_COLUMNS = [
-  "campground", "site", "loop", "type", "Capacity/Size Rating", "fit", "Max Vehicle Length", "Driveway Length", "Site Length", "Driveway Entry",
-  "Driveway Surface", "Driveway Grade", "Site Height/Overhead Clearance", "Max Num of Vehicles",
-  "Electricity Hookup", "Water Hookup", "Sewer Hookup",
+  "campground", "site", "Driveway Length", "fit", "Max Vehicle Length", "Site Length", "Driveway Grade",
+  "Site Height/Overhead Clearance", "Capacity/Size Rating", "Driveway Entry", "Driveway Surface", "type", "loop",
+  "Max Num of Vehicles", "Electricity Hookup", "Water Hookup", "Sewer Hookup",
 ];
 // Short headers keep the table narrow; the full name is the header's tooltip.
 const LABELS = {
@@ -169,8 +171,8 @@ function renderList(c, origin) {
       onchange: (e) => setSelected(cg.ref, e.target.checked),
     });
     const tr = el("tr", {},
-      el("td", {}, box),
-      el("td", { class: "wrap" }, cg.name),
+      el("td", { class: "frozen pick" }, box),  // checkbox and name stay put when the list scrolls sideways
+      el("td", { class: "wrap frozen name-col" }, cg.name),
       el("td", {}, cg.state || "?"),
       el("td", { class: "n" }, fmtMiles(cg.miles)),
       el("td", { class: "n" }, cg.sites ?? "?"),
@@ -354,16 +356,18 @@ function buildTable(t) {
   }
   // A narrow first column carries each row's driveway-length colour, matching its badge on the site map.
   t.bar = Boolean(t.located) || t.columns.includes("Driveway Length");
-  const barCell = () => (t.bar ? [el("th", { class: "bar", "aria-hidden": "true" })] : []);
-  const headRow = el("tr", {}, barCell(), t.columns.map((k) => el("th", { class: t.numeric.has(k) ? "n" : "", title: k },
+  // The site number stays put when the table scrolls sideways (CSS .frozen); the Book link comes right after it.
+  const cellClass = (k, base) => [base, k === "site" ? "frozen" : ""].filter(Boolean).join(" ");
+  const withBook = (cells, book) => [cells[0], book, ...cells.slice(1)];
+  const headRow = el("tr", {}, withBook(t.columns.map((k) => el("th", { class: cellClass(k, t.numeric.has(k) ? "n" : ""), title: k },
     el("button", { type: "button", class: "sort", "data-col": k, onclick: () => setSort(t, k) }, LABELS[k] || k))),
-  el("th", {}, ""));
-  const filterRow = el("tr", { class: "filters", hidden: true }, barCell(), t.columns.map((k) => el("th", {},
+  el("th", {}, "")));
+  const filterRow = el("tr", { class: "filters", hidden: true }, withBook(t.columns.map((k) => el("th", { class: cellClass(k, "") },
     el("input", {
       type: "search", "aria-label": `Filter ${LABELS[k] || k}`, "data-col": k,
       placeholder: t.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT, title: t.numeric.has(k) ? NUMERIC_HELP : TEXT_HELP,
       oninput: (e) => { t.filters[k] = e.target.value; renderTableRows(t); },
-    }))), el("th", {}));
+    }))), el("th", {})));
   const mapBox = t.located && window.L
     ? [el("div", { class: "site-map", role: "region", "aria-label": `Map of the sites at ${t.cg.name}` }),
       el("p", { class: "muted site-map-note" })]
@@ -471,15 +475,18 @@ function renderTableRows(t) {
   const frag = document.createDocumentFragment();
   for (const r of rows) {
     const band = lengthBand(r["Driveway Length"]);
+    // the driveway colour bar sits inside the (frozen) site cell, at its left edge
+    const cells = t.columns.map((k) => (k === "site"
+      ? el("td", { class: "frozen site-cell" },
+        t.bar ? el("span", { class: `bar ${band.cls}`, title: `Driveway: ${band.label}` }) : "",
+        r.photo ? photoButton(r) : (r.site ?? ""))
+      : el("td", { class: WRAP.has(k) ? "wrap-sm" : typeof r[k] === "number" ? "n" : "" }, r[k] ?? "")));
     frag.append(el("tr", { "data-id": r.campsite_id },
-      t.bar ? el("td", { class: `bar ${band.cls}`, title: `Driveway: ${band.label}` }) : [],
-      t.columns.map((k) => el("td", { class: WRAP.has(k) ? "wrap-sm" : typeof r[k] === "number" ? "n" : "" },
-        k === "site" && r.photo ? photoButton(r) : (r[k] ?? ""))),
-      el("td", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Book ↗"))));
+      cells[0], el("td", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Book ↗")), cells.slice(1)));
   }
   body.replaceChildren(frag);
   renderSiteMap(t, rows);
-  if (!rows.length) body.append(el("tr", {}, el("td", { colspan: t.columns.length + 1 + (t.bar ? 1 : 0), class: "muted" }, "No sites match.")));
+  if (!rows.length) body.append(el("tr", {}, el("td", { colspan: t.columns.length + 1, class: "muted" }, "No sites match.")));
 }
 
 // feat-4: site photos. Links come from the data; the visitor's browser loads the image from the booking site's
