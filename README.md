@@ -119,7 +119,7 @@ has no facility type to filter on.
 
 `campgrounds.csv` stores, per campground, the number of **bookable** sites and a `lengths` histogram of them
 by fit length (`40x31;36x2` = 31 sites fit 40 ft, 2 fit 36 ft; see `--min-length` below). Bookable means recreation.gov's
-camp-host / staff (`MANAGEMENT`) sites and ReserveCalifornia's non-web-bookable units don't count. ReserveCalifornia's list doesn't include counts or
+camp-host / staff sites (type `MANAGEMENT`, or "host" in the site's name or loop, e.g. Fallen Leaf's site 069 in loop `HOST`) and ReserveCalifornia's non-web-bookable units don't count. ReserveCalifornia's list doesn't include counts or
 lengths, so they are fetched with `--count-sites` (one request per campground, ~514, about 17 minutes at the polite
 2-second pace): `python3 -m campinfo templates --providers ca --count-sites`.
 

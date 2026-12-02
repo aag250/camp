@@ -91,3 +91,19 @@ class TestRecGov(unittest.TestCase):
         self.assertEqual(recgov.state_code("CALIFORNIA"), "CA")
         self.assertEqual(recgov.state_code(" new  york "), "NY")
         self.assertEqual(recgov.state_code("or"), "OR")
+
+
+class TestHostSites(unittest.TestCase):
+    """Camp host sites the public can't book, also when not typed MANAGEMENT."""
+
+    def test_is_bookable(self):
+        from campinfo.providers.recgov import is_bookable
+        for type_, site, loop in [("STANDARD NONELECTRIC", "069", "HOST"),        # Fallen Leaf: marked by its loop
+                                  ("STANDARD NONELECTRIC", "012 Host", "A"), ("STANDARD ELECTRIC", "Camp host 2", ""),
+                                  ("STANDARD NONELECTRIC", "16 (Camphost Site)", ""), ("RV ELECTRIC", " Host Site 1", ""),
+                                  ("MANAGEMENT", "5", "A")]:
+            self.assertFalse(is_bookable(type_, site, loop), (site, loop))
+        for type_, site, loop in [("CABIN ELECTRIC", "Red Feather Ranger Cabin", ""),  # rentable historic cabin
+                                  ("STANDARD NONELECTRIC", "Ghost Pine 4", "GHOST LOOP"),
+                                  ("STANDARD NONELECTRIC", "A01", "Hostetter Loop"), ("STANDARD NONELECTRIC", "069", "A")]:
+            self.assertTrue(is_bookable(type_, site, loop), (site, loop))

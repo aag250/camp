@@ -44,34 +44,35 @@ def load_manual(path=FALLBACK):
 
 
 def fill(by_facility, manual=None):
-    """Fill missing positions of bookable sites in place. by_facility: {facility id: [Campsite]}.
+    """Fill missing positions in place. by_facility: {facility id: [Campsite]}. Non-bookable (host / staff) sites
+    are filled too, so the site map can show them greyed out; the counts are of bookable sites only.
     Returns {facility id: {"missing": n before, "manual": n, "est": n, "left": n after}} for campgrounds that had gaps."""
     manual = load_manual() if manual is None else manual
     report = {}
     for fid, sites in by_facility.items():
-        missing = [s for s in sites if s.bookable and s.lat is None]
-        if not missing:
+        todo = [s for s in sites if s.lat is None]
+        if not todo:
             continue
-        stats = {"missing": len(missing), "manual": 0, "est": 0}
-        for s in missing:
+        missing = [s for s in todo if s.bookable]
+        for s in todo:
             m = manual.get(str(s.campsite_id))
             # the site name must still match: guards against recreation.gov reusing or renumbering an id
             if m and m.get("site", "").strip() == s.site.strip():
                 s.lat, s.lon, s.pos = float(m["lat"]), float(m["lon"]), "manual"
-                stats["manual"] += 1
         known = {}
         for s in sites:
             if s.lat is not None and (k := site_key(s.site)):
                 known.setdefault(k, (s.lat, s.lon))
-        for s in missing:
+        for s in todo:
             if s.lat is not None or not (k := site_key(s.site)):
                 continue
             a, b = known.get((k[0], k[1] - 1)), known.get((k[0], k[1] + 1))
             if a and b and metres(a, b) <= MAX_NEIGHBOUR_GAP_M:
                 s.lat, s.lon, s.pos = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, "est"
-                stats["est"] += 1
-        stats["left"] = sum(1 for s in missing if s.lat is None)
-        report[fid] = stats
+        if missing:
+            report[fid] = {"missing": len(missing), "manual": sum(1 for s in missing if s.pos == "manual"),
+                           "est": sum(1 for s in missing if s.pos == "est"),
+                           "left": sum(1 for s in missing if s.lat is None)}
     return report
 
 

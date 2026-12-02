@@ -75,13 +75,15 @@ def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, sour
 
     stats = _stats(rows, sites, maps or {}, photo_base, fit_length)
     by_state = collections.defaultdict(dict)
-    # state -> {campground: [[site, lat, lon], ...]} (map only; [site, lat, lon, mapX, mapY] when on a map image)
+    # state -> {campground: [[site, lat, lon], ...]} (map only; [site, lat, lon, mapX, mapY] when on a map image;
+    # [site, lat, lon, null, null, pos] when the position is estimated or hand-placed: sitepos.py)
     unbookable = collections.defaultdict(dict)
     map_paths = collections.defaultdict(dict)  # state -> {campground: map image path under photo_base}
     n_sites = 0
     for cid, lst in sites.items():
         map_path = _photo_path((maps or {}).get(cid, ""), photo_base)
-        others = [[s.site, _deg(s.lat), _deg(s.lon)] + ([s.map_x, s.map_y] if map_path and s.map_x is not None else [])
+        others = [[s.site, _deg(s.lat), _deg(s.lon)] + ([s.map_x, s.map_y] if map_path and s.map_x is not None
+                                                         else [None, None, s.pos] if s.pos else [])
                   for s in lst if not s.bookable and (s.lat is not None or (map_path and s.map_x is not None))]
         lst = [s for s in lst if s.bookable]
         if not lst:

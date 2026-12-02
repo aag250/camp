@@ -13,6 +13,7 @@ import datetime
 import io
 import json
 import math
+import re
 import tempfile
 import zipfile
 from pathlib import Path
@@ -48,6 +49,16 @@ def state_code(value):
     return STATE_CODES.get(value, value)
 
 
+# Camp host sites the public can't book. Most are typed MANAGEMENT; some are ordinary types marked only by their loop
+# or name: loop "HOST" (Fallen Leaf 069), "012 Host", "Camp host 2", "16 (Camphost Site)", "Host Site 15".
+# Only "host": ranger / staff / admin names are mostly rentable historic cabins (e.g. "Red Feather Ranger Cabin").
+HOST_SITE = re.compile(r"\b(?:CAMP\s*)?HOSTS?\b", re.I)
+
+
+def is_bookable(type_, site, loop):
+    return (type_ or "").upper() != "MANAGEMENT" and not HOST_SITE.search(f"{site or ''} {loop or ''}")
+
+
 def _site(cg_id, cg_name, campsite_id, site, loop, type_, attrs, equip, raw):
     attributes = {norm(n): v for n, v in attrs}
     return Campsite(
@@ -56,7 +67,7 @@ def _site(cg_id, cg_name, campsite_id, site, loop, type_, attrs, equip, raw):
         attributes=attributes if raw else normalize.attributes(attributes),
         equipment={norm(n): fmt_number(v) for n, v in equip},
         url=f"https://www.recreation.gov/camping/campsites/{campsite_id}",
-        bookable=(type_ or "").upper() != "MANAGEMENT",
+        bookable=is_bookable(type_, site, loop),
     )
 
 
@@ -217,7 +228,7 @@ def catalog_from_export(zip_path):
 
 def sites_from_export(zip_path, attributes):
     """Every site of every campground, straight from the bulk export (no API requests); non-bookable
-    (MANAGEMENT) ones have bookable=False, except old records duplicating a bookable site's name.
+    (MANAGEMENT or camp host) ones have bookable=False, except old records duplicating a bookable site's name.
     -> {facility_id: [Campsite]} with the requested attributes, standardized, plus permitted equipment."""
     wanted = {norm(a) for a in attributes}
     with zipfile.ZipFile(zip_path) as z:

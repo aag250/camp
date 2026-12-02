@@ -62,10 +62,11 @@ class Fill(unittest.TestCase):
         self.assertEqual((sites[0].lat, sites[0].pos), (40.0, ""))
         self.assertIsNone(sites[1].lat)
 
-    def test_non_bookable_left_alone(self):
+    def test_non_bookable_placed_but_not_counted(self):
+        # a host site (Fallen Leaf 069) still gets a position, so the map can grey it out; the counts are bookable only
         sites = [site("1", 40.0, -120.0), site("2", bookable=False), site("3", 40.0004, -120.0)]
         self.assertEqual(sitepos.fill({"1": sites}, manual={}), {})
-        self.assertIsNone(sites[1].lat)
+        self.assertEqual((round(sites[1].lat, 6), sites[1].pos), (40.0002, "est"))
 
     def test_save_and_load_round_trip(self):
         with tempfile.TemporaryDirectory() as d:
