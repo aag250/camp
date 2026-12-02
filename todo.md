@@ -7,9 +7,9 @@ feat-3. [ABANDONED Dec 2026: not worth the effort] Other state reservation syste
   - Idaho (getoutside.idaho.gov, "IDAHO TIME" by Brandt, since Jan 2025): protected by DataDome bot detection. Not feasible without an official feed or permission; don't work around it.
   - Oregon (oregonstateparks.reserveamerica.com, ReserveAmerica/Aspira): server-rendered pages, no public API, terms forbid automated access, and Oregon is replacing the vendor (contract ended 2025, new system budgeted $13.35M/5 yr). Revisit only if the new system is UseDirect.
 
-feat-4. [DONE Dec 2026; live once the ReserveCalifornia data is republished] Site photos on hover, for recreation.gov and ReserveCalifornia. ReserveCalifornia's images are at https://www.reservecalifornia.com/images/ (the API's own cali-content.usedirect.com host answers 404); a site's photo is California/ParkImages/Units/<UnitId>.jpg (403 when a site has none; the popup then says so). Hotlinking works (no referer check, Dec 2026).
+feat-4. [DONE Dec 2026; live since the ReserveCalifornia republish of Dec 2] Site photos on hover, for recreation.gov and ReserveCalifornia. ReserveCalifornia's images are at https://www.reservecalifornia.com/images/ (the API's own cali-content.usedirect.com host answers 404); a site's photo is California/ParkImages/Units/<UnitId>.jpg (403 when a site has none; the popup then says so). Hotlinking works (no referer check, Dec 2026).
 
-feat-7. [DONE Dec 2026; live once the ReserveCalifornia data is republished] Site map for ReserveCalifornia campgrounds: the campground's own map picture (Facility.FacilityImage under the same image host) drawn with Leaflet's CRS.Simple, each site at its MapInfo.ImageCoordinateX/Y (its centre in image pixels; -50/-50 = not on the map; "NoMapImage.jpg" = no map), coloured by Max Vehicle Length (no driveway length there). From the grid responses the publish already fetches: no extra requests.
+feat-7. [DONE Dec 2026; live since the ReserveCalifornia republish of Dec 2] Site map for ReserveCalifornia campgrounds: the campground's own map picture (Facility.FacilityImage under the same image host) drawn with Leaflet's CRS.Simple, each site at its MapInfo.ImageCoordinateX/Y (its centre in image pixels; -50/-50 = not on the map; "NoMapImage.jpg" = no map), coloured by Max Vehicle Length (no driveway length there). From the grid responses the publish already fetches: no extra requests.
 
 feat-8. [PARTLY DONE Dec 2026] Fill missing site positions (19,406 of 122,573 bookable recreation.gov sites, 15.8%, have none). Done: hand-placed fallback file + tools/place_sites.py, and the neighbour-midpoint estimate (687 sites, 255 campgrounds, 87 fully mapped; see README "Site positions"). Remaining work is hand placement; best yield first: campgrounds with a map image and 3+ positioned sites (84 campgrounds, ~595 missing sites; California RV sites in partly-mapped campgrounds: ~915). Assessed and not pursued:
   - OCR + georeferencing from campground map images: only ~176 gap campgrounds have a map-titled image in the RIDB export (84 of them with 3+ anchors); images are ~700 px, mostly schematic / hand-drawn, not to scale, some reuse numbers per loop. Tesseract read 0-14 labels per map in a 5-map trial; on the one map with enough anchors (Brushy Creek, 11) a local affine fit was median 21 m / 90th pct 81 m off vs 70 m site spacing.
@@ -26,4 +26,38 @@ feat-9. [DONE Dec 2026: Settings (top right): Automatic / Side by side / Stacked
 
 bug-13. [DONE Dec 2026: tooltips are shifted back inside the screen (--tip-shift, app.js fitTip)] The tooltips (or at least the very first "righ length" one is displaying slightly off the screen on mobile (the leftmost couple of pixels are cut off
 
-
+feat-10. [PLANNED Dec 2026, not started] Real-time availability for a date range, admin only. Step 1 gets arrive /
+depart dates; step 3 shows which sites are free for those nights. Needs feat-2 (log-in).
+  - Why admin only: the standing rule is that visitors never trigger requests to the booking sites. Availability
+    can't come from a published snapshot without a large scheduled sweep, so it's fetched on demand, and only for a
+    logged-in "Admin" user. Visitors who aren't logged in see the site exactly as now, with no availability controls.
+  - Login: a Vercel serverless function checks username / password (password stored only as a hash in Vercel
+    environment variables), issues a signed session cookie (HttpOnly, Secure, SameSite=Strict) and rate-limits
+    login attempts. Availability requests go through a function that checks the session, enforces the budget and
+    pacing below, and caches results. Results are never published to the public data branch.
+  - Scope: check only the campgrounds picked in step 2 (typically 10-20), not every campground matching the search.
+    Optionally a step 2 "check all shown" with a hard server-side cap (e.g. 100 campgrounds).
+  - Query load, measured on the live catalogs for 95713, 300 mi, 30 ft rig, 2+ RV sites: 419 campgrounds match
+    (315 recreation.gov, 104 ReserveCalifornia). recreation.gov costs one request per campground per calendar
+    month the stay touches; ReserveCalifornia one grid request per campground per stay. So all 419 = 420-735
+    requests per search (7-12 min at 1 s, 70-120 min at 10 s); 20 picked campgrounds = 20-40 requests.
+  - Pacing: recreation.gov's robots.txt disallows /api and /api/* for all user agents, with Crawl-delay: 10
+    (checked Dec 2026). The availability endpoint (/api/camps/availability/campground/<id>/month) is under /api.
+    No explicit terms-of-use ban found (FAQ: bot defenses target "large-scale bot attacks"; RIDB is the endorsed
+    programmatic route, but has no availability). Plan: read only, never book or hold; 10 s between requests;
+    cache each campground-month result ~30 min; a server-side per-hour request budget; back off on 429 / 5xx.
+    Our own pacing (cli.py MIN_REMOTE_DELAY 1 s, default --delay 2 s) is self-imposed, not a published limit.
+  - Open risk, test first: ReserveCalifornia returns 403 to GitHub Actions runners (datacenter IPs), and Vercel
+    functions also run in datacenters. One test request from a deployed function decides it. If blocked,
+    recreation.gov still works through Vercel, but ReserveCalifornia needs a relay on a home connection (e.g. a
+    small service on this machine), available only while that machine is on.
+  - Existing pieces: availability.py (Stay, standardized per-night statuses), RecGov.availability() and
+    ReserveCal.campsites(stay=...) already fetch per-night status; the mock server simulates both, with real
+    captures in research/avail/.
+  - Steps: (1) probe ReserveCalifornia from a Vercel function; (2) login function and session (feat-2);
+    (3) availability function with budget, pacing and cache; (4) UI: date range in step 1, per-site free / taken
+    for the stay in step 3 with an "as of" time and a link to confirm on the booking page; (5) tests on the mock.
+    About a week, plus the home relay if ReserveCalifornia is blocked.
+  - Rejected: a nightly published snapshot of all campgrounds (~30,000 recreation.gov requests per sweep, more than
+    a GitHub Actions job allows, ReserveCalifornia blocked from Actions, and data hours stale); querying from the
+    visitor's browser (cross-site restrictions on the booking APIs, and it would let any visitor trigger requests).
