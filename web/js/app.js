@@ -4,7 +4,7 @@ import {
   naturalCompare, parseOrigin, photoUrl, UNKNOWN_BAND, rvAllowed, rvCatalog, select, sortRows, toCsv,
 } from "./logic.js";
 import { geocode } from "./geocode.js";
-import { CampMap, SiteMap } from "./map.js";
+import { CampMap, shortSite, SiteMap } from "./map.js";
 
 const DATA = "/data";
 const SHOWN_COLUMNS = [
@@ -352,10 +352,13 @@ function buildTable(t) {
       el("div", { class: "table-body", id: bodyId, hidden: true }, el("p", { class: "muted" }, "No site details in this data.")));
     return t.el;
   }
-  const headRow = el("tr", {}, t.columns.map((k) => el("th", { class: t.numeric.has(k) ? "n" : "", title: k },
+  // A narrow first column carries each row's driveway-length colour, matching its badge on the site map.
+  t.bar = Boolean(t.located) || t.columns.includes("Driveway Length");
+  const barCell = () => (t.bar ? [el("th", { class: "bar", "aria-hidden": "true" })] : []);
+  const headRow = el("tr", {}, barCell(), t.columns.map((k) => el("th", { class: t.numeric.has(k) ? "n" : "", title: k },
     el("button", { type: "button", class: "sort", "data-col": k, onclick: () => setSort(t, k) }, LABELS[k] || k))),
   el("th", {}, ""));
-  const filterRow = el("tr", { class: "filters", hidden: true }, t.columns.map((k) => el("th", {},
+  const filterRow = el("tr", { class: "filters", hidden: true }, barCell(), t.columns.map((k) => el("th", {},
     el("input", {
       type: "search", "aria-label": `Filter ${LABELS[k] || k}`, "data-col": k,
       placeholder: t.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT, title: t.numeric.has(k) ? NUMERIC_HELP : TEXT_HELP,
@@ -397,9 +400,13 @@ function renderSiteMap(t, rows) {
   const items = [...t.rows.map((r) => ({ r, kind: kind(r) })), ...t.unbookable.map((r) => ({ r, kind: "unbookable" }))];
   t.siteMap.show(items, "Driveway Length", { ...MAP_BANDS, label: "Driveway (ft)", rig: state.minLength });
   // The legend explains the colours; the note only names listed sites the map can't show.
-  const unplaced = rows.filter((r) => r.lat == null || r.lon == null).map((r) => r.site).sort(naturalCompare);
+  const unplaced = rows.filter((r) => r.lat == null || r.lon == null).sort((a, b) => naturalCompare(a.site, b.site));
   const note = t.el.querySelector(".site-map-note");
-  note.textContent = unplaced.length ? `Not on the map (no position in recreation.gov's data): ${unplaced.join(", ")}.` : "";
+  // drawn like the map's badges (same colours); a click finds the row, as on the map
+  note.replaceChildren(...(unplaced.length ? ["Not on the map (no position in recreation.gov's data): ",
+    ...unplaced.map((r) => el("button", { type: "button", class: `site-badge ${lengthBand(r["Driveway Length"]).cls}`,
+      title: `Site ${r.site}: driveway ${lengthBand(r["Driveway Length"]).label}. Click to find its row.`,
+      onclick: () => highlightRow(t, r) }, shortSite(r.site)))] : []));
   note.hidden = !unplaced.length;
 }
 
@@ -449,14 +456,16 @@ function renderTableRows(t) {
   }
   const frag = document.createDocumentFragment();
   for (const r of rows) {
+    const band = lengthBand(r["Driveway Length"]);
     frag.append(el("tr", { "data-id": r.campsite_id },
+      t.bar ? el("td", { class: `bar ${band.cls}`, title: `Driveway: ${band.label}` }) : [],
       t.columns.map((k) => el("td", { class: WRAP.has(k) ? "wrap-sm" : typeof r[k] === "number" ? "n" : "" },
         k === "site" && r.photo ? photoButton(r) : (r[k] ?? ""))),
       el("td", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Book ↗"))));
   }
   body.replaceChildren(frag);
   renderSiteMap(t, rows);
-  if (!rows.length) body.append(el("tr", {}, el("td", { colspan: t.columns.length + 1, class: "muted" }, "No sites match.")));
+  if (!rows.length) body.append(el("tr", {}, el("td", { colspan: t.columns.length + 1 + (t.bar ? 1 : 0), class: "muted" }, "No sites match.")));
 }
 
 // feat-4: site photos. Links come from the data; the visitor's browser loads the image from the booking site's

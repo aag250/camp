@@ -162,13 +162,19 @@ button.site-photo .cam { font-size: .8em; }
 .site-dot span { position: absolute; transform: translate(-50%, -50%); display: block; min-width: 1.35rem; padding: 0 .2rem;
   border: 1.5px solid #222; border-radius: .7rem; font: 700 10px/15px system-ui, sans-serif; text-align: center;
   white-space: nowrap; box-shadow: 0 1px 2px rgba(0,0,0,.35); cursor: pointer; }
+/* listed sites the map can't place: the same badge, inline in the note under the map */
+button.site-badge { display: inline-block; min-width: 1.35rem; padding: 0 .2rem; margin: .1rem .15rem;
+  border: 1.5px solid #222; border-radius: .7rem; font: 700 10px/15px system-ui, sans-serif; text-align: center;
+  white-space: nowrap; box-shadow: 0 1px 2px rgba(0,0,0,.35); cursor: pointer; vertical-align: middle; }
+/* each table row's band colour as a narrow bar at its left edge */
+article.site-table :is(th, td).bar { width: 6px; min-width: 6px; max-width: 6px; padding: 0; }
 .site-map.labels-off .site-dot span { min-width: 0; width: 12px; height: 12px; padding: 0; font-size: 0; line-height: 0; }
 .site-legend { background: var(--card); color: var(--fg); padding: .35rem .5rem; border-radius: 6px; font-size: .75rem; line-height: 1.45;
   box-shadow: 0 1px 4px rgba(0,0,0,.25); }
 .site-legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; border: 1px solid #222;
   margin-right: .35rem; vertical-align: -1px; }
 @keyframes flash { from { background: rgba(255, 200, 40, .45); } to { background: transparent; } }
-tr.flash td { animation: flash 2s ease-out; }
+tr.flash td:not(.bar) { animation: flash 2s ease-out; }
 /* length bands (logic.js LENGTH_BANDS): red = short, green = long (ColorBrewer RdYlGn, 8 classes);
    text colour chosen to read on each fill */
 .band-50 { background: #00562e; color: #fff; }
