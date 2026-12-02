@@ -1,4 +1,397 @@
 {
- "about": "Hand-placed site positions for recreation.gov sites that have none in its data. Made with tools/place_sites.py from each campground's map; used only where the official position is missing. Keyed by campsite id; 'site' must still match the site's name.",
- "sites": {}
+ "about": "Hand-placed site positions for recreation.gov sites, made with tools/place_sites.py from each campground's map. 'sites' fill positions recreation.gov doesn't have, keyed by campsite id ('site' must still match the site's name). 'ignoreOfficial' lists campgrounds whose recreation.gov positions are wrong: all of them are dropped there, so only the hand-placed ones are used.",
+ "ignoreOfficial": {
+  "232263": {
+   "name": "SILVER LAKE EAST- ELDORADO",
+   "reason": "Remodelled in 2025: recreation.gov's site positions are from the old layout (sites renumbered). Placed from the USFS site plan (Silver Lake Campground, Civil 3D drawing, May 2025).",
+   "since": "2026-12-01",
+   "fingerprint": "8e6dd31f23406b74"
+  }
+ },
+ "sites": {
+  "10360294": {
+   "campground": "232263",
+   "site": "018",
+   "lat": 38.672524,
+   "lon": -120.118103,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10360295": {
+   "campground": "232263",
+   "site": "020",
+   "lat": 38.672582,
+   "lon": -120.118729,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10360296": {
+   "campground": "232263",
+   "site": "019",
+   "lat": 38.672755,
+   "lon": -120.118377,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10376708": {
+   "campground": "232263",
+   "site": "012",
+   "lat": 38.671414,
+   "lon": -120.118958,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10376709": {
+   "campground": "232263",
+   "site": "043",
+   "lat": 38.67206,
+   "lon": -120.113481,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10376710": {
+   "campground": "232263",
+   "site": "030",
+   "lat": 38.671711,
+   "lon": -120.11608,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10376711": {
+   "campground": "232263",
+   "site": "032",
+   "lat": 38.671179,
+   "lon": -120.115676,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10376712": {
+   "campground": "232263",
+   "site": "041",
+   "lat": 38.671883,
+   "lon": -120.113759,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10376713": {
+   "campground": "232263",
+   "site": "040",
+   "lat": 38.671806,
+   "lon": -120.114006,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10376714": {
+   "campground": "232263",
+   "site": "007",
+   "lat": 38.671241,
+   "lon": -120.119826,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10376715": {
+   "campground": "232263",
+   "site": "010",
+   "lat": 38.671004,
+   "lon": -120.119332,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10376716": {
+   "campground": "232263",
+   "site": "033",
+   "lat": 38.671032,
+   "lon": -120.115361,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10376717": {
+   "campground": "232263",
+   "site": "004",
+   "lat": 38.671589,
+   "lon": -120.119704,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10376718": {
+   "campground": "232263",
+   "site": "015",
+   "lat": 38.671163,
+   "lon": -120.118184,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10376719": {
+   "campground": "232263",
+   "site": "035",
+   "lat": 38.67157,
+   "lon": -120.11502,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "10376720": {
+   "campground": "232263",
+   "site": "031",
+   "lat": 38.671566,
+   "lon": -120.115572,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62004": {
+   "campground": "232263",
+   "site": "025",
+   "lat": 38.672794,
+   "lon": -120.116833,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62018": {
+   "campground": "232263",
+   "site": "038",
+   "lat": 38.671552,
+   "lon": -120.114263,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62074": {
+   "campground": "232263",
+   "site": "048",
+   "lat": 38.672321,
+   "lon": -120.115336,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62085": {
+   "campground": "232263",
+   "site": "021",
+   "lat": 38.672939,
+   "lon": -120.119018,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62091": {
+   "campground": "232263",
+   "site": "037",
+   "lat": 38.671706,
+   "lon": -120.114609,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62115": {
+   "campground": "232263",
+   "site": "013",
+   "lat": 38.67118,
+   "lon": -120.118359,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62135": {
+   "campground": "232263",
+   "site": "027",
+   "lat": 38.672834,
+   "lon": -120.116472,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62148": {
+   "campground": "232263",
+   "site": "047",
+   "lat": 38.672217,
+   "lon": -120.114918,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62153": {
+   "campground": "232263",
+   "site": "034",
+   "lat": 38.671258,
+   "lon": -120.115289,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62211": {
+   "campground": "232263",
+   "site": "008",
+   "lat": 38.670903,
+   "lon": -120.119827,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62253": {
+   "campground": "232263",
+   "site": "024",
+   "lat": 38.67218,
+   "lon": -120.116929,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62279": {
+   "campground": "232263",
+   "site": "036",
+   "lat": 38.671445,
+   "lon": -120.114712,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62322": {
+   "campground": "232263",
+   "site": "009",
+   "lat": 38.671304,
+   "lon": -120.119545,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62348": {
+   "campground": "232263",
+   "site": "002",
+   "lat": 38.67185,
+   "lon": -120.119539,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62360": {
+   "campground": "232263",
+   "site": "017",
+   "lat": 38.672127,
+   "lon": -120.118271,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62429": {
+   "campground": "232263",
+   "site": "016",
+   "lat": 38.671584,
+   "lon": -120.118057,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62432": {
+   "campground": "232263",
+   "site": "046",
+   "lat": 38.672235,
+   "lon": -120.114648,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62450": {
+   "campground": "232263",
+   "site": "014",
+   "lat": 38.671475,
+   "lon": -120.118592,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62489": {
+   "campground": "232263",
+   "site": "003",
+   "lat": 38.671835,
+   "lon": -120.119928,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62602": {
+   "campground": "232263",
+   "site": "022",
+   "lat": 38.672749,
+   "lon": -120.119277,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62619": {
+   "campground": "232263",
+   "site": "029",
+   "lat": 38.6725,
+   "lon": -120.116011,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62643": {
+   "campground": "232263",
+   "site": "005",
+   "lat": 38.671393,
+   "lon": -120.119921,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62673": {
+   "campground": "232263",
+   "site": "023",
+   "lat": 38.672483,
+   "lon": -120.119107,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62697": {
+   "campground": "232263",
+   "site": "011",
+   "lat": 38.671293,
+   "lon": -120.119249,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62705": {
+   "campground": "232263",
+   "site": "006",
+   "lat": 38.671301,
+   "lon": -120.120351,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62717": {
+   "campground": "232263",
+   "site": "028",
+   "lat": 38.672858,
+   "lon": -120.116114,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62757": {
+   "campground": "232263",
+   "site": "045",
+   "lat": 38.672295,
+   "lon": -120.114324,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62801": {
+   "campground": "232263",
+   "site": "039",
+   "lat": 38.671851,
+   "lon": -120.114365,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62853": {
+   "campground": "232263",
+   "site": "001",
+   "lat": 38.672132,
+   "lon": -120.119409,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62882": {
+   "campground": "232263",
+   "site": "026",
+   "lat": 38.672262,
+   "lon": -120.116732,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62928": {
+   "campground": "232263",
+   "site": "042",
+   "lat": 38.671936,
+   "lon": -120.113579,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  },
+  "62981": {
+   "campground": "232263",
+   "site": "044",
+   "lat": 38.672245,
+   "lon": -120.113646,
+   "placed": "2026-12-01",
+   "source": "USFS site plan (May 2025), matched to OpenStreetMap roads per loop; about 5-10 m"
+  }
+ }
 }
