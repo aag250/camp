@@ -82,10 +82,8 @@ async function init() {
     const providers = Object.keys(state.meta.providers);
     const catalogs = await Promise.all(providers.map((p) => getJson(`${p}/catalog.json`)));
     state.catalog = providers.flatMap((p, i) => decodeCatalog(p, catalogs[i]));
-    $("#asof").textContent = providers.map((p) => {
-      const m = state.meta.providers[p];
-      return `${m.label}: ${m.campgrounds.toLocaleString()} campgrounds, data from ${new Date(m.generated).toLocaleDateString()}`;
-    }).join(" · ");
+    $("#asof").hidden = true;  // the counts and dates are in Settings, on demand
+    renderStats(providers.map((p) => state.meta.providers[p]));
     for (const p of ["us", "ca"]) {
       const box = document.querySelector(`input[name=providers][value=${p}]`);
       if (box && !providers.includes(p)) { box.checked = false; box.disabled = true; }
@@ -94,6 +92,73 @@ async function init() {
   } catch (e) {
     $("#asof").textContent = `Could not load data (${e.message}).`;
   }
+}
+
+/**
+ * Settings > About the data: what each booking site's data covers. Counts come with meta.json (webexport._stats),
+ * so this needs no extra download. Percentages are of the bookable sites (or of the listed campgrounds).
+ */
+function renderStats(list) {
+  const box = $("#data-stats");
+  const num = (n) => (n == null ? "–" : n.toLocaleString());
+  const cell = (n, of) => {
+    if (n == null) return el("td", { class: "n muted" }, "–");
+    const pct = of ? n / of * 100 : null;
+    // the % slot is always there, so the counts line up
+    return el("td", { class: "n" }, num(n), el("small", {}, pct == null ? "" : ` ${pct > 0 && pct < 1 ? "<1" : Math.round(pct)}%`));
+  };
+  const sites = (m) => m.sites;
+  const cgs = (m) => m.campgrounds;
+  // [label, value(m, stats), denominator(m), tooltip]
+  const groups = [
+    ["Campgrounds", [
+      ["Listed", (m) => m.campgrounds, null],
+      ["With bookable sites listed", (m, s) => s.campgroundsWithSites, cgs],
+      ["No site list", (m, s) => s.campgroundsNoSites, cgs, "Campgrounds whose sites the data doesn't list (often first-come or closed)."],
+      ["No coordinates (not on the map)", (m, s) => s.campgroundsNoCoords, cgs],
+      ["With a site map", (m, s) => s.campgroundsWithSiteMap, cgs, "At least one site has a position, so step 3 can draw its map."],
+    ]],
+    ["Sites", [
+      ["Bookable sites", (m) => m.sites, null],
+      ["Not bookable (staff / host; left out)", (m, s) => s.unbookableSites, null],
+      ["With a photo", (m, s) => s.photos, sites],
+      ["No length listed", (m, s) => s.noLength, sites, "No max vehicle, driveway, site or equipment length: can't be checked against your rig."],
+    ]],
+    ["Site positions", [
+      ["Official GPS position", (m, s) => s.positions?.official, sites],
+      ["Estimated (between neighbouring sites)", (m, s) => s.positions?.est, sites, "Halfway between the sites numbered either side; typically about 19 m off."],
+      ["Placed by hand", (m, s) => s.positions?.manual, sites, "Placed from the campground's own map image (tools/place_sites.py)."],
+      ["On the campground's map picture", (m, s) => s.positions?.mapImage, sites, "ReserveCalifornia: pixel positions on the park's own campground map."],
+      ["No position (not on the site map)", (m, s) => s.positions?.none, sites],
+    ]],
+    ["RV / trailer", [
+      ["RV / trailer sites", (m, s) => s.rv?.Yes, sites],
+      ["Not for RVs (tent, walk-in, cabin…)", (m, s) => s.rv?.No, sites],
+      ["Type doesn't say (kept)", (m, s) => s.rv?.unknown, sites],
+    ]],
+    ["No value listed", Object.keys(list.find((m) => m.stats)?.stats?.missing || {}).map((a) =>
+      [{ type: "Site type", loop: "Loop" }[a] ?? a, (m, s) => s.missing?.[a], sites])],
+  ];
+  const head = el("tr", {}, el("th", {}, ""), ...list.map((m) => el("th", { class: "n" }, m.label)));
+  const body = [];
+  for (const [title, rows] of groups) {
+    if (!rows.length) continue;
+    body.push(el("tr", { class: "group" }, el("th", { colspan: list.length + 1, scope: "colgroup" }, title)));
+    for (const [label, value, of, tip] of rows) {
+      const vals = list.map((m) => (m.stats || label === "Listed" || label === "Bookable sites" ? value(m, m.stats || {}) : null));
+      if (vals.every((v) => !v)) continue;  // nothing to say for any booking site (e.g. no hand placements yet)
+      body.push(el("tr", {}, el("th", { scope: "row" }, label, tip ? el("small", { class: "why" }, tip) : ""),
+        ...list.map((m, i) => cell(vals[i], of ? of(m) : null))));
+    }
+  }
+  box.replaceChildren(
+    el("ul", { class: "sources" }, ...list.map((m) => el("li", {}, el("b", {}, m.label), ": data from ",
+      new Date(m.generated).toLocaleDateString(), m.source ? ` (${m.source})` : ""))),
+    el("div", { class: "stats-scroll" }, el("table", { class: "stats" }, el("thead", {}, head), el("tbody", {}, body))),
+    el("p", { class: "muted fine" }, "Percentages are of the bookable sites (or of the listed campgrounds). \"No value listed\" ",
+      "is what the booking site's data leaves blank: for hookups that usually means the site has none. ",
+      "ReserveCalifornia's site lists give only each site's type and max vehicle length; the rest needs a request per ",
+      "site, which only the command-line tool makes."));
 }
 
 function readCriteria(form) {

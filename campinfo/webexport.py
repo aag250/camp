@@ -73,6 +73,7 @@ def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, sour
                      rv_sites, _hist(rv_hist)])
     _write(pdir / "catalog.json", {"columns": CATALOG_COLUMNS, "rows": rows})
 
+    stats = _stats(rows, sites, maps or {}, photo_base, fit_length)
     by_state = collections.defaultdict(dict)
     # state -> {campground: [[site, lat, lon], ...]} (map only; [site, lat, lon, mapX, mapY] when on a map image)
     unbookable = collections.defaultdict(dict)
@@ -112,9 +113,50 @@ def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, sour
         "states": sorted(by_state),
         # photo column and "maps" hold paths under this base (links only; browsers fetch the images from the CDN)
         "photoBase": photo_base or None,
+        "stats": stats,  # data coverage, shown on demand in the page's Settings panel
     }
     _write(meta_path, meta)
     return {"campgrounds": len(rows), "sites": n_sites, "files": len(by_state) + 1}
+
+
+# Attributes counted in the coverage stats (sites without a value), in the order the page lists them.
+STAT_ATTRIBUTES = ["type", "loop"] + SITE_ATTRIBUTES
+
+
+def _stats(catalog_rows, sites, maps, photo_base, fit_length):
+    """Coverage of one provider's data, over bookable sites (the ones the page lists). Counts only."""
+    book = [s for lst in sites.values() for s in lst if s.bookable]
+    with_sites = {cid for cid, lst in sites.items() if any(s.bookable for s in lst)}
+    pos = collections.Counter()
+    for s in book:
+        if s.lat is not None:
+            pos[s.pos or "official"] += 1
+        elif s.map_x is not None and maps.get(s.campground_id):
+            pos["mapImage"] += 1
+        else:
+            pos["none"] += 1
+
+    def mapped(cid):
+        return any(s.bookable and (s.lat is not None or (s.map_x is not None and maps.get(cid))) for s in sites[cid])
+
+    rv = collections.Counter(rv_allowed(s.type, s.equipment) or "unknown" for s in book)
+    missing = {}
+    for a in STAT_ATTRIBUTES:
+        get = (lambda s, a=a: getattr(s, a)) if a in ("type", "loop") else (lambda s, a=a: s.get(a))
+        missing[a] = sum(1 for s in book if str(get(s) or "").strip() == "")
+    return {
+        "campgroundsWithSites": len(with_sites),
+        "campgroundsNoSites": len(catalog_rows) - len(with_sites),
+        "campgroundsNoCoords": sum(1 for r in catalog_rows if r[3] is None or r[4] is None),
+        "campgroundsWithSiteMap": sum(1 for cid in with_sites if mapped(cid)),
+        "campgroundsMapImage": sum(1 for cid in with_sites if maps.get(cid)),
+        "unbookableSites": sum(1 for lst in sites.values() for s in lst if not s.bookable),
+        "positions": {k: pos.get(k, 0) for k in ("official", "manual", "est", "mapImage", "none")},
+        "photos": sum(1 for s in book if _photo_path(s.photo, photo_base)),
+        "noLength": sum(1 for s in book if not fit_length(s)),
+        "rv": {k: rv.get(k, 0) for k in ("Yes", "No", "unknown")},
+        "missing": missing,
+    }
 
 
 def _deg(v):

@@ -246,3 +246,27 @@ class TestReserveCalMaps(TmpDirTest):
         self.assertTrue(no_map and all(r["mapX"] is None for r in no_map))
         # hike / bike sites aren't web-bookable: drawn grey on the map, at their pixels
         self.assertEqual(doc["unbookable"]["453"], [["HB9", None, None, 150, 217], ["HB16", None, None, 134, 404]])
+
+
+class TestStats(TmpDirTest):
+    """meta.json's per-provider coverage stats (Settings > About the data)."""
+
+    def test_stats(self):
+        code, logs = run_cli("export-web", "--local", "--out", self.tmp)
+        self.assertEqual(code, 0, logs)
+        meta = json.loads((self.tmp / "meta.json").read_text())["providers"]
+        us, ca = meta["us"]["stats"], meta["ca"]["stats"]
+        # every bookable site falls in exactly one position bucket, and one RV verdict
+        for p, s in (("us", us), ("ca", ca)):
+            self.assertEqual(sum(s["positions"].values()), meta[p]["sites"], p)
+            self.assertEqual(sum(s["rv"].values()), meta[p]["sites"], p)
+            self.assertEqual(s["campgroundsWithSites"] + s["campgroundsNoSites"], meta[p]["campgrounds"], p)
+            self.assertEqual(list(s["missing"]), webexport.STAT_ATTRIBUTES, p)
+        self.assertGreater(us["positions"]["official"], 0)
+        self.assertEqual(us["positions"]["mapImage"], 0)
+        self.assertEqual(ca["positions"]["official"], 0)
+        self.assertGreater(ca["positions"]["mapImage"], 0)
+        self.assertEqual(ca["campgroundsMapImage"], 2)            # 453 and 797; 1119 has NoMapImage
+        self.assertEqual(ca["photos"], meta["ca"]["sites"])        # every CA site has a photo path
+        self.assertEqual(ca["missing"]["Max Vehicle Length"], 0)
+        self.assertEqual(ca["missing"]["Driveway Length"], meta["ca"]["sites"])  # grid only: no details
