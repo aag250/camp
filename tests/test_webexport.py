@@ -68,6 +68,9 @@ class TestExportWeb(TmpDirTest):
         self.assertTrue(all(40.5 < r[lat] < 40.56 and -121.6 < r[lon] < -121.54 for r in rows))  # Manzanita Lake
         self.assertGreater(len({(r[lat], r[lon]) for r in rows}), len(rows) * 0.9)              # one point per site
         self.assertTrue(all(len(str(r[lat]).split(".")[1]) <= 5 for r in rows))                 # ~1 m precision
+        pos = us["columns"].index("pos")  # null = official position; "est" / "manual" from sitepos
+        self.assertTrue(all(r[pos] in (None, "est", "manual") for t in us["campgrounds"].values() for r in t))
+        self.assertTrue(all(r[pos] is None for r in rows))
         ca = self.read("ca/sites/CA.json")
         self.assertTrue(all(r[lat] is None and r[lon] is None for t in ca["campgrounds"].values() for r in t))
 

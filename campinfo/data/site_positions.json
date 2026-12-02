@@ -1,0 +1,4 @@
+{
+ "about": "Hand-placed site positions for recreation.gov sites that have none in its data. Made with tools/place_sites.py from each campground's map; used only where the official position is missing. Keyed by campsite id; 'site' must still match the site's name.",
+ "sites": {}
+}

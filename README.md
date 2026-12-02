@@ -208,6 +208,17 @@ carry max vehicle length but not driveway grade, surface or hookups (those need 
 GitHub-hosted runners can reach recreation.gov but get **403 from ReserveCalifornia** (checked Dec 2026), which
 is why refreshes run locally.
 
+**Site positions (step 3's site map).** About 16% of recreation.gov's bookable sites have no latitude/longitude.
+`export-web` fills some of the gaps (`campinfo/sitepos.py`); the `pos` column says which:
+- `manual`: placed by hand from the campground's map, kept in `campinfo/data/site_positions.json`. Make them with
+  `python3 tools/place_sites.py --zip export.zip` (a local page on 127.0.0.1:8770: pick a campground, click a missing
+  site, click its spot; saved at once). Commit the file, then republish the data.
+- `est`: a numbered site whose neighbours (13 and 15 for 14) both have positions close together goes halfway
+  between them (typically ~19 m off, about one site-width); shown with a "~" and a dotted border.
+
+Official positions are never replaced. `python3 tools/place_sites.py --zip export.zip --report` lists the
+campgrounds the fallbacks fill (CSV). Feasibility notes (map images, OCR, OpenStreetMap): see todo.md feat-8.
+
 Preview locally: `python3 -m campinfo export-web --local --out /tmp/webdata && python3 tools/serve_web.py /tmp/webdata`.
 
 ### Deployment (Vercel Hobby)

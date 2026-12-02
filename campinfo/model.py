@@ -40,6 +40,7 @@ class Campsite:
     photo: str = ""            # URL of the site's preview photo on the booking site's CDN (link only)
     lat: float = None          # the site's own position, when the provider has one (recreation.gov)
     lon: float = None
+    pos: str = ""             # where lat/lon came from: "" official, "manual" hand-placed, "est" estimated (sitepos)
 
     @property
     def ref(self):

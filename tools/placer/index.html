@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Place missing sites</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/placer.css">
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/placer.js" defer></script>
+</head>
+<body>
+  <aside id="cgs">
+    <h1>Missing site positions</h1>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search name…" autocomplete="off">
+      <input type="text" id="st" placeholder="State, e.g. CA" size="6">
+      <label><input type="checkbox" id="mapsOnly" checked> has a map image</label>
+      <label><input type="checkbox" id="anchoredOnly" checked> 3+ positioned sites</label>
+      <label><input type="checkbox" id="rvOnly"> RV sites missing</label>
+    </div>
+    <p class="muted" id="cg-count"></p>
+    <ul id="cg-list"></ul>
+  </aside>
+  <main>
+    <header id="cg-head"><p class="muted">Pick a campground on the left.</p></header>
+    <div id="work">
+      <div id="map"></div>
+      <section id="side">
+        <p class="help">Click a site below, then click its spot on the map. Drag a placed (blue) badge to adjust it.
+          Saved at once to <code>campinfo/data/site_positions.json</code>.</p>
+        <ul id="site-list"></ul>
+        <div id="images"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

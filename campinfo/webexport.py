@@ -32,7 +32,8 @@ SITE_ATTRIBUTES = [
 # has no site details in this export (the web app then falls back to sites / lengths).
 CATALOG_COLUMNS = ["id", "name", "state", "lat", "lon", "sites", "lengths", "rvSites", "rvLengths"]
 # lat / lon: the site's own position (5 decimals, about 1 m), for step 3's site map; None if unknown
-SITE_COLUMNS = ["site", "loop", "type", "fit", "rv"] + SITE_ATTRIBUTES + ["campsite_id", "url", "photo", "lat", "lon"]
+# pos: null when lat / lon are official, "manual" (hand-placed from the campground map) or "est" (estimated): sitepos.py
+SITE_COLUMNS = ["site", "loop", "type", "fit", "rv"] + SITE_ATTRIBUTES + ["campsite_id", "url", "photo", "lat", "lon", "pos"]
 NO_STATE = "XX"
 
 
@@ -81,7 +82,7 @@ def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, sour
             unbookable[states.get(cid, NO_STATE)][cid] = others
         table = [[s.site, s.loop, s.type, fit_length(s) or None, rv_allowed(s.type, s.equipment) or None]
                  + [_num(s.get(a)) if s.get(a) != "" else None for a in SITE_ATTRIBUTES]
-                 + [s.campsite_id, s.url, _photo_path(s.photo, photo_base), _deg(s.lat), _deg(s.lon)] for s in lst]
+                 + [s.campsite_id, s.url, _photo_path(s.photo, photo_base), _deg(s.lat), _deg(s.lon), s.pos or None] for s in lst]
         by_state[states.get(cid, NO_STATE)][cid] = table
         n_sites += len(table)
     for state, cgs in by_state.items():

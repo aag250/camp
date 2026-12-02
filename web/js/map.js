@@ -127,6 +127,11 @@ function escapeHtml(s) {
  * Step 3: one campground's sites at their own coordinates, coloured by length band. rows: decoded site rows with
  * lat / lon; onPick(row) when a dot is clicked. Site numbers are on the dots once zoomed in enough to read them.
  */
+const POS_NOTE = {
+  est: "Approximate position: recreation.gov doesn't give one, so it's halfway between its neighbouring site numbers.",
+  manual: "Position placed by hand from the campground's map (recreation.gov doesn't give one).",
+};
+
 export class SiteMap {
   constructor(container, { onPick }) {
     const L = window.L;
@@ -166,12 +171,15 @@ export class SiteMap {
     };
     placed.forEach(({ r, kind }, i) => {
       const cls = kind === "on" ? band(r[lengthKey]).cls : kind === "short" ? "band-short" : "band-off";
+      // positions recreation.gov doesn't have: estimated ("~", dotted border) or placed by hand from its map
+      const est = r.pos === "est";
       const icon = L.divIcon({
-        className: `site-dot site-${kind}`, iconSize: null,
-        html: `<span class="${cls}">${escapeHtml(shortSite(r.site))}</span>`,
+        className: `site-dot site-${kind}${est ? " site-est" : ""}`, iconSize: null,
+        html: `<span class="${cls}">${est ? "~" : ""}${escapeHtml(shortSite(r.site))}</span>`,
       });
+      const where = POS_NOTE[r.pos] ? `<br><i>${POS_NOTE[r.pos]}</i>` : "";
       const marker = L.marker([r.lat, r.lon], { icon, title: `Site ${r.site}`, riseOnHover: true, zIndexOffset: i })
-        .bindPopup(`<b>Site ${escapeHtml(r.site)}</b><br>${kind === "on" ? length(r) : NOTE[kind](r)}`)
+        .bindPopup(`<b>Site ${escapeHtml(r.site)}</b><br>${kind === "on" ? length(r) : NOTE[kind](r)}${where}`)
         .addTo(this.layer);
       if (kind === "on") marker.on("click", () => this.onPick(r));
     });
@@ -179,6 +187,7 @@ export class SiteMap {
     const used = new Set(placed.filter((x) => x.kind === "on").map(({ r }) => band(r[lengthKey])));
     const extra = [
       ...(used.has(unknown) ? [unknown] : []),
+      ...(placed.some(({ r }) => r.pos === "est") ? [{ cls: "band-short dotted", label: "~ approximate position" }] : []),
       ...(kinds.has("short") ? [{ cls: "band-short", label: `shorter than ${rig} ft` }] : []),
       ...(kinds.has("off") || kinds.has("unbookable")
         ? [{ cls: "band-off dashed", label: kinds.has("unbookable") ? "filtered out / not bookable" : "filtered out" }] : []),

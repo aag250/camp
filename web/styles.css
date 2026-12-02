@@ -192,3 +192,4 @@ tr.flash td:not(.bar) { animation: flash 2s ease-out; }
 .site-dot.site-off span, .site-dot.site-unbookable span { border-style: dashed; box-shadow: none; font-weight: 600; }
 .site-dot.site-short span { box-shadow: none; font-weight: 600; }
 .site-legend i.dashed { border-style: dashed; }
+.site-dot.site-est span, .site-legend i.dotted { border-style: dotted; border-width: 2px; }
