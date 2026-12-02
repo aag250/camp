@@ -2,6 +2,8 @@
 
   python3 tools/place_sites.py --zip research/ridb_export/export.zip            # then open http://127.0.0.1:8770
   python3 tools/place_sites.py --zip research/ridb_export/export.zip --report   # what the fallbacks fill, per campground
+  python3 tools/place_sites.py --zip research/ridb_export/export.zip --ignore-official 232263 \
+      --reason "remodelled 2025; recreation.gov positions are pre-remodel"            # then place its sites by hand
 
 The page lists campgrounds with missing positions (ones with a map image and some positioned sites first).
 Pick one: its sites with positions are drawn on the map, the campground's map image is beside it, and the
@@ -43,6 +45,9 @@ def load(zip_path):
     print(f"reading {zip_path} (a minute or so)...", file=sys.stderr)
     catalog = {c["id"]: c for c in recgov.catalog_from_export(zip_path).campgrounds}
     sites = recgov.sites_from_export(zip_path, [])
+    # campgrounds whose official positions are wrong: every site is placed by hand there
+    for message in sitepos.drop_official(sites, sitepos.load_ignored()).values():
+        print(f"note: {message}", file=sys.stderr)
     gaps = {fid: lst for fid, lst in sites.items() if any(s.bookable and s.lat is None for s in lst)}
     images = {}
     with zipfile.ZipFile(zip_path) as z:
@@ -89,6 +94,23 @@ def report(catalog, gaps, images):
                                          r["manual"], r["est"], r["left"])))
     full = sum(1 for r in rows if not r["left"])
     print(f"# {len(rows)} campgrounds gained positions; {full} now have every bookable site placed", file=sys.stderr)
+
+
+def ignore_official(zip_path, fid, reason):
+    """Add an ignoreOfficial entry (with a fingerprint of today's official positions) to the fallback file."""
+    if not reason.strip():
+        sys.exit("--reason is required: say why recreation.gov's positions are wrong")
+    catalog = {c["id"]: c for c in recgov.catalog_from_export(zip_path).campgrounds}
+    sites = recgov.sites_from_export(zip_path, []).get(fid)
+    if not sites:
+        sys.exit(f"campground {fid} has no sites in this export")
+    ignored = sitepos.load_ignored()
+    ignored[fid] = {"name": catalog.get(fid, {}).get("name", fid), "reason": reason.strip(),
+                    "since": datetime.date.today().isoformat(), "fingerprint": sitepos.fingerprint(sites)}
+    sitepos.save_manual(sitepos.load_manual(), ignored=ignored)
+    placed = sum(1 for e in sitepos.load_manual().values() if e.get("campground") == fid)
+    print(f"{ignored[fid]['name']}: its {sum(1 for s in sites if s.lat is not None)} official positions are now ignored "
+          f"({placed} sites already placed by hand). Place the rest with this tool.", file=sys.stderr)
 
 
 def make_handler(catalog, gaps, images, imagery):
@@ -167,7 +189,12 @@ def main():
     ap.add_argument("--report", action="store_true", help="print the campgrounds the fallbacks fill (CSV) and exit")
     ap.add_argument("--imagery", help="optional aerial tile URL template, {z}/{x}/{y}")
     ap.add_argument("--imagery-attribution", default="")
+    ap.add_argument("--ignore-official", metavar="FACILITY_ID",
+                    help="set aside a campground's recreation.gov positions (known wrong) and exit; then place its sites")
+    ap.add_argument("--reason", default="", help="why, for --ignore-official (kept in the file)")
     args = ap.parse_args()
+    if args.ignore_official:
+        return ignore_official(args.zip, args.ignore_official, args.reason)
     catalog, gaps, images = load(args.zip)
     if args.report:
         return report(catalog, gaps, images)

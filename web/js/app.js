@@ -509,7 +509,7 @@ function renderSiteMap(t, rows) {
   }
   // drawn like the map's badges (same colours); a click finds the row, as on the map
   if (unplaced.length) {
-    const why = t.mapImage ? "not marked on ReserveCalifornia's map" : "no position in recreation.gov's data";
+    const why = t.mapImage ? "not marked on ReserveCalifornia's map" : "no known position";
     lines.push(el("span", { class: "note-line" }, `Not on the map (${why}): `,
       ...unplaced.map((r) => el("button", { type: "button", class: `site-badge ${lengthBand(r[t.len.key]).cls}`,
         title: `Site ${r.site}: ${t.len.label.toLowerCase()} ${lengthBand(r[t.len.key]).label}. Click to find its row.`,

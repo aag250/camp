@@ -86,3 +86,45 @@ class Fill(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IgnoreOfficial(unittest.TestCase):
+    """Campgrounds whose recreation.gov positions are wrong (Silver Lake East after its remodel)."""
+
+    def test_official_dropped_hand_placed_used_and_estimated_between(self):
+        sites = [site("001", 40.0, -120.0), site("002", 40.1, -120.1), site("003", 40.2, -120.2)]
+        fp = sitepos.fingerprint(sites)
+        manual = {"id-001": {"campground": "1", "site": "001", "lat": 38.0, "lon": -119.0},
+                  "id-003": {"campground": "1", "site": "003", "lat": 38.0004, "lon": -119.0}}
+        logs = []
+        report = sitepos.fill({"1": sites}, manual=manual, ignored={"1": {"fingerprint": fp}}, log=logs.append)
+        self.assertEqual([(x.lat, x.pos) for x in (sites[0], sites[2])], [(38.0, "manual"), (38.0004, "manual")])
+        self.assertEqual((round(sites[1].lat, 4), sites[1].pos), (38.0002, "est"))  # from the hand-placed ones only
+        self.assertEqual(report["1"], {"missing": 3, "manual": 2, "est": 1, "left": 0})
+        self.assertEqual(logs, [])  # same official positions as when it was set aside
+
+    def test_unplaced_sites_have_no_position_and_others_untouched(self):
+        cg1 = [site("001", 40.0, -120.0)]
+        cg2 = [site("001", 41.0, -121.0)]
+        sitepos.fill({"1": cg1, "2": cg2}, manual={}, ignored={"1": {}})
+        self.assertIsNone(cg1[0].lat)
+        self.assertEqual((cg2[0].lat, cg2[0].pos), (41.0, ""))
+
+    def test_changed_official_positions_are_reported(self):
+        sites = [site("001", 40.0, -120.0)]
+        old = sitepos.fingerprint([site("001", 39.0, -120.0)])
+        logs = []
+        sitepos.fill({"1": sites}, manual={}, ignored={"1": {"name": "SILVER LAKE EAST", "since": "2026-12-02",
+                                                             "fingerprint": old}}, log=logs.append)
+        self.assertEqual(len(logs), 1)
+        self.assertIn("SILVER LAKE EAST", logs[0])
+        self.assertIn("changed", logs[0])
+        self.assertIsNone(sites[0].lat)  # still ignored until someone reviews the entry
+
+    def test_save_keeps_ignore_entries(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "pos.json"
+            sitepos.save_manual({}, p, ignored={"232263": {"reason": "remodel"}})
+            sitepos.save_manual({"9": {"campground": "2", "site": "9", "lat": 1.0, "lon": 2.0}}, p)  # keeps it
+            self.assertEqual(sitepos.load_ignored(p), {"232263": {"reason": "remodel"}})
+            self.assertEqual(list(sitepos.load_manual(p)), ["9"])

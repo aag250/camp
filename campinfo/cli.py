@@ -232,7 +232,8 @@ def cmd_export_web(args, log):
                     client.download(url, zip_path)
                 data = recgov.catalog_from_export(zip_path)
                 sites = recgov.sites_from_export(zip_path, webexport.SITE_ATTRIBUTES)
-                filled = sitepos.fill(sites)  # hand-placed and estimated positions where recreation.gov has none
+                # hand-placed and estimated positions where recreation.gov has none (or has wrong ones: ignoreOfficial)
+                filled = sitepos.fill(sites, log=log)
                 log("site positions filled: {} hand-placed, {} estimated, {} still missing".format(
                     *(sum(r[k] for r in filled.values()) for k in ("manual", "est", "left"))))
                 counts = webexport.export_provider(out, "us", recgov.RecGov.label, data.campgrounds, sites,

@@ -140,7 +140,7 @@ function escapeHtml(s) {
  */
 const POS_NOTE = {
   est: "Approximate position: recreation.gov doesn't give one, so it's halfway between its neighbouring site numbers.",
-  manual: "Position placed by hand from the campground's map (recreation.gov doesn't give one).",
+  manual: "Position placed by hand from the campground's own map (recreation.gov's is missing or out of date).",
 };
 
 export class SiteMap {

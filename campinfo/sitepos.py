@@ -8,9 +8,14 @@ recreation.gov leaves about 16% of bookable sites without a latitude / longitude
    positions close together goes halfway between them. Tested by hiding known sites: typically about 19 m
    off, roughly one site-width, so it's shown as approximate. Campsite.pos = "est".
 
-Official positions are never replaced, and estimates are made only from official or hand-placed ones
-(never from other estimates), so errors don't chain.
+Official positions are replaced only for campgrounds listed under "ignoreOfficial" in the same file: ones whose
+recreation.gov positions are known to be wrong (e.g. Silver Lake East after its remodel). There every official
+position is dropped and only hand-placed ones (and estimates between them) are used, at every export, so a data
+refresh can't bring the wrong ones back. Each entry keeps a fingerprint of the positions it overrides; when
+recreation.gov's positions change, the export says so, so the entry can be reviewed (they may have fixed them).
+Estimates are made only from official or hand-placed positions (never from other estimates), so errors don't chain.
 """
+import hashlib
 import json
 import math
 import re
@@ -35,19 +40,54 @@ def metres(a, b):
     return math.hypot(dx, dy)
 
 
+def _read(path):
+    path = Path(path)
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
 def load_manual(path=FALLBACK):
     """{campsite_id: {"campground", "site", "lat", "lon", ...}} from the repo's fallback file ({} if absent)."""
-    path = Path(path)
-    if not path.exists():
-        return {}
-    return json.loads(path.read_text()).get("sites", {})
+    return _read(path).get("sites", {})
 
 
-def fill(by_facility, manual=None):
+def load_ignored(path=FALLBACK):
+    """{facility id: {"name", "reason", "since", "fingerprint"}}: campgrounds whose official positions are wrong."""
+    return _read(path).get("ignoreOfficial", {})
+
+
+def fingerprint(sites):
+    """A short hash of a campground's official positions (to notice when recreation.gov changes them)."""
+    pts = sorted((s.campsite_id, round(s.lat, 6), round(s.lon, 6)) for s in sites if s.lat is not None)
+    return hashlib.sha256(json.dumps(pts).encode()).hexdigest()[:16]
+
+
+def drop_official(by_facility, ignored):
+    """Remove official positions in the ignored campgrounds, in place. Returns {facility id: message} for those
+    whose official positions changed since the entry was made (worth a look: recreation.gov may have fixed them)."""
+    changed = {}
+    for fid, entry in ignored.items():
+        sites = by_facility.get(fid)
+        if not sites:
+            continue
+        if entry.get("fingerprint") and fingerprint(sites) != entry["fingerprint"]:
+            changed[fid] = (f"{entry.get('name', fid)}: recreation.gov's site positions changed since they were set "
+                            f"aside on {entry.get('since', '?')} ({entry.get('reason', 'no reason given')}); check "
+                            "whether the ignoreOfficial entry in campinfo/data/site_positions.json is still needed")
+        for s in sites:
+            s.lat = s.lon = None
+            s.pos = ""
+    return changed
+
+
+def fill(by_facility, manual=None, ignored=None, log=None):
     """Fill missing positions in place. by_facility: {facility id: [Campsite]}. Non-bookable (host / staff) sites
     are filled too, so the site map can show them greyed out; the counts are of bookable sites only.
     Returns {facility id: {"missing": n before, "manual": n, "est": n, "left": n after}} for campgrounds that had gaps."""
     manual = load_manual() if manual is None else manual
+    ignored = load_ignored() if ignored is None else ignored
+    for message in drop_official(by_facility, ignored).values():
+        if log:
+            log(f"note: {message}")
     report = {}
     for fid, sites in by_facility.items():
         todo = [s for s in sites if s.lat is None]
@@ -76,12 +116,15 @@ def fill(by_facility, manual=None):
     return report
 
 
-def save_manual(entries, path=FALLBACK):
-    """Write the fallback file: sorted, one site per line-ish (readable diffs)."""
+def save_manual(entries, path=FALLBACK, ignored=None):
+    """Write the fallback file: sorted, one site per line-ish (readable diffs). ignored=None keeps the file's own."""
+    ignored = load_ignored(path) if ignored is None else ignored
     doc = {
-        "about": "Hand-placed site positions for recreation.gov sites that have none in its data. Made with "
-                 "tools/place_sites.py from each campground's map; used only where the official position is "
-                 "missing. Keyed by campsite id; 'site' must still match the site's name.",
+        "about": "Hand-placed site positions for recreation.gov sites, made with tools/place_sites.py from each "
+                 "campground's map. 'sites' fill positions recreation.gov doesn't have, keyed by campsite id ('site' "
+                 "must still match the site's name). 'ignoreOfficial' lists campgrounds whose recreation.gov "
+                 "positions are wrong: all of them are dropped there, so only the hand-placed ones are used.",
+        "ignoreOfficial": {k: ignored[k] for k in sorted(ignored)},
         "sites": {k: entries[k] for k in sorted(entries, key=lambda x: (entries[x]["campground"], x))},
     }
     Path(path).write_text(json.dumps(doc, indent=1, sort_keys=False) + "\n")
