@@ -484,7 +484,9 @@ function renderTableRows(t) {
         r.photo ? photoButton(r) : (r.site ?? ""))
       : el("td", { class: WRAP.has(k) ? "wrap-sm" : typeof r[k] === "number" ? "n" : "" }, r[k] ?? "")));
     frag.append(el("tr", { "data-id": r.campsite_id },
-      cells[0], el("td", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Book ↗")), cells.slice(1)));
+      cells[0], el("td", { class: "book" }, el("a", { href: r.url, target: "_blank", rel: "noopener",
+        title: `Book site ${r.site} on ${t.cg.provider === "ca" ? "ReserveCalifornia" : "recreation.gov"} (opens a new tab)`,
+        "aria-label": `Book site ${r.site}` }, "↗")), cells.slice(1)));
   }
   body.replaceChildren(frag);
   renderSiteMap(t, rows);
