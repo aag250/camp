@@ -61,3 +61,22 @@ depart dates; step 3 shows which sites are free for those nights. Needs feat-2 (
   - Rejected: a nightly published snapshot of all campgrounds (~30,000 recreation.gov requests per sweep, more than
     a GitHub Actions job allows, ReserveCalifornia blocked from Actions, and data hours stale); querying from the
     visitor's browser (cross-site restrictions on the booking APIs, and it would let any visitor trigger requests).
+
+feat-11. [PLANNED Dec 2026, not started] Show each campground's booking window ("books up to 6 months ahead,
+through May 29"). Windows are set per campground, not per site.
+  - ReserveCalifornia (free, exact): every grid response the publish already makes (one per campground) carries
+    Facility.Restrictions {FutureBookingStarts, FutureBookingEnds, MinimumStay, MaximumStay} (also MaxDate). State
+    parks are ~6 months (Dec 1 -> May 29 2027 = 179 days); Nevada's UseDirect grid showed ~11 months. Keep
+    FutureBookingEnds (and min / max stay) per campground in the CA catalog; show it in step 2 and on step 3's
+    headings. Zero extra requests; fills in on the next CA refresh.
+  - recreation.gov (no clean source): the RIDB export has no booking-window field. Facility descriptions mention
+    window-like phrases in 760 of 5,002 reservable campgrounds, but most are cancellation deadlines ("14 days
+    prior") or minimum notice ("at least 7 days in advance"); only ~100-200 state a real window. Too unreliable to
+    present. The internal API's campground details (research/cg_232805.json, Mono Hot Springs) have facility_rules
+    (maxStay, maxConsecutiveStay, reservationCutOff, maxChanges) but no window field. The internal availability
+    API marks unreleased nights "NYR", so the window edge can be inferred, but that's under /api (robots.txt
+    disallows it; see feat-10). Windows vary: mostly rolling 6 months, some 12, some fixed release dates (e.g. 5
+    months ahead on the 15th), so don't show a "typical" guess.
+  - Plan: do ReserveCalifornia when next touching the CA export. For recreation.gov, take it from feat-10: when the
+    admin availability check fetches a campground's months, record the NYR boundary and show it; otherwise show
+    nothing.
