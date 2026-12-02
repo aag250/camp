@@ -80,3 +80,11 @@ through May 29"). Windows are set per campground, not per site.
   - Plan: do ReserveCalifornia when next touching the CA export. For recreation.gov, take it from feat-10: when the
     admin availability check fetches a campground's months, record the NYR boundary and show it; otherwise show
     nothing.
+
+bug-14. [QUEUED Dec 2026] Manzanita Lake Group Campground (recreation.gov 233372) shows no site map. Cause: its 5
+group sites ("B20,22", "B24,25,27", "B28,30", "B31,32", "B33,34") have no position in recreation.gov's data
+(0,0), and step 3 draws a map only when at least one site has one. Fix idea: each group site is a set of
+MANZANITA LAKE (234039) B-loop sites, which do have positions (B20 40.527665,-121.565007 ... B34). Place a
+group site at the centroid of its member sites' positions (pos "est", or a new "derived"), matching names
+across the two campgrounds (same parent area, names listed in the group site's name). Check how many other
+group campgrounds follow this "<site>,<site>" pattern before building it generically.
