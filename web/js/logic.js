@@ -181,18 +181,26 @@ export function compareCells(a, b) {
   return naturalCompare(a, b);
 }
 
-/** Stable sort of row objects by `key`; dir "asc" | "desc". Empty values stay last either way. */
-export function sortRows(rows, key, dir = "asc") {
-  const sign = dir === "desc" ? -1 : 1;
+/** Stable sort of row objects by `key`; dir "asc" | "desc". Empty values stay last either way.
+ * then: tie-breakers, [[key, dir], ...], applied in order (same rules). */
+export function sortRows(rows, key, dir = "asc", then = []) {
+  const keys = [[key, dir], ...then.filter(([k]) => k !== key)];
+  const cmp = (a, b, [k, d]) => {
+    const x = a[k];
+    const y = b[k];
+    const emptyX = x == null || x === "";
+    const emptyY = y == null || y === "";
+    if (emptyX || emptyY) return emptyX - emptyY;
+    return (d === "desc" ? -1 : 1) * compareCells(x, y);
+  };
   return rows
     .map((r, i) => [r, i])
     .sort(([a, i], [b, j]) => {
-      const x = a[key];
-      const y = b[key];
-      const emptyX = x == null || x === "";
-      const emptyY = y == null || y === "";
-      if (emptyX || emptyY) return (emptyX - emptyY) || i - j;
-      return sign * compareCells(x, y) || i - j;
+      for (const k of keys) {
+        const c = cmp(a, b, k);
+        if (c) return c;
+      }
+      return i - j;
     })
     .map(([r]) => r);
 }

@@ -302,7 +302,9 @@ async function viewSites() {
 }
 
 const FUNNEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg>';
-const DEFAULT_SORT = ["Driveway Length", "fit"];  // first column the campground has wins; longest first
+// Default order: driveway length, then fit, then max vehicle length (longest first), then site number. The first
+// of these the campground has is the sorted column; the rest break ties, also when another column is picked.
+const DEFAULT_SORT = [["Driveway Length", "desc"], ["fit", "desc"], ["Max Vehicle Length", "desc"], ["site", "asc"]];
 
 function renderSites(picks, loaded) {
   // One table per campground; each keeps its own sort and filters.
@@ -314,10 +316,10 @@ function renderSites(picks, loaded) {
         photo: photoUrl(state.meta.providers[cg.provider]?.photoBase, r.photo) }));
     const columns = SHOWN_COLUMNS.filter((k) => k !== "campground" && rows.some((r) => r[k] != null && r[k] !== ""));
     const numeric = new Set(columns.filter((k) => rows.some((r) => typeof r[k] === "number")));
-    const sortKey = DEFAULT_SORT.find((k) => columns.includes(k)) || null;
+    const order = DEFAULT_SORT.filter(([k]) => columns.includes(k));
     const unbookable = decodeUnbookable(json, cg.id);
     const located = rows.some((r) => r.lat != null && r.lon != null);
-    return { cg, rows, unbookable, columns, numeric, sort: { key: sortKey, dir: "desc" }, filters: {}, showFilters: false,
+    return { cg, rows, unbookable, columns, numeric, sort: { key: order[0]?.[0] ?? null, dir: order[0]?.[1] ?? "asc" }, order, filters: {}, showFilters: false,
       el: null, located, siteMap: null };
   });
   const box = $("#sites");
@@ -450,7 +452,7 @@ function visibleRows(t, { ignoreFit = false } = {}) {
   let rows = onlyFit ? t.rows.filter((r) => (r.fit ?? 0) >= state.minLength) : t.rows;
   if (state.rvOnly) rows = rows.filter((r) => r.rv !== "No");  // unknown stays visible
   rows = filterRows(rows, t.filters);
-  return t.sort.key ? sortRows(rows, t.sort.key, t.sort.dir) : rows;
+  return t.sort.key ? sortRows(rows, t.sort.key, t.sort.dir, t.order) : rows;
 }
 
 function renderTableRows(t) {

@@ -116,6 +116,19 @@ test("groupByPoint merges campgrounds at the same coordinate and skips unlocated
   assert.equal(bounds([]), null);
 });
 
+test("sortRows: tie-breakers in order, each with its own direction, empties last", async () => {
+  const { sortRows } = await import("../js/logic.js");
+  const rows = [
+    { site: "010", d: 40, fit: 40, max: 30 }, { site: "002", d: 40, fit: 45, max: 30 },
+    { site: "003", d: 40, fit: 45, max: 35 }, { site: "001", d: 40, fit: 45, max: 35 },
+    { site: "004", d: null, fit: 50, max: 50 }, { site: "005", d: 50, fit: 20, max: 20 },
+  ];
+  const then = [["d", "desc"], ["fit", "desc"], ["max", "desc"], ["site", "asc"]];
+  assert.deepEqual(sortRows(rows, "d", "desc", then).map((r) => r.site), ["005", "001", "003", "002", "010", "004"]);
+  // another column picked: the default order still breaks its ties
+  assert.deepEqual(sortRows(rows, "max", "asc", then).map((r) => r.site), ["005", "002", "010", "001", "003", "004"]);
+});
+
 test("sortRows: numbers, natural text, empties last in both directions, stable", async () => {
   const { sortRows } = await import("../js/logic.js");
   const rows = [{ s: "A10", n: 40 }, { s: "A2", n: null }, { s: "a1", n: 25 }, { s: "", n: 40 }];
