@@ -12,6 +12,19 @@
 </head>
 <body>
   <header>
+    <!-- feat-9: page settings (remembered in this browser) -->
+    <details class="settings" id="settings">
+      <summary aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></summary>
+      <div class="settings-panel">
+        <fieldset>
+          <legend>Map and list layout</legend>
+          <label class="inline"><input type="radio" name="layout" value="auto" checked> Automatic
+            <small>(side by side on wide screens)</small></label>
+          <label class="inline"><input type="radio" name="layout" value="side"> Side by side</label>
+          <label class="inline"><input type="radio" name="layout" value="stacked"> Stacked (map above list)</label>
+        </fieldset>
+      </div>
+    </details>
     <h1>Campsite finder</h1>
     <p class="sub">Campgrounds and sites from recreation.gov and California State Parks that fit your rig.</p>
     <p class="asof" id="asof">Loading data… If this message doesn't go away, reload with Ctrl+Shift+R (Cmd+Shift+R on a Mac).</p>
@@ -38,8 +51,8 @@
           <label>States
             <input name="states" type="text" placeholder="e.g. CA, OR (blank = all)">
           </label>
-          <label class="inline"><input type="checkbox" name="rvOnly" checked aria-description="Counts, lengths and site lists leave out tent-only, walk-in, hike-in, boat-in, cabin, yurt and similar sites, and campgrounds with none are hidden. Sites whose type doesn't say are kept."> RV / trailer sites only
-            <span class="tip" tabindex="0" role="note" aria-label="Counts, lengths and site lists leave out tent-only, walk-in, hike-in, boat-in, cabin, yurt and similar sites, and campgrounds with none are hidden. Sites whose type doesn't say are kept." data-tip="Counts, lengths and site lists leave out tent-only, walk-in, hike-in, boat-in, cabin, yurt and similar sites, and campgrounds with none are hidden. Sites whose type doesn't say are kept.">ⓘ</span></label>
+          <label class="inline"><span class="check-row"><input type="checkbox" name="rvOnly" checked aria-description="Counts, lengths and site lists leave out tent-only, walk-in, hike-in, boat-in, cabin, yurt and similar sites, and campgrounds with none are hidden. Sites whose type doesn't say are kept."> RV / trailer sites only
+            <span class="tip" tabindex="0" role="note" aria-label="Counts, lengths and site lists leave out tent-only, walk-in, hike-in, boat-in, cabin, yurt and similar sites, and campgrounds with none are hidden. Sites whose type doesn't say are kept." data-tip="Counts, lengths and site lists leave out tent-only, walk-in, hike-in, boat-in, cabin, yurt and similar sites, and campgrounds with none are hidden. Sites whose type doesn't say are kept.">ⓘ</span></span></label>
           <fieldset>
             <legend>Booking sites</legend>
             <label class="inline"><input type="checkbox" name="providers" value="us" checked> recreation.gov</label>
@@ -67,10 +80,14 @@
         <button type="button" class="secondary select-all" title="Select every campground the search is showing">Select all</button>
         <button type="button" class="secondary unselect-all" disabled>Unselect all</button>
       </div>
+      <div class="split">
+      <div class="split-map">
       <div id="map" role="region" aria-label="Map of the listed campgrounds"></div>
       <p class="legend"><span class="key key-us"></span> recreation.gov <span class="key key-ca"></span> ReserveCalifornia
         <span class="key key-sel"></span> selected <span class="key key-home"></span> starting point. Click a pin to select it.</p>
       <p class="note" id="list-note"></p>
+      </div>
+      <div class="split-list">
       <div class="toolbar search-row">
         <input type="search" id="cg-search" placeholder="Search campgrounds…" aria-label="Search campground names"
                autocomplete="off" spellcheck="false">
@@ -85,6 +102,8 @@
       <div class="resize-grip" id="list-grip" role="separator" tabindex="0" aria-orientation="horizontal"
            aria-controls="list-box" aria-label="Resize the campground list (drag, or use the up and down arrow keys)"
            title="Drag to make the list taller or shorter"><span></span></div>
+      </div>
+      </div>
       <div class="picked" id="picked" hidden>
         <h3 class="selected-count"></h3>
         <ul id="picked-list"></ul>
@@ -116,7 +135,7 @@
 
   <footer>
     <p>Data is refreshed by hand from public listings; nothing on this page contacts the booking sites. Confirm details on the booking page before you reserve.</p>
-    <p>Map tiles, and the lookup of an address you type in "Near", are loaded by your browser from OpenStreetMap (tiles; address search by <a href="https://nominatim.org/">Nominatim</a>), which sees your IP address, the area you view and that address (<a href="https://osmfoundation.org/wiki/Privacy_Policy">privacy policy</a>). ZIP codes and lat,lon never leave this site. Site photos (the 📷 on a site number) load from recreation.gov's image server (cdn.recreation.gov) when you hover or tap; it sees your IP address. Everything else comes from this site.</p>
+    <p>Map tiles, and the lookup of an address you type in "Near", are loaded by your browser from OpenStreetMap (tiles; address search by <a href="https://nominatim.org/">Nominatim</a>), which sees your IP address, the area you view and that address (<a href="https://osmfoundation.org/wiki/Privacy_Policy">privacy policy</a>). ZIP codes and lat,lon never leave this site. Site photos (the 📷 on a site number) load when you hover or tap, and California State Parks campground maps when you open one, from the booking site's image server (cdn.recreation.gov or www.reservecalifornia.com), which sees your IP address. Everything else comes from this site.</p>
   </footer>
 </body>
 </html>

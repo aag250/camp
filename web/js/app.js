@@ -347,7 +347,7 @@ function buildTable(t) {
   filterBtn.innerHTML = FUNNEL;
   const clearBtn = el("button", { type: "button", class: "link clear-filters", hidden: true,
     onclick: () => { t.filters = {}; for (const i of t.el.querySelectorAll("tr.filters input")) i.value = ""; renderTableRows(t); } },
-  "Clear filters");
+  "Clear");
   const count = el("span", { class: "muted count" });
   if (t.cg.provider === "ca") count.title = "ReserveCalifornia lists only each site's max vehicle length here; "
     + "the CLI's fetch has driveway grade, surface and hookups.";
@@ -355,7 +355,7 @@ function buildTable(t) {
   const bodyId = `sites-${t.cg.ref.replace(/\W/g, "-")}`;
   const toggle = el("button", { type: "button", class: "collapse-toggle", "aria-expanded": "false", "aria-controls": bodyId,
     onclick: () => setOpen(t, toggle.getAttribute("aria-expanded") !== "true") }, el("span", { class: "name" }, t.cg.name), count);
-  const head = el("h3", {}, toggle, filterBtn, clearBtn);
+  const head = el("h3", {}, toggle);
   if (!t.rows.length) {
     t.el = el("article", { class: "site-table" }, head,
       el("div", { class: "table-body", id: bodyId, hidden: true }, el("p", { class: "muted" }, "No site details in this data.")));
@@ -368,20 +368,24 @@ function buildTable(t) {
   const withBook = (cells, book) => [cells[0], book, ...cells.slice(1)];
   const headRow = el("tr", {}, withBook(t.columns.map((k) => el("th", { class: cellClass(k, t.numeric.has(k) ? "n" : ""), title: k },
     el("button", { type: "button", class: "sort", "data-col": k, onclick: () => setSort(t, k) }, LABELS[k] || k))),
-  el("th", {}, "")));
+  el("th", {}, "")), el("th", { class: "tools" }, filterBtn));  // bug-11: the funnel sits over the columns it filters
   const filterRow = el("tr", { class: "filters", hidden: true }, withBook(t.columns.map((k) => el("th", { class: cellClass(k, "") },
     el("input", {
       type: "search", "aria-label": `Filter ${LABELS[k] || k}`, "data-col": k,
       placeholder: t.numeric.has(k) ? NUMERIC_HINT : TEXT_HINT, title: t.numeric.has(k) ? NUMERIC_HELP : TEXT_HELP,
       oninput: (e) => { t.filters[k] = e.target.value; renderTableRows(t); },
-    }))), el("th", {})));
+    }))), el("th", {})), el("th", { class: "tools" }, clearBtn));
+  // feat-9: map and table side by side on wide screens (CSS: html.side); one above the other otherwise
   const mapBox = t.located && window.L
-    ? [el("div", { class: "site-map", role: "region", "aria-label": `Map of the sites at ${t.cg.name}` }),
-      el("p", { class: "muted site-map-note" })]
+    ? [el("div", { class: "site-map-col" },
+      el("div", { class: "site-map", role: "region", "aria-label": `Map of the sites at ${t.cg.name}` }),
+      el("p", { class: "muted site-map-note" }))]
     : [];
-  t.el = el("article", { class: "site-table" }, head, el("div", { class: "table-body", id: bodyId, hidden: true },
-    ...mapBox,
-    el("div", { class: "scroll-x" }, el("table", {}, el("thead", {}, headRow, filterRow), el("tbody")))));
+  const tbody = el("tbody", { onclick: (e) => onRowClick(t, e) });
+  t.el = el("article", { class: "site-table" }, head,
+    el("div", { class: `table-body${mapBox.length ? " with-map" : ""}`, id: bodyId, hidden: true },
+      ...mapBox,
+      el("div", { class: "scroll-x" }, el("table", {}, el("thead", {}, headRow, filterRow), tbody))));
   return t.el;
 }
 
@@ -393,7 +397,7 @@ function setOpen(t, open) {
   const box = t.el.querySelector(".site-map");
   if (open && box) {
     if (!t.siteMap) {
-      t.siteMap = new SiteMap(box, { onPick: (r) => highlightRow(t, r), image: t.mapImage });
+      t.siteMap = new SiteMap(box, { onPick: (r) => { pickSite(t, r.campsite_id); highlightRow(t, r); }, image: t.mapImage });
       renderSiteMap(t, visibleRows(t));
     } else {
       t.siteMap.resize();
@@ -410,6 +414,7 @@ function renderSiteMap(t, rows) {
   const kind = (r) => (listed.has(r) ? "on" : valid.has(r) ? "short" : "off");
   const items = [...t.rows.map((r) => ({ r, kind: kind(r) })), ...t.unbookable.map((r) => ({ r, kind: "unbookable" }))];
   t.siteMap.show(items, t.len.key, { ...MAP_BANDS, label: `${t.len.label} (ft)`, rig: state.minLength });
+  t.siteMap.highlight(t.picked, { pan: false });
   // The legend explains the colours; the note only names listed sites the map can't show.
   const unplaced = rows.filter((r) => !t.siteMap.placed(r)).sort((a, b) => naturalCompare(a.site, b.site));
   const note = t.el.querySelector(".site-map-note");
@@ -430,10 +435,34 @@ function renderSiteMap(t, rows) {
     lines.push(el("span", { class: "note-line" }, `Not on the map (${why}): `,
       ...unplaced.map((r) => el("button", { type: "button", class: `site-badge ${lengthBand(r[t.len.key]).cls}`,
         title: `Site ${r.site}: ${t.len.label.toLowerCase()} ${lengthBand(r[t.len.key]).label}. Click to find its row.`,
-        onclick: () => highlightRow(t, r) }, shortSite(r.site)))));
+        "data-id": r.campsite_id,
+        "aria-pressed": String(String(r.campsite_id) === t.picked),
+        onclick: () => { pickSite(t, r.campsite_id); highlightRow(t, r); } }, shortSite(r.site)))));
   }
   note.replaceChildren(...lines);
   note.hidden = !lines.length;
+}
+
+/**
+ * bug-12: a click on a site's row (not on its links / buttons) selects it: the row stays highlighted and its dot on
+ * the map is ringed and brought into view (or its badge under the map, when it has no position). Again: unselect.
+ */
+function onRowClick(t, e) {
+  if (e.target.closest("a, button, input")) return;
+  const tr = e.target.closest("tr[data-id]");
+  if (!tr) return;
+  pickSite(t, t.picked === tr.dataset.id ? null : tr.dataset.id, { pan: true });
+}
+
+function pickSite(t, id, { pan = false } = {}) {
+  t.picked = id == null ? null : String(id);
+  for (const tr of t.el.querySelectorAll("tbody tr[data-id]")) {
+    const on = tr.dataset.id === t.picked;
+    tr.classList.toggle("picked", on);
+    if (on) tr.setAttribute("aria-selected", "true"); else tr.removeAttribute("aria-selected");
+  }
+  for (const b of t.el.querySelectorAll(".site-map-note .site-badge")) b.setAttribute("aria-pressed", String(b.dataset.id === t.picked));
+  t.siteMap?.highlight(t.picked, { pan });
 }
 
 function highlightRow(t, r) {
@@ -465,10 +494,10 @@ function renderTableRows(t) {
   if (!t.el) return;
   const onlyFit = $("#only-fit").checked && state.minLength > 0;
   const filtering = Object.values(t.filters).some((v) => String(v ?? "").trim());
+  const body = t.el.querySelector("tbody");
+  if (!body) return;  // "No site details": no table, no filter buttons
   t.el.querySelector(".clear-filters").hidden = !filtering;
   t.el.querySelector(".filter-toggle").classList.toggle("active", filtering);
-  const body = t.el.querySelector("tbody");
-  if (!body) return;
   const rows = visibleRows(t);
   t.el.querySelector(".count").textContent = ` · ${t.cg.state || "?"} · ${rows.length} of ${t.rows.length} sites`
     + (onlyFit ? ` (fit ${state.minLength} ft)` : "") + (state.rvOnly ? " · RV sites" : "")
@@ -489,14 +518,15 @@ function renderTableRows(t) {
         t.bar ? el("span", { class: `bar ${band.cls}`, title: `${t.len.label}: ${band.label}` }) : "",
         r.photo ? photoButton(r) : (r.site ?? ""))
       : el("td", { class: WRAP.has(k) ? "wrap-sm" : typeof r[k] === "number" ? "n" : "" }, r[k] ?? "")));
-    frag.append(el("tr", { "data-id": r.campsite_id },
+    const picked = t.picked != null && String(r.campsite_id) === t.picked;
+    frag.append(el("tr", { "data-id": r.campsite_id, class: picked ? "picked" : false, "aria-selected": picked ? "true" : false },
       cells[0], el("td", { class: "book" }, el("a", { href: r.url, target: "_blank", rel: "noopener",
         title: `Book site ${r.site} on ${t.cg.provider === "ca" ? "ReserveCalifornia" : "recreation.gov"} (opens a new tab)`,
-        "aria-label": `Book site ${r.site}` }, "↗")), cells.slice(1)));
+        "aria-label": `Book site ${r.site}` }, "↗")), cells.slice(1), el("td", { class: "tools" })));
   }
   body.replaceChildren(frag);
   renderSiteMap(t, rows);
-  if (!rows.length) body.append(el("tr", {}, el("td", { colspan: t.columns.length + 1, class: "muted" }, "No sites match.")));
+  if (!rows.length) body.append(el("tr", {}, el("td", { colspan: t.columns.length + 2, class: "muted" }, "No sites match.")));
 }
 
 // feat-4: site photos. Links come from the data; the visitor's browser loads the image from the booking site's
@@ -657,4 +687,53 @@ $("#only-fit").addEventListener("change", () => renderSiteRows());
 $("#download-csv").addEventListener("click", downloadCsv);
 $("#expand-all").addEventListener("click", () => { for (const t of state.tables) setOpen(t, true); });
 $("#collapse-all").addEventListener("click", () => { for (const t of state.tables) setOpen(t, false); });
+
+// feat-9: map and list side by side (html.side) or stacked. "auto": side by side on wide, landscape screens
+// (desktops), stacked on phones. The choice is remembered in this browser; the maps follow their boxes' size.
+const LAYOUT_KEY = "campinfo.layout";
+const WIDE = window.matchMedia("(min-width: 1000px) and (orientation: landscape)");
+function applyLayout() {
+  const choice = document.querySelector('input[name="layout"]:checked')?.value || "auto";
+  document.documentElement.classList.toggle("side", choice === "side" || (choice === "auto" && WIDE.matches));
+}
+try {
+  const saved = localStorage.getItem(LAYOUT_KEY);
+  const input = saved && document.querySelector(`input[name="layout"][value="${CSS.escape(saved)}"]`);
+  if (input) input.checked = true;
+} catch { /* storage disabled: automatic */ }
+for (const input of document.querySelectorAll('input[name="layout"]')) {
+  input.addEventListener("change", () => {
+    try { localStorage.setItem(LAYOUT_KEY, input.value); } catch { /* storage disabled */ }
+    applyLayout();
+  });
+}
+WIDE.addEventListener("change", applyLayout);
+applyLayout();
+// the settings panel closes on a click elsewhere or Escape
+const settings = $("#settings");
+document.addEventListener("click", (e) => { if (settings.open && !settings.contains(e.target)) settings.open = false; });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && settings.open) { settings.open = false; settings.querySelector("summary").focus(); }
+});
+
+// bug-13: a tooltip is centred under its (i); near a screen edge, shift it back inside (the --tip-shift variable;
+// CSSOM, which the CSP allows). Its width is taken as the CSS maximum, which is enough to keep it on screen.
+function fitTip(tip) {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const vw = document.documentElement.clientWidth;
+  const width = Math.min(18 * rem, vw - rem);
+  const r = tip.getBoundingClientRect();
+  const centre = r.left + r.width / 2;
+  const margin = rem / 2;
+  let shift = 0;
+  if (centre - width / 2 < margin) shift = margin - (centre - width / 2);
+  else if (centre + width / 2 > vw - margin) shift = vw - margin - (centre + width / 2);
+  tip.style.setProperty("--tip-shift", `${Math.round(shift)}px`);
+}
+for (const type of ["mouseover", "focusin", "touchstart"]) {
+  document.addEventListener(type, (e) => {
+    const tip = e.target instanceof Element && e.target.closest(".tip");
+    if (tip) fitTip(tip);
+  }, { passive: true });
+}
 init();

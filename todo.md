@@ -15,3 +15,15 @@ feat-8. [PARTLY DONE Dec 2026] Fill missing site positions (19,406 of 122,573 bo
   - OCR + georeferencing from campground map images: only ~176 gap campgrounds have a map-titled image in the RIDB export (84 of them with 3+ anchors); images are ~700 px, mostly schematic / hand-drawn, not to scale, some reuse numbers per loop. Tesseract read 0-14 labels per map in a 5-map trial; on the one map with enough anchors (Brushy Creek, 11) a local affine fit was median 21 m / 90th pct 81 m off vs 70 m site spacing.
   - OpenStreetMap tourism=camp_pitch with ref: matched 2.5% of missing sites in a 60-campground sample.
   - 1,007 campgrounds (13,803 missing sites) have no positioned site at all: no anchors; only manual georeferencing against roads would help.
+
+bug-10. [DONE Dec 2026: subgrid rows (label / control / note) line the step 1 inputs up] When open on a large screen so that all of the section 1 boxes are in a single horizontal row, the "Near" box is lower than all of the others because the label above it wraps and pushes it down. This is not aestetically pleasing. Make sure they are all aligned. 
+
+bug-11. [DONE Dec 2026: the funnel heads a narrow last column of each site table; Clear sits under it] It's weird that in section 3, the filter icon is on the other side of the map (above it) from the columns that we are actually filtering. If possible, move it to the title row of the table, all the way to the right. 
+
+bug-12. [DONE Dec 2026: a row click (or dot / badge click) picks the site: row highlighted, dot ringed and panned into view; click again to unpick] When the user clicks on a row of the section three table, it should hilight that row and indicate it's corresponding dot on the map
+
+feat-9. [DONE Dec 2026: Settings (top right): Automatic / Side by side / Stacked; automatic = side by side at 1000px+ landscape; remembered per browser] We need a settings menu so that we can deal with horizontally-biased or vertically-biased screens. For mobile, the current orientation makes sense. For large desktop screens, I want the map and associated table (for both section 2 and section 3) to be side by side. Side by side should be the default for desktop browsers, and current layout the default for mobile. This should be togglable in the settings menu. 
+
+bug-13. [DONE Dec 2026: tooltips are shifted back inside the screen (--tip-shift, app.js fitTip)] The tooltips (or at least the very first "righ length" one is displaying slightly off the screen on mobile (the leftmost couple of pixels are cut off
+
+

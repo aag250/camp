@@ -23,6 +23,16 @@ h3 { font-size: 1rem; margin: 1.25rem 0 .4rem; }
 .num { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%;
        background: var(--accent); color: var(--accent-fg); font-size: .9rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem 1.25rem; }
+/* bug-10: every field spans three shared rows (label, control, note) through subgrid, so the inputs line up across
+   a row even when one label wraps to two lines */
+.check-row { display: flex; align-items: center; gap: .4rem; }
+@media (min-width: 560px) {  /* one column on phones: nothing to line up */
+  .grid > * { grid-row: span 3; }
+  .grid > label:not(.inline) { display: grid; grid-template-rows: subgrid; row-gap: .25rem; align-items: end; }
+  .grid > label.inline { display: grid; grid-template-rows: subgrid; row-gap: .25rem; }
+  .grid > label.inline > .check-row { grid-row: 2; align-self: center; }
+  .grid > fieldset { align-self: start; }
+}
 label { display: flex; flex-direction: column; gap: .25rem; font-weight: 600; font-size: .95rem; }
 label.inline { flex-direction: row; align-items: center; font-weight: 400; gap: .4rem; }
 small { font-weight: 400; font-size: .8rem; }
@@ -122,8 +132,10 @@ tr.filters[hidden] { display: none; }
 .tip { position: relative; display: inline-grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%;
        font-size: .8rem; font-weight: 400; color: var(--muted); cursor: help; }
 .tip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.tip::after { content: attr(data-tip); position: absolute; left: 50%; top: calc(100% + .4rem); transform: translateX(-50%);
-              width: max-content; max-width: 18rem; padding: .45rem .6rem; border-radius: 6px; background: var(--fg); color: var(--bg);
+/* --tip-shift: set by app.js (bug-13) so a tooltip near a screen edge stays on screen */
+.tip::after { content: attr(data-tip); position: absolute; left: 50%; top: calc(100% + .4rem);
+              transform: translateX(calc(-50% + var(--tip-shift, 0px)));
+              box-sizing: border-box; width: max-content; max-width: min(18rem, calc(100vw - 1rem)); padding: .45rem .6rem; border-radius: 6px; background: var(--fg); color: var(--bg);
               font-size: .8rem; font-weight: 400; line-height: 1.35; white-space: normal; z-index: 1000;
               opacity: 0; pointer-events: none; transition: opacity .12s; }
 .tip:hover::after, .tip:focus::after { opacity: 1; }
@@ -205,3 +217,49 @@ tr.flash td { animation: flash 2s ease-out; }
 .site-dot.site-short span { box-shadow: none; font-weight: 600; }
 .site-legend i.dashed { border-style: dashed; }
 .site-dot.site-est span, .site-legend i.dotted { border-style: dotted; border-width: 2px; }
+
+/* bug-11: the filter funnel heads a narrow last column, over the columns it filters; "Clear" sits under it */
+article.site-table :is(th, td).tools { width: 1%; padding-left: .2rem; padding-right: .2rem; text-align: right; }
+article.site-table th.tools .icon-btn { width: 1.7rem; height: 1.7rem; }
+article.site-table th.tools .clear-filters { font-size: .78rem; white-space: nowrap; }
+
+/* bug-12: the picked site: its row stays highlighted, its badge on the map is ringed and enlarged */
+article.site-table tbody tr[data-id] { cursor: pointer; }
+article.site-table tbody tr.picked td { background: color-mix(in srgb, #e8a400 22%, var(--card)); }
+article.site-table tbody tr.picked td.frozen { box-shadow: inset 0 2px 0 #e8a400, inset 0 -2px 0 #e8a400, 4px 0 4px -3px rgba(0, 0, 0, .25); }
+article.site-table tbody tr.picked td:not(.frozen) { box-shadow: inset 0 2px 0 #e8a400, inset 0 -2px 0 #e8a400; }
+.site-dot.site-picked span { outline: 3px solid #e8a400; outline-offset: 1px; transform: translate(-50%, -50%) scale(1.3);
+  box-shadow: 0 0 0 6px rgba(232, 164, 0, .35), 0 1px 3px rgba(0, 0, 0, .5); }
+/* zoomed out, the picked badge still shows its number */
+.site-map.labels-off .site-dot.site-picked span { width: auto; height: auto; min-width: 1.35rem; padding: 0 .2rem;
+  font-size: 10px; line-height: 15px; }
+button.site-badge[aria-pressed="true"] { outline: 3px solid #e8a400; outline-offset: 1px; }
+
+/* feat-9: settings (top right of the header) */
+header { position: relative; }
+details.settings { position: absolute; top: 1rem; right: clamp(.75rem, 2vw, 2rem); z-index: 1100; }
+details.settings summary { list-style: none; display: inline-flex; align-items: center; gap: .35rem; cursor: pointer;
+  padding: .35rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--muted);
+  font-size: .9rem; }
+details.settings summary::-webkit-details-marker { display: none; }
+details.settings summary:hover, details.settings[open] summary { color: var(--accent); border-color: var(--accent); }
+details.settings summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+details.settings summary svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.settings-panel { position: absolute; right: 0; top: calc(100% + .35rem); width: max-content; max-width: calc(100vw - 1.5rem);
+  padding: .75rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .18); }
+.settings-panel label.inline { flex-wrap: wrap; column-gap: .4rem; row-gap: 0; }
+@media (max-width: 600px) { details.settings summary span { display: none; } }
+header h1 { padding-right: 7rem; }
+@media (max-width: 600px) { header h1 { padding-right: 3rem; } }
+
+/* feat-9: side by side (html.side, app.js): step 2's map beside the campground list, as tall as it; step 3's map
+   beside each site table, staying in view while the table scrolls past */
+html.side #step-list .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.25rem; }
+html.side #step-list .split-map { display: flex; flex-direction: column; min-width: 0; }
+html.side #step-list #map { flex: 1 1 auto; height: auto; min-height: 360px; margin-top: 0; }
+html.side #step-list .split-list .search-row { margin-top: 0; }
+html.side .table-body.with-map:not([hidden]) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1rem; align-items: start; }
+html.side .site-map-col { position: sticky; top: .5rem; }
+html.side .site-map { height: min(640px, calc(100vh - 5rem)); margin-top: 0; }

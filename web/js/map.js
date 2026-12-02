@@ -23,6 +23,7 @@ export class CampMap {
     this.originLayer = L.layerGroup().addTo(this.map);
     this.markers = []; // {marker, group}
     container.addEventListener("click", () => this.map.scrollWheelZoom.enable(), { once: true });
+    followSize(this.map, container);
   }
 
   /** Replace markers with the shown campgrounds; origin [lat, lon] or null; radius in miles or null. */
@@ -119,6 +120,16 @@ export function shortSite(name) {
   return String(name ?? "").replace(/^\s*site\s*:?\s*/i, "") || String(name ?? "");
 }
 
+/** Keep a Leaflet map sized to its box (the layout setting and the list's resize grip change it). */
+function followSize(map, container) {
+  if (!("ResizeObserver" in window)) return;
+  let frame = 0;
+  new ResizeObserver(() => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => map.invalidateSize());
+  }).observe(container);
+}
+
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 }
@@ -164,6 +175,18 @@ export class SiteMap {
     container.addEventListener("click", () => this.map.scrollWheelZoom.enable(), { once: true });
     this.fitted = false;
     this.labels = labels;
+    this.byId = new Map();  // campsite_id -> marker (listed sites)
+    followSize(this.map, container);
+  }
+
+  /** bug-12: ring the picked site's badge (null: none); pan: bring it into view if it's outside. */
+  highlight(id, { pan = false } = {}) {
+    for (const [key, m] of this.byId) {
+      const on = key === id;
+      m.getElement()?.classList.toggle("site-picked", on);
+      m.setZIndexOffset(on ? 100000 : m.options.baseZ);
+      if (on && pan && !this.map.getBounds().pad(-0.1).contains(m.getLatLng())) this.map.panTo(m.getLatLng());
+    }
   }
 
   /** The campground map picture, sized once it has loaded; the view then frames the whole picture. */
@@ -195,6 +218,7 @@ export class SiteMap {
   show(items, lengthKey, { band, bands, unknown, label, rig }) {
     const L = this.L;
     this.layer.clearLayers();
+    this.byId.clear();
     const placed = items.filter(({ r }) => this.placed(r));
     const value = (r) => (r[lengthKey] > 0 ? r[lengthKey] : 0);
     // draw order: greyed sites underneath, then too-short, then listed shortest to longest (longest on top)
@@ -215,10 +239,11 @@ export class SiteMap {
         html: `<span class="${cls}">${est ? "~" : ""}${escapeHtml(shortSite(r.site))}</span>`,
       });
       const where = POS_NOTE[r.pos] ? `<br><i>${POS_NOTE[r.pos]}</i>` : "";
-      const marker = L.marker(this.pointOf(r), { icon, title: `Site ${r.site}`, riseOnHover: true, zIndexOffset: i })
+      const marker = L.marker(this.pointOf(r), { icon, title: `Site ${r.site}`, riseOnHover: true, zIndexOffset: i, baseZ: i })
         .bindPopup(`<b>Site ${escapeHtml(r.site)}</b><br>${kind === "on" ? length(r) : NOTE[kind](r)}${where}`)
         .addTo(this.layer);
       if (kind === "on") marker.on("click", () => this.onPick(r));
+      if (r.campsite_id != null) this.byId.set(String(r.campsite_id), marker);
     });
     const kinds = new Set(placed.map((x) => x.kind));
     const used = new Set(placed.filter((x) => x.kind === "on").map(({ r }) => band(r[lengthKey])));
