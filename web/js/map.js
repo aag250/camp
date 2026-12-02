@@ -133,22 +133,59 @@ const POS_NOTE = {
 };
 
 export class SiteMap {
-  constructor(container, { onPick }) {
+  /**
+   * image: URL of the campground's own map (ReserveCalifornia). Then the map is that picture, not OpenStreetMap
+   * (Leaflet's CRS.Simple: one unit = one image pixel) and sites sit at their mapX / mapY pixels; else at lat / lon.
+   */
+  constructor(container, { onPick, image = null }) {
     const L = window.L;
     this.L = L;
     this.onPick = onPick;
-    this.map = L.map(container, { scrollWheelZoom: false, maxZoom: 19, zoomSnap: 0.25, zoomDelta: 0.5 });
-    L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(this.map);
+    this.image = image;
+    if (image) {
+      this.map = L.map(container, { crs: L.CRS.Simple, scrollWheelZoom: false, minZoom: -3, maxZoom: 2, zoomSnap: 0.25,
+        zoomDelta: 0.5 });
+      // pixel (x, y) from the top-left corner -> [lat, lng] = [-y, x]
+      this.pointOf = (r) => (r.mapX != null && r.mapY != null ? [-r.mapY, r.mapX] : null);
+      this.loadImage(image);
+    } else {
+      this.map = L.map(container, { scrollWheelZoom: false, maxZoom: 19, zoomSnap: 0.25, zoomDelta: 0.5 });
+      L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(this.map);
+      this.pointOf = (r) => (r.lat != null && r.lon != null ? [r.lat, r.lon] : null);
+    }
     this.layer = L.layerGroup().addTo(this.map);
     this.legend = L.control({ position: "topright" });
     this.legend.onAdd = () => L.DomUtil.create("div", "site-legend");
     this.legend.addTo(this.map);
-    const labels = () => container.classList.toggle("labels-off", this.map.getZoom() < 16);
+    // numbers on the badges once zoomed in enough to read them (the image maps are small: from about life size)
+    const minZoom = image ? -0.5 : 16;
+    const labels = () => container.classList.toggle("labels-off", this.map.getZoom() < minZoom);
     this.map.on("zoomend", labels);
     container.addEventListener("click", () => this.map.scrollWheelZoom.enable(), { once: true });
     this.fitted = false;
     this.labels = labels;
   }
+
+  /** The campground map picture, sized once it has loaded; the view then frames the whole picture. */
+  loadImage(url) {
+    const L = this.L;
+    const img = new Image();
+    img.referrerPolicy = "no-referrer";
+    img.onload = () => {
+      const b = [[-img.naturalHeight, 0], [0, img.naturalWidth]];
+      L.imageOverlay(url, b, { attribution: "Map: California State Parks", className: "site-map-image" })
+        .addTo(this.map).bringToBack();
+      this.map.setMaxBounds(L.latLngBounds(b).pad(0.25));
+      this.map.fitBounds(b, { padding: [4, 4] });
+      this.fitted = true;
+      this.labels();
+    };
+    img.onerror = () => this.map.getContainer().classList.add("image-failed");  // dots stay, on a blank background
+    img.src = url;
+  }
+
+  /** Whether a site row has a position on this map. */
+  placed(r) { return this.pointOf(r) != null; }
 
   /**
    * items: [{r, kind}] for every site with a position. kind: "on" (listed in the table: coloured by lengthKey),
@@ -158,7 +195,7 @@ export class SiteMap {
   show(items, lengthKey, { band, bands, unknown, label, rig }) {
     const L = this.L;
     this.layer.clearLayers();
-    const placed = items.filter(({ r }) => r.lat != null && r.lon != null);
+    const placed = items.filter(({ r }) => this.placed(r));
     const value = (r) => (r[lengthKey] > 0 ? r[lengthKey] : 0);
     // draw order: greyed sites underneath, then too-short, then listed shortest to longest (longest on top)
     const rank = ({ r, kind }) => ({ unbookable: 0, off: 0, short: 1 })[kind] ?? 2 + value(r);
@@ -178,7 +215,7 @@ export class SiteMap {
         html: `<span class="${cls}">${est ? "~" : ""}${escapeHtml(shortSite(r.site))}</span>`,
       });
       const where = POS_NOTE[r.pos] ? `<br><i>${POS_NOTE[r.pos]}</i>` : "";
-      const marker = L.marker([r.lat, r.lon], { icon, title: `Site ${r.site}`, riseOnHover: true, zIndexOffset: i })
+      const marker = L.marker(this.pointOf(r), { icon, title: `Site ${r.site}`, riseOnHover: true, zIndexOffset: i })
         .bindPopup(`<b>Site ${escapeHtml(r.site)}</b><br>${kind === "on" ? length(r) : NOTE[kind](r)}${where}`)
         .addTo(this.layer);
       if (kind === "on") marker.on("click", () => this.onPick(r));
@@ -196,8 +233,9 @@ export class SiteMap {
       + [...bands, ...extra]  // fixed buckets: the full scale on every campground
         .map((b) => `<div><i class="${b.cls}"></i>${escapeHtml(b.label)}</div>`).join("");
     if (!this.fitted && placed.length) {
-      this.map.fitBounds(placed.map(({ r }) => [r.lat, r.lon]), { padding: [16, 16], maxZoom: 18 });
-      this.fitted = true;
+      // an image map frames its picture when that loads (loadImage); until then, or if it fails, the sites
+      this.map.fitBounds(placed.map(({ r }) => this.pointOf(r)), { padding: [16, 16], maxZoom: this.image ? 1 : 18 });
+      this.fitted = !this.image;
     }
     this.labels();
     return placed.length;

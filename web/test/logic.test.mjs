@@ -214,6 +214,15 @@ test("photoUrl only builds links on allowed photo hosts", async () => {
   assert.equal(photoUrl(base, "public/a b.webp"), null);
   assert.equal(photoUrl(base, null), null);
   assert.equal(photoUrl(null, path), null);
+  const ca = "https://www.reservecalifornia.com/images/";
+  assert.equal(photoUrl(ca, "California/ParkImages/Units/46876.jpg"), `${ca}California/ParkImages/Units/46876.jpg`);
+});
+
+test("every photo host is allowed by the CSP's img-src (vercel.json)", async () => {
+  const { PHOTO_HOSTS } = await import("../js/logic.js");
+  const vercel = readFileSync(new URL("../../vercel.json", import.meta.url), "utf8");
+  const imgSrc = vercel.match(/img-src ([^;]+);/)[1].split(" ");
+  for (const host of PHOTO_HOSTS) assert.ok(imgSrc.includes(new URL(host).origin), host);
 });
 
 test("directionsUrl builds a Google Maps driving link from what the visitor typed", async () => {

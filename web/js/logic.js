@@ -131,9 +131,9 @@ export function decodeSites(json, id) {
   return rows.map((r) => Object.fromEntries(json.columns.map((c, i) => [c, r[i]])));
 }
 
-/** Non-bookable (staff / host) sites of a campground, positions only: [{site, lat, lon}]. */
+/** Non-bookable (staff / host) sites of a campground, positions only: [{site, lat, lon, mapX, mapY}]. */
 export function decodeUnbookable(json, id) {
-  return ((json.unbookable || {})[id] || []).map(([site, lat, lon]) => ({ site, lat, lon }));
+  return ((json.unbookable || {})[id] || []).map(([site, lat, lon, mapX = null, mapY = null]) => ({ site, lat, lon, mapX, mapY }));
 }
 
 export function naturalCompare(a, b) {
@@ -291,7 +291,7 @@ export function rvFromType(type) {
 }
 
 // Photo hosts the page may load images from (keep in sync with img-src in vercel.json).
-export const PHOTO_HOSTS = ["https://cdn.recreation.gov/"];
+export const PHOTO_HOSTS = ["https://cdn.recreation.gov/", "https://www.reservecalifornia.com/images/"];
 
 /** Full photo URL from a provider's photoBase and a site's stored path; null unless both look right. */
 export function photoUrl(base, path) {
@@ -315,7 +315,7 @@ export function directionsUrl(origin, dest) {
 }
 
 // Step 3 site map: driveway length only (no fallback to other lengths), in fixed buckets, red = short to
-// green = long; 0 / missing is "no driveway length". Colours live in styles.css (.band-*): the CSP
+// green = long; 0 / missing is "not listed". Colours live in styles.css (.band-*): the CSP
 // (style-src 'self') blocks inline style attributes.
 export const LENGTH_BANDS = [
   { min: 50, cls: "band-50", label: "50+ ft" },
@@ -327,7 +327,7 @@ export const LENGTH_BANDS = [
   { min: 20, cls: "band-20", label: "20–24" },
   { min: 0, cls: "band-0", label: "19 and under" },
 ];
-export const UNKNOWN_BAND = { min: null, cls: "band-unknown", label: "no driveway length" };
+export const UNKNOWN_BAND = { min: null, cls: "band-unknown", label: "not listed" };
 
 /** The band for a length in feet; UNKNOWN_BAND when there's no positive number. */
 export function lengthBand(feet) {

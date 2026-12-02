@@ -33,7 +33,9 @@ SITE_ATTRIBUTES = [
 CATALOG_COLUMNS = ["id", "name", "state", "lat", "lon", "sites", "lengths", "rvSites", "rvLengths"]
 # lat / lon: the site's own position (5 decimals, about 1 m), for step 3's site map; None if unknown
 # pos: null when lat / lon are official, "manual" (hand-placed from the campground map) or "est" (estimated): sitepos.py
-SITE_COLUMNS = ["site", "loop", "type", "fit", "rv"] + SITE_ATTRIBUTES + ["campsite_id", "url", "photo", "lat", "lon", "pos"]
+# mapX / mapY: the site's centre in pixels on the campground's map image (sites file "maps"), ReserveCalifornia only
+SITE_COLUMNS = ["site", "loop", "type", "fit", "rv"] + SITE_ATTRIBUTES + ["campsite_id", "url", "photo", "lat", "lon", "pos",
+                                                                          "mapX", "mapY"]
 NO_STATE = "XX"
 
 
@@ -54,8 +56,9 @@ def _num(v):
     return int(f) if f.is_integer() else f
 
 
-def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, source, photo_base=""):
-    """campgrounds: catalog rows (dicts as in templates.read_catalog); sites: {id: [Campsite]} (bookable only).
+def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, source, photo_base="", maps=None):
+    """campgrounds: catalog rows (dicts as in templates.read_catalog); sites: {id: [Campsite]} (bookable only);
+    maps: {id: campground map image URL under photo_base} (sites' mapX / mapY are pixels on it).
     Replaces out_dir/<prefix>/ entirely and updates meta.json. Returns counts."""
     out_dir = Path(out_dir)
     pdir = out_dir / prefix
@@ -71,24 +74,33 @@ def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, sour
     _write(pdir / "catalog.json", {"columns": CATALOG_COLUMNS, "rows": rows})
 
     by_state = collections.defaultdict(dict)
-    unbookable = collections.defaultdict(dict)  # state -> {campground: [[site, lat, lon], ...]} (map only)
+    # state -> {campground: [[site, lat, lon], ...]} (map only; [site, lat, lon, mapX, mapY] when on a map image)
+    unbookable = collections.defaultdict(dict)
+    map_paths = collections.defaultdict(dict)  # state -> {campground: map image path under photo_base}
     n_sites = 0
     for cid, lst in sites.items():
-        others = [[s.site, _deg(s.lat), _deg(s.lon)] for s in lst if not s.bookable and s.lat is not None]
+        map_path = _photo_path((maps or {}).get(cid, ""), photo_base)
+        others = [[s.site, _deg(s.lat), _deg(s.lon)] + ([s.map_x, s.map_y] if map_path and s.map_x is not None else [])
+                  for s in lst if not s.bookable and (s.lat is not None or (map_path and s.map_x is not None))]
         lst = [s for s in lst if s.bookable]
         if not lst:
             continue
         if others:
             unbookable[states.get(cid, NO_STATE)][cid] = others
+        if map_path:
+            map_paths[states.get(cid, NO_STATE)][cid] = map_path
         table = [[s.site, s.loop, s.type, fit_length(s) or None, rv_allowed(s.type, s.equipment) or None]
                  + [_num(s.get(a)) if s.get(a) != "" else None for a in SITE_ATTRIBUTES]
-                 + [s.campsite_id, s.url, _photo_path(s.photo, photo_base), _deg(s.lat), _deg(s.lon), s.pos or None] for s in lst]
+                 + [s.campsite_id, s.url, _photo_path(s.photo, photo_base), _deg(s.lat), _deg(s.lon), s.pos or None]
+                 + ([s.map_x, s.map_y] if map_path else [None, None]) for s in lst]
         by_state[states.get(cid, NO_STATE)][cid] = table
         n_sites += len(table)
     for state, cgs in by_state.items():
         doc = {"columns": SITE_COLUMNS, "campgrounds": cgs}
         if unbookable.get(state):
             doc["unbookable"] = unbookable[state]  # staff / host sites: [site, lat, lon], for the site map
+        if map_paths.get(state):
+            doc["maps"] = map_paths[state]  # campground map images: paths under photoBase
         _write(pdir / "sites" / f"{state}.json", doc)
 
     meta_path = out_dir / "meta.json"
@@ -98,7 +110,7 @@ def export_provider(out_dir, prefix, label, campgrounds, sites, fit_length, sour
         "label": label, "source": source, "campgrounds": len(rows), "sites": n_sites,
         "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "states": sorted(by_state),
-        # photo column holds paths under this base (links only; browsers fetch the images from the CDN)
+        # photo column and "maps" hold paths under this base (links only; browsers fetch the images from the CDN)
         "photoBase": photo_base or None,
     }
     _write(meta_path, meta)

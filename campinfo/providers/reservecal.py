@@ -7,6 +7,10 @@ Observed behaviour (Nov 2026), mirrored by the mock below. No API key.
   GET  {rdr}fd/facilities                                 all campgrounds: FacilityId, PlaceId, Name
   POST {rdr}search/grid  {FacilityId, StartDate, ...}     Facility.Units: {UnitId, Name, ShortName, VehicleLength}
                                                           unknown id -> 200, Message "Invalid FacilityId...", no units
+                                                          Facility.FacilityImage: the campground map ("California/
+                                                          Facilities/<name>.jpg"; ".../NoMapImage.jpg" if none),
+                                                          Units.*.MapInfo.ImageCoordinateX/Y: the site's centre on
+                                                          it in image pixels (-50/-50: not on the map)
   GET  {rdr}search/details/<unit>/startdate/<d>/nights/1/0/0
                                                           PullInTypeName, NightlyUnit.MaxVehicles,
                                                           Amenities {name: {Name, Value}} (grade, surface, hookups...)
@@ -20,6 +24,11 @@ from ..model import Campsite, norm
 from . import CatalogData, Provider
 
 SITE = "https://www.reservecalifornia.com"
+# Site photos and campground maps. The API names images by path only, and the host it suggests
+# (cali-content.usedirect.com) answers 404; the website loads them from here (Dec 2026). Every site's photo is
+# California/ParkImages/Units/<UnitId>.jpg (a site without one answers 403: the web app then says so).
+IMAGE_BASE = f"{SITE}/images/"
+NO_MAP = "NoMapImage"
 SITE_LENGTH = "Site Length(Camp Space/Unit Max Length)"
 SITE_WIDTH = "Site Width (Camp Space/Unit Max Width)"
 # Shared name <- where ReserveCalifornia keeps it. Everything else is passed through under its own name.
@@ -79,6 +88,7 @@ class ReserveCal(Provider):
         self._rdr = None
         self._places = None
         self._facilities = None
+        self.map_images = {}  # {facility id: campground map URL}, filled by campsites()
 
     # ---- lookups (one request each per run) ----
     @property
@@ -110,6 +120,10 @@ class ReserveCal(Provider):
         name = " - ".join(n for n in (place.get("Name"), facility.get("Name") or fac.get("Name")) if n)
         url = f"{SITE}/park/{fac.get('PlaceId', '')}/{campground_id}"
         details = any(norm(a) not in GRID_ATTRIBUTES for a in wanted)
+        image = facility.get("FacilityImage") or ""
+        has_map = image.lower().endswith((".jpg", ".jpeg", ".png")) and NO_MAP not in image
+        if has_map:
+            self.map_images[str(campground_id)] = IMAGE_BASE + image.lstrip("/")
 
         sites = []
         for u in units:
@@ -128,11 +142,16 @@ class ReserveCal(Provider):
                 type_ = type_ or amenities.get("Standard Campsite") or (d.get("UnitType") or {}).get("Name", "")
             attrs.setdefault(norm("Capacity/Size Rating"), capacity_from_type(type_))
             attrs = {k: "" if v is None else str(v) for k, v in attrs.items()}
+            mi = u.get("MapInfo") or {}
+            x, y = mi.get("ImageCoordinateX"), mi.get("ImageCoordinateY")
+            on_map = has_map and isinstance(x, (int, float)) and isinstance(y, (int, float)) and x >= 0 and y >= 0
             sites.append(Campsite(
                 provider="ca", campground_id=str(campground_id), campground_name=name,
                 campsite_id=str(u["UnitId"]), site=site.strip(), loop="", type=type_.strip(),
                 attributes=attrs if self.raw else normalize.attributes(attrs), url=url,
                 bookable=bool(u.get("AllowWebBooking", True)),
+                photo=f"{IMAGE_BASE}California/ParkImages/Units/{u['UnitId']}.jpg",
+                map_x=x if on_map else None, map_y=y if on_map else None,
                 availability=_nights(u, stay, max_date) if stay else None))
         return sites
 

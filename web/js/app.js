@@ -314,13 +314,18 @@ function renderSites(picks, loaded) {
       .sort((a, b) => naturalCompare(a.loop, b.loop) || naturalCompare(a.site, b.site))
       .map((r) => ({ campground: cg.name, ref: cg.ref, state: cg.state, ...r, rv: rvAllowed(r) || null,
         photo: photoUrl(state.meta.providers[cg.provider]?.photoBase, r.photo) }));
+    // ReserveCalifornia: no coordinates, but its own campground map picture with each site's pixel position on it
+    const mapImage = photoUrl(state.meta.providers[cg.provider]?.photoBase, json.maps?.[cg.id]);
     const columns = SHOWN_COLUMNS.filter((k) => k !== "campground" && rows.some((r) => r[k] != null && r[k] !== ""));
     const numeric = new Set(columns.filter((k) => rows.some((r) => typeof r[k] === "number")));
     const order = DEFAULT_SORT.filter(([k]) => columns.includes(k));
     const unbookable = decodeUnbookable(json, cg.id);
-    const located = rows.some((r) => r.lat != null && r.lon != null);
+    const located = rows.some((r) => r.lat != null && r.lon != null)
+      || Boolean(mapImage && rows.some((r) => r.mapX != null && r.mapY != null));
+    // the length the map badges and row bars are coloured by: ReserveCalifornia has no driveway length
+    const len = cg.provider === "ca" ? { key: "Max Vehicle Length", label: "Max vehicle" } : { key: "Driveway Length", label: "Driveway" };
     return { cg, rows, unbookable, columns, numeric, sort: { key: order[0]?.[0] ?? null, dir: order[0]?.[1] ?? "asc" }, order, filters: {}, showFilters: false,
-      el: null, located, siteMap: null };
+      el: null, located, mapImage, len, siteMap: null };
   });
   const box = $("#sites");
   box.replaceChildren(...state.tables.map(buildTable));
@@ -357,7 +362,7 @@ function buildTable(t) {
     return t.el;
   }
   // A narrow first column carries each row's driveway-length colour, matching its badge on the site map.
-  t.bar = Boolean(t.located) || t.columns.includes("Driveway Length");
+  t.bar = Boolean(t.located) || t.columns.includes(t.len.key);
   // The site number stays put when the table scrolls sideways (CSS .frozen); the Book link comes right after it.
   const cellClass = (k, base) => [base, k === "site" ? "frozen" : ""].filter(Boolean).join(" ");
   const withBook = (cells, book) => [cells[0], book, ...cells.slice(1)];
@@ -388,7 +393,7 @@ function setOpen(t, open) {
   const box = t.el.querySelector(".site-map");
   if (open && box) {
     if (!t.siteMap) {
-      t.siteMap = new SiteMap(box, { onPick: (r) => highlightRow(t, r) });
+      t.siteMap = new SiteMap(box, { onPick: (r) => highlightRow(t, r), image: t.mapImage });
       renderSiteMap(t, visibleRows(t));
     } else {
       t.siteMap.resize();
@@ -404,9 +409,9 @@ function renderSiteMap(t, rows) {
   const valid = new Set(visibleRows(t, { ignoreFit: true }));  // passes everything but the rig length
   const kind = (r) => (listed.has(r) ? "on" : valid.has(r) ? "short" : "off");
   const items = [...t.rows.map((r) => ({ r, kind: kind(r) })), ...t.unbookable.map((r) => ({ r, kind: "unbookable" }))];
-  t.siteMap.show(items, "Driveway Length", { ...MAP_BANDS, label: "Driveway (ft)", rig: state.minLength });
+  t.siteMap.show(items, t.len.key, { ...MAP_BANDS, label: `${t.len.label} (ft)`, rig: state.minLength });
   // The legend explains the colours; the note only names listed sites the map can't show.
-  const unplaced = rows.filter((r) => r.lat == null || r.lon == null).sort((a, b) => naturalCompare(a.site, b.site));
+  const unplaced = rows.filter((r) => !t.siteMap.placed(r)).sort((a, b) => naturalCompare(a.site, b.site));
   const note = t.el.querySelector(".site-map-note");
   const lines = [];
   // Only when the map shows estimated positions (sitepos.py "est"): a short line, the details in its tooltip.
@@ -421,9 +426,10 @@ function renderSiteMap(t, rows) {
   }
   // drawn like the map's badges (same colours); a click finds the row, as on the map
   if (unplaced.length) {
-    lines.push(el("span", { class: "note-line" }, "Not on the map (no position in recreation.gov's data): ",
-      ...unplaced.map((r) => el("button", { type: "button", class: `site-badge ${lengthBand(r["Driveway Length"]).cls}`,
-        title: `Site ${r.site}: driveway ${lengthBand(r["Driveway Length"]).label}. Click to find its row.`,
+    const why = t.mapImage ? "not marked on ReserveCalifornia's map" : "no position in recreation.gov's data";
+    lines.push(el("span", { class: "note-line" }, `Not on the map (${why}): `,
+      ...unplaced.map((r) => el("button", { type: "button", class: `site-badge ${lengthBand(r[t.len.key]).cls}`,
+        title: `Site ${r.site}: ${t.len.label.toLowerCase()} ${lengthBand(r[t.len.key]).label}. Click to find its row.`,
         onclick: () => highlightRow(t, r) }, shortSite(r.site)))));
   }
   note.replaceChildren(...lines);
@@ -476,11 +482,11 @@ function renderTableRows(t) {
   }
   const frag = document.createDocumentFragment();
   for (const r of rows) {
-    const band = lengthBand(r["Driveway Length"]);
+    const band = lengthBand(r[t.len.key]);
     // the driveway colour bar sits inside the (frozen) site cell, at its left edge
     const cells = t.columns.map((k) => (k === "site"
       ? el("td", { class: "frozen site-cell" },
-        t.bar ? el("span", { class: `bar ${band.cls}`, title: `Driveway: ${band.label}` }) : "",
+        t.bar ? el("span", { class: `bar ${band.cls}`, title: `${t.len.label}: ${band.label}` }) : "",
         r.photo ? photoButton(r) : (r.site ?? ""))
       : el("td", { class: WRAP.has(k) ? "wrap-sm" : typeof r[k] === "number" ? "n" : "" }, r[k] ?? "")));
     frag.append(el("tr", { "data-id": r.campsite_id },

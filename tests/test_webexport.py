@@ -46,11 +46,13 @@ class TestExportWeb(TmpDirTest):
         # photo: a path under meta's photoBase (a link only), preview image preferred
         meta = self.read("meta.json")["providers"]
         self.assertEqual(meta["us"]["photoBase"], "https://cdn.recreation.gov/")
-        self.assertIsNone(meta["ca"]["photoBase"])
+        self.assertEqual(meta["ca"]["photoBase"], "https://www.reservecalifornia.com/images/")
         self.assertTrue(a03["photo"].startswith("public/") and a03["photo"].endswith((".webp", ".jpg", ".jpeg", ".png")))
         with_photo = sum(1 for r in rows.values() if r["photo"])
         self.assertGreater(with_photo, len(rows) // 2)
-        self.assertIsNone(dict(zip(webexport.SITE_COLUMNS, self.read("ca/sites/CA.json")["campgrounds"]["797"][0]))["photo"])
+        gf01 = dict(zip(webexport.SITE_COLUMNS, self.read("ca/sites/CA.json")["campgrounds"]["797"][0]))
+        self.assertEqual(gf01["photo"], "California/ParkImages/Units/46876.jpg")
+        self.assertIsNone(a03["mapX"])                            # recreation.gov: real coordinates instead
         self.assertIn("Capacity/Size Rating", webexport.SITE_COLUMNS)
         ca = self.read("ca/sites/CA.json")["campgrounds"]
         self.assertEqual(len(ca["453"]), 24)                      # non-web-bookable units excluded
@@ -227,3 +229,20 @@ class TestSitePositionsFromOldRecords(TmpDirTest):
         doc = json.loads((self.tmp / "out" / "us" / "sites" / "CA.json").read_text())
         self.assertEqual(doc["unbookable"], {"1": [["HOST", 39.5, -120.5]]})
         self.assertEqual(len(doc["campgrounds"]["1"]), 4)
+
+
+class TestReserveCalMaps(TmpDirTest):
+    """ReserveCalifornia has no site coordinates; its campground map image + each site's pixel position on it."""
+
+    def test_map_image_and_pixels(self):
+        code, logs = run_cli("export-web", "--local", "--providers", "ca", "--out", self.tmp)
+        self.assertEqual(code, 0, logs)
+        doc = json.loads((self.tmp / "ca" / "sites" / "CA.json").read_text())
+        self.assertEqual(doc["maps"]["797"], "California/Facilities/LO_662_Gold_Flat_Campground_GoldFlatCampground.jpg")
+        self.assertNotIn("1119", doc["maps"])                     # NoMapImage.jpg: no map
+        gf01 = dict(zip(doc["columns"], doc["campgrounds"]["797"][0]))
+        self.assertEqual((gf01["site"], gf01["mapX"], gf01["mapY"], gf01["lat"]), ("GF01", 328, 62, None))
+        no_map = [dict(zip(doc["columns"], r)) for r in doc["campgrounds"]["1119"]]
+        self.assertTrue(no_map and all(r["mapX"] is None for r in no_map))
+        # hike / bike sites aren't web-bookable: drawn grey on the map, at their pixels
+        self.assertEqual(doc["unbookable"]["453"], [["HB9", None, None, 150, 217], ["HB16", None, None, 134, 404]])

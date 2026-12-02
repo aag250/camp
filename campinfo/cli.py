@@ -212,7 +212,7 @@ def cmd_export_web(args, log):
     from . import webexport
     from .availability import Cooldown
     from .geo import ZIP_FILE
-    from .providers import recgov
+    from .providers import recgov, reservecal
 
     providers = args.providers or list(registry())
     touches_network = "ca" in providers or ("us" in providers and not args.zip)
@@ -249,7 +249,8 @@ def cmd_export_web(args, log):
                     c["lengths"] = dict(hist)
                 fit = lambda s: int(v) if (v := s.get("Max Vehicle Length")).isdigit() else 0  # noqa: E731
                 counts = webexport.export_provider(out, "ca", rc.label, campgrounds, sites, fit,
-                                                   "ReserveCalifornia site lists (no per-site details)")
+                                                   "ReserveCalifornia site lists (no per-site details)",
+                                                   reservecal.IMAGE_BASE, rc.map_images)
             log(f"{prefix}: {counts['campgrounds']} campgrounds, {counts['sites']} sites, {counts['files']} files")
     log(f"zips: {webexport.export_zips(out, ZIP_FILE)} files")
     log(f"wrote {out} ({client.request_count} requests{'; local mock' if args.local else ''})")

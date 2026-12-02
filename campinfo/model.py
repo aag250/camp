@@ -41,6 +41,8 @@ class Campsite:
     lat: float = None          # the site's own position, when the provider has one (recreation.gov)
     lon: float = None
     pos: str = ""             # where lat/lon came from: "" official, "manual" hand-placed, "est" estimated (sitepos)
+    map_x: float = None        # pixel position on the campground's own map image (ReserveCalifornia), else None
+    map_y: float = None
 
     @property
     def ref(self):
