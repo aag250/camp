@@ -75,6 +75,18 @@
         <p class="error" id="criteria-error" role="alert"></p>
         <button type="submit">Show campgrounds</button>
       </form>
+      <!-- saved campground lists: in this browser (localStorage) or a file the visitor keeps -->
+      <div class="load-lists">
+        <span class="lists-label">Saved lists:</span>
+        <span class="browser-lists" hidden>
+          <select id="saved-lists" aria-label="Lists saved in this browser"></select>
+          <button type="button" class="secondary" id="load-list">Load</button>
+          <button type="button" class="link" id="delete-list">Delete</button>
+        </span>
+        <button type="button" class="secondary" id="open-list-file">Open list file…</button>
+        <input type="file" id="list-file" accept=".json,application/json" hidden>
+        <p class="lists-msg" id="load-msg" role="status" aria-live="polite"></p>
+      </div>
     </section>
 
     <section id="step-list" hidden aria-labelledby="h-list">
@@ -111,6 +123,13 @@
       <div class="picked" id="picked" hidden>
         <h3 class="selected-count"></h3>
         <ul id="picked-list"></ul>
+        <div class="save-list">
+          <label class="inline" for="list-name">Save this selection as</label>
+          <input type="text" id="list-name" maxlength="80" placeholder="e.g. Tahoe trip" autocomplete="off">
+          <button type="button" class="secondary" id="save-list" title="Keep it in this browser (Saved lists, in step 1)">Save in this browser</button>
+          <button type="button" class="secondary" id="download-list" title="A small .json file you can keep, share or open on another device">Download file</button>
+          <p class="lists-msg" id="save-msg" role="status" aria-live="polite"></p>
+        </div>
       </div>
       <div class="toolbar toolbar-bottom">
         <button type="button" class="view-sites" disabled>View sites of selected</button>
@@ -139,7 +158,7 @@
 
   <footer>
     <p>Data is refreshed by hand from public listings; nothing on this page contacts the booking sites. Confirm details on the booking page before you reserve.</p>
-    <p>Map tiles, and the lookup of an address you type in "Near", are loaded by your browser from OpenStreetMap (tiles; address search by <a href="https://nominatim.org/">Nominatim</a>), which sees your IP address, the area you view and that address (<a href="https://osmfoundation.org/wiki/Privacy_Policy">privacy policy</a>). ZIP codes and lat,lon never leave this site. Site photos (the 📷 on a site number) load when you hover or tap, and California State Parks campground maps when you open one, from the booking site's image server (cdn.recreation.gov or www.reservecalifornia.com), which sees your IP address. Everything else comes from this site.</p>
+    <p>Map tiles, and the lookup of an address you type in "Near", are loaded by your browser from OpenStreetMap (tiles; address search by <a href="https://nominatim.org/">Nominatim</a>), which sees your IP address, the area you view and that address (<a href="https://osmfoundation.org/wiki/Privacy_Policy">privacy policy</a>). ZIP codes and lat,lon never leave this site. Site photos (the 📷 on a site number) load when you hover or tap, and California State Parks campground maps when you open one, from the booking site's image server (cdn.recreation.gov or www.reservecalifornia.com), which sees your IP address. Everything else comes from this site. Saved campground lists stay in this browser, or in files you download; they're never sent anywhere.</p>
   </footer>
 </body>
 </html>

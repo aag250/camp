@@ -290,3 +290,26 @@ test("every length band has its colour class in styles.css", async () => {
   const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
   for (const b of [...LENGTH_BANDS, UNKNOWN_BAND]) assert.match(css, new RegExp(`\\.${b.cls} \\{ background: #`), b.cls);
 });
+
+test("saved campground lists: round trip, validation, file names", async () => {
+  const { makeList, parseList, listFileName, LIST_FORMAT } = await import("../js/logic.js");
+  const doc = makeList("  Tahoe trip ", "?near=95713&maxMiles=300",
+    [{ ref: "us:232769", name: "FALLEN LEAF CAMPGROUND", state: "CA" }, { ref: "ca:797", name: "Bidwell Canyon", state: "CA" }],
+    new Date("2026-12-02T00:00:00Z"));
+  assert.equal(doc.format, LIST_FORMAT);
+  assert.equal(doc.name, "Tahoe trip");
+  const back = parseList(JSON.stringify(doc));
+  assert.deepEqual(back.refs, ["us:232769", "ca:797"]);
+  assert.equal(back.criteria, "near=95713&maxMiles=300");  // leading ? dropped
+  assert.equal(back.name, "Tahoe trip");
+  // bad refs are dropped; duplicates once; nothing valid -> error
+  assert.deepEqual(parseList({ ...doc, campgrounds: [{ ref: "us:1" }, { ref: "us:1" }, { ref: "javascript:x" }, {}] }).refs, ["us:1"]);
+  assert.throws(() => parseList({ ...doc, campgrounds: [{ ref: "zz:1" }] }), /no campgrounds/);
+  assert.throws(() => parseList("{not json"), /isn't JSON/);
+  assert.throws(() => parseList({ format: "other" }), /not a saved campground list/);
+  assert.throws(() => parseList({ ...doc, version: 2 }), /newer version/);
+  assert.equal(parseList({ ...doc, criteria: 5 }).criteria, "");
+  assert.equal(listFileName("Tahoe trip!"), "Tahoe-trip.campgrounds.json");
+  assert.equal(listFileName("../../etc"), "etc.campgrounds.json");
+  assert.equal(listFileName(""), "campgrounds.campgrounds.json");
+});

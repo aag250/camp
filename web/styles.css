@@ -278,3 +278,17 @@ table.stats tr.group th { font-weight: 600; padding-top: .55rem; color: var(--ac
 table.stats td small { color: var(--muted); display: inline-block; min-width: 2.6rem; vertical-align: top; }
 table.stats td { vertical-align: top; }
 .data-stats p.fine { font-size: .75rem; margin: .5rem 0 0; }
+
+/* saved campground lists: load in step 1, save under step 2's "Selected" list */
+.load-lists, .save-list { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; }
+.load-lists { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--line); font-size: .9rem; }
+.load-lists .lists-label { font-weight: 600; }
+.load-lists .browser-lists { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.load-lists .browser-lists[hidden] { display: none; }
+.load-lists select { max-width: 18rem; }
+.save-list { margin-top: .75rem; font-size: .9rem; }
+.save-list label.inline { font-weight: 600; }
+.save-list input { flex: 0 1 16rem; min-width: 10rem; }
+.load-lists button, .save-list button { padding: .35rem .75rem; font-size: .9rem; }
+.lists-msg { flex-basis: 100%; margin: 0; font-size: .85rem; color: var(--muted); min-height: 0; }
+.lists-msg:empty { display: none; }

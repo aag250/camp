@@ -1,7 +1,8 @@
 // UI. Reads only this site's own /data/ files (the data branch); never contacts the booking sites.
 import {
-  arrange, decodeCatalog, decodeSites, decodeUnbookable, directionsUrl, filterRows, LENGTH_BANDS, lengthBand, matchesSearch,
-  naturalCompare, parseOrigin, photoUrl, UNKNOWN_BAND, rvAllowed, rvCatalog, select, sortRows, toCsv,
+  arrange, decodeCatalog, decodeSites, decodeUnbookable, directionsUrl, filterRows, LENGTH_BANDS, lengthBand, listFileName,
+  makeList, matchesSearch, naturalCompare, parseList, parseOrigin, photoUrl, UNKNOWN_BAND, rvAllowed, rvCatalog, select,
+  sortRows, toCsv,
 } from "./logic.js";
 import { geocode } from "./geocode.js";
 import { CampMap, shortSite, SiteMap } from "./map.js";
@@ -43,6 +44,7 @@ const state = {
   listView: null,       // {origin, radius} of the current list, for redrawing the map
   tables: [],           // one per selected campground: {cg, rows, columns, numeric, sort, filters, showFilters, el}
   map: null,
+  pendingList: null,    // a saved list being loaded: its campgrounds are selected once its search has run
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -190,6 +192,8 @@ async function resolveOrigin(near) {
 async function onSubmit(ev) {
   ev.preventDefault();
   const form = ev.currentTarget;
+  const pending = state.pendingList;  // set by loadList() just before it submits
+  state.pendingList = null;
   const c = readCriteria(form);
   $("#criteria-error").textContent = "";
   let origin = null;
@@ -216,7 +220,16 @@ async function onSubmit(ev) {
   state.sortNote = c.sort === "distance" && !origin ? "Sorted by state, then name: enter a Near location to sort by distance." : "";
   const sort = state.sortNote ? "state" : c.sort;
   state.shown = arrange(picked, { origin, maxMiles: c.maxMiles, sort, minLength: c.minLength });
-  state.selected = new Set([...state.selected].filter((r) => state.shown.some((x) => x.ref === r)));
+  const shownRefs = new Set(state.shown.map((x) => x.ref));
+  if (pending) {
+    state.selected = new Set(pending.refs.filter((r) => shownRefs.has(r)));
+    const missing = pending.refs.length - state.selected.size;
+    $("#load-msg").textContent = `Loaded “${pending.name}”: ${state.selected.size} campground(s) selected.`
+      + (missing ? ` ${missing} no longer match its search (or are gone from the data) and were left out.` : "");
+    $("#list-name").value = pending.name;
+  } else {
+    state.selected = new Set([...state.selected].filter((r) => shownRefs.has(r)));
+  }
   renderList(c, origin);
 }
 
@@ -656,6 +669,12 @@ function downloadCsv() {
 function restoreFromUrl() {
   const params = new URLSearchParams(location.search);
   if (![...params.keys()].length) return;
+  applyCriteria(params);
+  $("#criteria").requestSubmit();
+}
+
+/** Fill step 1 from a query string's parameters (a shared link, or a saved list's search). */
+function applyCriteria(params) {
   const form = $("#criteria");
   for (const box of form.querySelectorAll("input[name=providers]")) box.checked = params.getAll("providers").includes(box.value);
   form.elements.rvOnly.checked = params.get("rv") !== "0";
@@ -665,8 +684,93 @@ function restoreFromUrl() {
   }
   sortChosen = params.has("sort") && params.get("sort") !== "distance";
   syncDistanceOption();
-  form.requestSubmit();
 }
+
+// Saved campground lists: in this browser (localStorage, "Saved lists" in step 1) or as a .json file the visitor
+// keeps. A list keeps its search (step 1) and its campgrounds; loading re-runs the search and selects them.
+const LISTS_KEY = "campinfo.lists";
+function readLists() {
+  try {
+    const all = JSON.parse(localStorage.getItem(LISTS_KEY) || "{}");
+    return all && typeof all === "object" ? all : {};
+  } catch { return {}; }
+}
+function renderSavedLists(selectName) {
+  const lists = Object.entries(readLists()).sort(([, a], [, b]) => String(b.saved).localeCompare(String(a.saved)));
+  const select = $("#saved-lists");
+  select.replaceChildren(...lists.map(([name, doc]) => el("option", { value: name },
+    `${name} (${doc.campgrounds?.length ?? 0})`)));
+  if (selectName) select.value = selectName;
+  document.querySelector(".browser-lists").hidden = lists.length === 0;
+}
+function currentList() {
+  const picks = state.shown.filter((c) => state.selected.has(c.ref));
+  const name = $("#list-name").value.trim() || `Campgrounds ${new Date().toLocaleDateString()}`;
+  return makeList(name, location.search.slice(1), picks);
+}
+function loadList(list) {
+  if (!state.catalog.length) { $("#load-msg").textContent = "The campground data is still loading; try again in a moment."; return; }
+  if (list.criteria) applyCriteria(new URLSearchParams(list.criteria));
+  state.pendingList = list;
+  $("#load-msg").textContent = `Loading “${list.name}”…`;
+  $("#criteria").requestSubmit();
+}
+$("#save-list").addEventListener("click", () => {
+  const doc = currentList();
+  const lists = readLists();
+  if (lists[doc.name] && !window.confirm(`Replace the saved list “${doc.name}”?`)) return;
+  lists[doc.name] = doc;
+  try {
+    localStorage.setItem(LISTS_KEY, JSON.stringify(lists));
+  } catch {
+    $("#save-msg").textContent = "This browser won't save it (storage is off or full). Use Download file instead.";
+    return;
+  }
+  renderSavedLists(doc.name);
+  $("#save-msg").textContent = `Saved “${doc.name}” (${doc.campgrounds.length} campgrounds) in this browser. `
+    + "Load it from Saved lists in step 1.";
+});
+$("#download-list").addEventListener("click", () => {
+  const doc = currentList();
+  const url = URL.createObjectURL(new Blob([JSON.stringify(doc, null, 1)], { type: "application/json" }));
+  const a = el("a", { href: url, download: listFileName(doc.name) });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $("#save-msg").textContent = `Downloaded “${doc.name}” (${doc.campgrounds.length} campgrounds). Open it later with `
+    + "Open list file… in step 1.";
+});
+$("#load-list").addEventListener("click", () => {
+  const name = $("#saved-lists").value;
+  try {
+    loadList(parseList(readLists()[name]));
+  } catch (e) {
+    $("#load-msg").textContent = `Couldn't load “${name}”: ${e.message}.`;
+  }
+});
+$("#delete-list").addEventListener("click", () => {
+  const name = $("#saved-lists").value;
+  if (!name || !window.confirm(`Delete the saved list “${name}” from this browser?`)) return;
+  const lists = readLists();
+  delete lists[name];
+  try { localStorage.setItem(LISTS_KEY, JSON.stringify(lists)); } catch { /* storage off: nothing to delete */ }
+  renderSavedLists();
+  $("#load-msg").textContent = `Deleted “${name}”.`;
+});
+$("#open-list-file").addEventListener("click", () => $("#list-file").click());
+$("#list-file").addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  e.target.value = "";  // the same file can be opened again
+  if (!file) return;
+  try {
+    if (file.size > 1_000_000) throw new Error("the file is too big for a campground list");
+    loadList(parseList(await file.text()));
+  } catch (err) {
+    $("#load-msg").textContent = `Couldn't open ${file.name}: ${err.message}.`;
+  }
+});
+renderSavedLists();
 
 $("#criteria").addEventListener("submit", onSubmit);
 

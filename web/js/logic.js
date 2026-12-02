@@ -335,3 +335,40 @@ export function lengthBand(feet) {
   if (typeof feet !== "number" || !(feet > 0)) return UNKNOWN_BAND;
   return LENGTH_BANDS.find((b) => feet >= b.min);
 }
+
+/**
+ * Saved campground lists (a file, or one entry in this browser's storage). The search is kept as the page's
+ * query string, so loading re-runs it; campgrounds as refs ("us:232769") with names for people reading the file.
+ */
+export const LIST_FORMAT = "campinfo-list";
+export const MAX_LIST_CAMPGROUNDS = 1000;
+
+export function makeList(name, criteria, campgrounds, saved = new Date()) {
+  return {
+    format: LIST_FORMAT, version: 1, name: String(name || "").trim().slice(0, 80) || "Campgrounds",
+    saved: saved.toISOString(), criteria: String(criteria || ""),
+    campgrounds: campgrounds.map((c) => ({ ref: c.ref, name: c.name, state: c.state || "" })),
+  };
+}
+
+/** Check a list read from a file or storage; returns {name, saved, criteria, refs} or throws with a reason. */
+export function parseList(input) {
+  let doc = input;
+  if (typeof input === "string") {
+    try { doc = JSON.parse(input); } catch { throw new Error("not a saved campground list (it isn't JSON)"); }
+  }
+  if (!doc || typeof doc !== "object" || doc.format !== LIST_FORMAT) throw new Error("not a saved campground list");
+  if (doc.version !== 1) throw new Error(`saved by a newer version of this page (format ${doc.version})`);
+  if (!Array.isArray(doc.campgrounds)) throw new Error("the list has no campgrounds");
+  const refs = [...new Set(doc.campgrounds.map((c) => c?.ref).filter((r) => typeof r === "string" && /^(us|ca):\d{1,12}$/.test(r)))];
+  if (!refs.length) throw new Error("the list has no campgrounds");
+  if (refs.length > MAX_LIST_CAMPGROUNDS) throw new Error(`too many campgrounds (${refs.length}; at most ${MAX_LIST_CAMPGROUNDS})`);
+  const criteria = typeof doc.criteria === "string" && doc.criteria.length <= 2000 ? doc.criteria.replace(/^\?/, "") : "";
+  return { name: String(doc.name || "Campgrounds").slice(0, 80), saved: String(doc.saved || ""), criteria, refs };
+}
+
+/** A safe file name for a list: "Tahoe trip" -> "Tahoe-trip.campgrounds.json". */
+export function listFileName(name) {
+  const base = String(name || "").normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-").slice(0, 60);
+  return `${base || "campgrounds"}.campgrounds.json`;
+}
